@@ -99,7 +99,7 @@
                 return '';
             },
             description: (val) => {
-                if (value.length > 100) return "התיאור צריך להיות באורך של עד 100 תווים";
+                if (val.length > 100) return "התיאור צריך להיות באורך של עד 100 תווים";
             },
             price: (val) => {
                 if (!val) return "יש להזין מחיר";
@@ -113,7 +113,8 @@
                 return '';
             },
             imageFileUpload: (val) => {
-                if (!val) return "יש להעלות תמונה";
+                const formMode =addBookForm.dataset.mode === 'true' ? 'edit' : 'add';
+                if (formMode === "add" && !val) return "יש להעלות תמונה";
                 return '';
             }
         };
