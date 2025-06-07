@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head th:insert="fragments/head.html :: head">
+
+<body>
+
+<div class="d-flex justify-content-center align-items-center min-vh-100 bg-main px-3">
+    <div class="card shadow-lg p-5 rounded-4 bg-white w-100" style="max-width: 450px;">
+        <h2 class="text-center text-primary mb-4">הרשמה </h2>
+
+
+        <form action="#" th:action="@{/adduser}"  th:object="${userInfo}"  id="register-form"  method="post">
+
+            <div class="mb-3">
+                <label for="userName" class="form-label">שם משתמש</label>
+                <input type="text" class="form-control" id="userName" th:field="*{userName}"required autofocus>
+                <div class="text-danger small" id="userName-error"></div>
+
+                <span th:if="${#fields.hasErrors('userName')}" th:errors="*{userName}" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label for="password" class="form-label">סיסמה</label>
+                <input type="password" class="form-control" id="password" th:field="*{password}" required>
+                <div class="text-danger small" id="password-error"></div>
+                <span th:if="${#fields.hasErrors('password')}" th:errors="*{password}" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label for="email" class="form-label">מייל</label>
+                <input type="email" class="form-control" id="email" th:field="*{email}" required>
+                <div class="text-danger small" id="emailRegister-error"></div>
+                <span th:if="${#fields.hasErrors('email')}" th:errors="*{email}" class="text-danger"></span>
+            </div>
+
+
+            <div class="d-grid">
+                <button type="submit" class="btn btn-primary">התחבר</button>
+            </div>
+        </form>
+
+        <div class="mt-3 text-center">
+            <a th:href="@{/}" class="text-decoration-none text-secondary">חזרה לדף הבית</a>
+        </div>
+    </div>
+</div>
+
+</body>
+<script th:src="@{/js/register.js}"></script>
+</html>

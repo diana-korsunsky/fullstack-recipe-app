@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"
+      xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      xmlns:th="http://www.thymeleaf.org" >
+
+<head th:insert="fragments/head.html :: head">
+</head>
+<body>
+<form id="login-form" th:action="@{/logout}" method="post" novalidate>
+    <div class="d-grid">
+        <button type="submit" class="btn btn-primary">התנתק</button>
+    </div>
+</form>
+
+<h1>Welcome to the site!</h1>
+
+<!-- קטע שמופיע רק לאדמין -->
+<div sec:authorize="hasRole('ADMIN')">
+    <p>שלום מנהל</p>
+</div>
+
+<!-- קטע שמופיע רק למשתמש רגיל -->
+<div sec:authorize="hasRole('USER')">
+    <p>שלום משתמש יקר</p>
+
+</div>
+
+<!-- קטע שמופיע לכולם -->
+<div sec:authorize="isAuthenticated()">
+    <p>אתה מחובר כ <span sec:authentication="name"></span></p>
+</div>
+
+
+
+</body>
+</html>

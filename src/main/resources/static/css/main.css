@@ -1,0 +1,97 @@
+/* רקע כללי */
+body {
+    background: linear-gradient(135deg, #fdfcfb, #e2d1c3);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-size: 1em;
+}
+
+/* טיפוגרפיה */
+h1 {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+}
+
+/* כפתורים כלליים */
+.btn {
+    margin: 10px;
+    width: 200px;
+}
+
+/* כפתור התחברות */
+.btn-primary {
+    background-color: #ff6f61;
+    border-color: #ff6f61;
+}
+
+.btn-primary:hover {
+    background-color: #ff4d3d;
+    border-color: #ff4d3d;
+}
+
+/* כפתור הרשמה */
+.btn-success {
+    background-color: #45b29a;
+    border-color: #45b29a;
+}
+
+.btn-success:hover {
+    background-color: #379f88;
+    border-color: #379f88;
+}
+
+/* כפתור מסגרת ירוק */
+.btn-outline-success {
+    color: #45b29a;
+    border-color: #45b29a;
+}
+
+.btn-outline-success:hover {
+    background-color: #45b29a;
+    color: white;
+}
+
+/* הודעת שגיאה */
+p.error,
+.alert-danger {
+    font-weight: bold;
+    color: red;
+}
+
+/* הודעת הצלחה */
+.alert-success {
+    color: green;
+    font-weight: bold;
+}
+
+/* כרטיס התחברות או נחיתה */
+.card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border-radius: 1rem;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+}
+
+/* אזור יציאה */
+div.logout {
+    float: right;
+}
+
+/* רקע מותאם לדפים ספציפיים (login/register) */
+.bg-main {
+    background: linear-gradient(135deg, #fff5e4, #ffe1e1);
+}
+
+.login-page .btn-primary {
+    width: 100%;
+    font-size: 1.2em;
+    padding: 12px;
+}
