@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head th:insert="fragments/head.html :: head">
+    <title>ניהול ספרים</title>
+    <link rel="stylesheet" th:href="@{/css/book-form.css}">
+</head>
+
+<body>
+
+<div>
+    <!-- כפתור הוספת ספר -->
+    <div>
+        <a th:href="@{/addBook}">הוסף ספר חדש</a>
+    </div>
+
+    <!-- תצוגת כרטיסים -->
+
+            <div class="books-grid">
+                <div class="book-card" th:each="book : ${books}">
+                    <img th:if="${images[book.id] != null}"
+                         th:src="'data:image/jpeg;base64,' + ${images[book.id]}"
+                         alt="תמונת הספר" class="book-image"/>
+
+                    <h3>שם הספר: <span th:text="${book.name}"></span></h3>
+                    <hr>
+                    <p><strong>מחבר:</strong> <span th:text="${book.author}"></span></p>
+                    <p><strong>קטגוריה:</strong> <span th:text="${book.category}"></span></p>
+                    <p><strong>כמות במלאי:</strong> <span th:text="${book.stock}"></span></p>
+                    <p><strong>מחיר:</strong> <span th:text="${book.price}"></span> ₪</p>
+                    <p><strong>תיאור:</strong> <span th:text="${book.description}"></span></p>
+                </div>
+            </div>
+</div>
+
+</body>
+</html>

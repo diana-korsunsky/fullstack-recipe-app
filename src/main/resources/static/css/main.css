@@ -1,7 +1,9 @@
-/* רקע כללי */
+/* === רקע כללי === */
 body {
     background: linear-gradient(135deg, #fdfcfb, #e2d1c3);
     min-height: 100vh;
+    margin: 0;
+    padding: 0;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -11,19 +13,77 @@ body {
     font-size: 1em;
 }
 
-/* טיפוגרפיה */
-h1 {
-    font-size: 3rem;
+/* === לוגו בראש הדף === */
+.logo-container {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    z-index: 999;
+}
+
+.logo-image {
+    display: block;
+    margin: auto;
+    max-width: 100%;
+    height: auto;
+}
+
+/* === קונטיינר כללי / טופס === */
+.container {
+    max-width: 600px;
+    background: white;
+    padding: 30px;
+    border-radius: 1rem;
+    box-shadow: 0 0 15px rgba(0,0,0,0.1);
+    direction: rtl;
+    text-align: right;
+}
+
+/* === טיפוגרפיה === */
+h1, h2 {
+    font-size: 2.5rem;
     margin-bottom: 1rem;
+    color: #333;
 }
 
-/* כפתורים כלליים */
-.btn {
-    margin: 10px;
-    width: 200px;
+/* === תוויות === */
+label {
+    font-weight: bold;
+    display: block;
+    margin-top: 15px;
+    text-align: right;
 }
 
-/* כפתור התחברות */
+/* === שדות טופס === */
+input, select, textarea {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    box-sizing: border-box;
+    font-size: 1em;
+}
+
+/* === כפתורים כלליים === */
+button, .btn {
+    margin-top: 20px;
+    width: 100%;
+    padding: 12px;
+    background-color: #ff6f61;
+    border: none;
+    color: white;
+    font-size: 1.1em;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+button:hover, .btn-primary:hover {
+    background-color: #ff4d3d;
+}
+
+/* === כפתור התחברות === */
 .btn-primary {
     background-color: #ff6f61;
     border-color: #ff6f61;
@@ -34,7 +94,7 @@ h1 {
     border-color: #ff4d3d;
 }
 
-/* כפתור הרשמה */
+/* === כפתור הרשמה / הצלחה === */
 .btn-success {
     background-color: #45b29a;
     border-color: #45b29a;
@@ -45,10 +105,11 @@ h1 {
     border-color: #379f88;
 }
 
-/* כפתור מסגרת ירוק */
+/* === כפתור מסגרת ירוק === */
 .btn-outline-success {
     color: #45b29a;
-    border-color: #45b29a;
+    border: 1px solid #45b29a;
+    background-color: transparent;
 }
 
 .btn-outline-success:hover {
@@ -56,20 +117,21 @@ h1 {
     color: white;
 }
 
-/* הודעת שגיאה */
-p.error,
-.alert-danger {
-    font-weight: bold;
+/* === הודעות שגיאה והצלחה === */
+.error, p.error, .alert-danger {
     color: red;
+    font-weight: bold;
+    font-size: 0.9em;
+    margin-top: 5px;
 }
 
-/* הודעת הצלחה */
 .alert-success {
     color: green;
     font-weight: bold;
+    margin-top: 10px;
 }
 
-/* כרטיס התחברות או נחיתה */
+/* === כרטיסים (למשל דף נחיתה / התחברות) === */
 .card {
     transition: transform 0.3s ease, box-shadow 0.3s ease;
     border-radius: 1rem;
@@ -80,12 +142,12 @@ p.error,
     box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
 }
 
-/* אזור יציאה */
+/* === אזור יציאה (logout) === */
 div.logout {
     float: right;
 }
 
-/* רקע מותאם לדפים ספציפיים (login/register) */
+/* === רקע מותאם לדפי login/register === */
 .bg-main {
     background: linear-gradient(135deg, #fff5e4, #ffe1e1);
 }
@@ -94,4 +156,36 @@ div.logout {
     width: 100%;
     font-size: 1.2em;
     padding: 12px;
+}
+
+/* === תצוגת רשת של כרטיסי ספרים === */
+.books-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    padding: 2rem;
+    width: 100%;
+    max-width: 1400px;
+    box-sizing: border-box;
+}
+
+/* === כרטיס ספר אישי === */
+.book-card {
+    background: white;
+    border-radius: 1rem;
+    box-shadow: 0 0 15px rgba(0,0,0,0.1);
+    padding: 1rem;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100%;
+}
+
+/* === תמונת ספר מוקטנת === */
+.book-image {
+    width: 100%;
+    height: 220px;
+    object-fit: contain;
+    margin-bottom: 1rem;
 }

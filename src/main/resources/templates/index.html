@@ -3,9 +3,10 @@
       xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
       xmlns:th="http://www.thymeleaf.org">
 
-<head th:insert="fragments/head.html :: head">
+<head th:insert="fragments/head.html :: head"></head>
 
 <body>
+<div th:insert="fragments/logo.html :: logo"></div>
 
 <div sec:authorize="isAuthenticated()">
     <p>שלום, <span sec:authentication="name"></span>! אתה מחובר.</p>

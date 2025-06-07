@@ -18,6 +18,9 @@
 <!-- קטע שמופיע רק לאדמין -->
 <div sec:authorize="hasRole('ADMIN')">
     <p>שלום מנהל</p>
+    <a class="btn btn-primary btn-lg px-5" th:href="@{/manageBooks}">מעבר לדף ניהול הספרים </a>
+
+
 </div>
 
 <!-- קטע שמופיע רק למשתמש רגיל -->

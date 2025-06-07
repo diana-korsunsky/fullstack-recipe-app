@@ -23,9 +23,9 @@ public class ApplicationConfig  {
                 .csrf(withDefaults())
 
                 .authorizeHttpRequests((requests) -> requests
-                        .requestMatchers( "/css/**","/js/**","/","/register","/index" , "/adduser","/403").permitAll()
+                        .requestMatchers( "/css/**","/js/**","/","/register","/index" , "/images/**","/adduser","/403").permitAll()
                         .requestMatchers("/main").hasAnyRole("USER", "ADMIN")
-                        .requestMatchers("/admin/**").hasRole("ADMIN")
+                        .requestMatchers("/admin/**","/addBook","/manageBooks").hasRole("ADMIN")
 
                 )
                 .formLogin((form) -> form
