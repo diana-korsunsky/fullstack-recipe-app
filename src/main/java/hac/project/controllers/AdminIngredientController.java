@@ -13,7 +13,7 @@ import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.Map;
+
 
 @Controller
 @RequestMapping("/admin/ingredients")
@@ -22,12 +22,15 @@ public class AdminIngredientController {
     @Autowired
     private IngredientService ingredientService;
 
-    // עמוד ניהול רכיבים - טופס + טבלה
+
     @GetMapping
     public String listIngredients(Model model) {
         prepareFormModel(model, new Ingredient());
         return "admin/ingredients";
     }
+
+
+
 
     // שליפת חלקית של טבלת רכיבים
     @GetMapping("/fragment")
@@ -40,14 +43,15 @@ public class AdminIngredientController {
     @PostMapping("/add")
     public String addIngredient(@Valid @ModelAttribute Ingredient ingredient, BindingResult result, Model model) {
 
-
         if (result.hasErrors()) {
             prepareFormModel(model, ingredient);
             return "admin/ingredients";
         }
 
         if (!ingredientService.saveIngredient(ingredient)) {
+            prepareFormModel(model, ingredient);
             result.rejectValue("name", null, "רכיב בשם הזה כבר קיים");
+            return "admin/ingredients";
         }
 
         return "redirect:/admin/ingredients";
@@ -62,28 +66,22 @@ public class AdminIngredientController {
             return "admin/ingredients";
         }
 
+       if (ingredientService.existsByName(updated.getName())) {
+           prepareFormModel(model, updated);
+           result.rejectValue("name", null, "רכיב בשם הזה כבר קיים");
+           return "admin/ingredients";
+       }
         Ingredient existing = ingredientService.findById(id);
         existing.setName(updated.getName());
         existing.setCategory(updated.getCategory());
         existing.setUnit(updated.getUnit());
 
-        ingredientService.saveIngredient(existing);
+       ingredientService.saveIngredient(existing);
         return "redirect:/admin/ingredients";
     }
 
-    // מחיקת רכיב לפי ID
 
 
-
-    @DeleteMapping("{id}")
-    public ResponseEntity<?> deleteIngredient(@PathVariable Long id) {
-        Ingredient ingredient = ingredientService.findById(id);
-        if (ingredient == null) {
-            return ResponseEntity.status(404).body(Map.of("error", "הרכיב לא נמצא"));
-        }
-        ingredientService.deleteById(id);
-        return ResponseEntity.ok().build();
-    }
 
     // מתודת עזר לשיתוף בין פעולות
     private void prepareFormModel(Model model, Ingredient ingredient) {

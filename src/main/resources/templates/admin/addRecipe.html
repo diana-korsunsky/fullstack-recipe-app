@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl" xmlns:th="http://www.thymeleaf.org">
+
+<head th:insert="fragments/head.html :: head">
+    <meta charset="UTF-8">
+    <title>הוספת  מתכון לאתר</title>
+    <link rel="stylesheet" th:href="@{/main.css}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <a class="btn-nav-back" th:href="@{/manageRecipe}">חזרה לדף ניהול מתכונים</a>
+
+
+    <h2>הוספת מתכון חדש לאתר</h2>
+
+    <form th:action="@{/admin/Recipe/add}" th:object="${recipe}" id="addRecipe-form" method="post" enctype="multipart/form-data">
+        <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+
+        <label for="name">שם המתכון:</label>
+        <input id="name" type="text" th:field="*{name}" required />
+        <div class="error text-danger" id="name-error"
+             th:text="${#fields.hasErrors('name')} ? ${#fields.errors('name')} : ''"></div>
+
+
+        <label for="category">קטגוריה:</label>
+        <select id="category" th:field="*{category}" required>
+            <option value="">בחר קטגוריה</option>
+            <option th:each="cat : ${T(hac.project.enums.RecipeSubCategory).values()}"
+                    th:value="${cat}" th:text="${cat.displayName}">
+            </option>
+        </select>
+        <div class="error text-danger" id="category-error"
+             th:text="${#fields.hasErrors('category')} ? ${#fields.errors('category')} : ''"></div>
+
+        <label for="description">טקסט חופשי:</label>
+        <textarea id="description" th:field="*{description}" rows="4"></textarea>
+        <div class="error text-danger" id="description-error"></div>
+
+
+
+        <label for="imageFileUpload">תמונה של המתכון :</label>
+        <input  id="imageFileUpload"  type="file" th:field="*{imageFileUpload}" name="imageFileUpload" required />
+        <div class="error text-danger" id="imageFileUpload-error"
+             th:text="${#fields.hasErrors('imageFileUpload')} ? ${#fields.errors('imageFileUpload')} : ''"></div>
+
+        <button type="submit">הוסף מתכון</button>
+
+    </form>
+</div>
+
+</body>
+
+</html>

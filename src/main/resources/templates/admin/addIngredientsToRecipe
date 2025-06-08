@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl" xmlns:th="http://www.thymeleaf.org">
+
+<head th:insert="fragments/head.html :: head">
+    <meta name="_csrf" th:content="${_csrf.token}"/>
+    <meta name="_csrf_header" th:content="${_csrf.headerName}"/>
+</head>
+
+<body class="container py-4">
+
+<h2 class="text-center mb-4" th:text="'הוספת מצרכים למתכון: ' + ${recipe.name}"></h2>
+
+<input type="text" id="searchBox" class="form-control mb-3" placeholder="חפש מצרך...">
+
+<!-- טבלה -->
+<div class="table-responsive">
+    <table class="table table-bordered text-center align-middle" id="ingredientsTable">
+        <thead class="table-light">
+        <tr>
+            <th>בחר</th>
+            <th>שם המצרך</th>
+            <th>קטגוריה</th>
+            <th>יחידה</th>
+            <th>כמות</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="ingredient, iter : ${ingredients}">
+            <td>
+                <input type="checkbox" class="ingredient-checkbox" th:data-id="${ingredient.id}"/>
+            </td>
+            <td th:text="${ingredient.name}" class="ingredient-name"></td>
+            <td th:text="${ingredient.category.displayName}"></td>
+            <td th:text="${ingredient.unit.displayName}" class="unit-label"></td>
+            <td>
+                <input type="number" class="form-control quantity-input" step="0.01" min="0" disabled />
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+
+<div class="text-center mt-4">
+    <button class="btn btn-success px-5" onclick="submitIngredients()">שמור מתכון</button>
+</div>
+
+<script>
+    // חיפוש
+    document.getElementById('searchBox').addEventListener('input', function () {
+        const searchTerm = this.value.toLowerCase();
+        document.querySelectorAll('#ingredientsTable tbody tr').forEach(row => {
+            const name = row.querySelector('.ingredient-name').textContent.toLowerCase();
+            row.style.display = name.includes(searchTerm) ? '' : 'none';
+        });
+    });
+
+    // הפעלת כמות לפי checkbox
+    document.querySelectorAll('.ingredient-checkbox').forEach(checkbox => {
+        checkbox.addEventListener('change', function () {
+            const row = this.closest('tr');
+            const input = row.querySelector('.quantity-input');
+            input.disabled = !this.checked;
+            if (!this.checked) input.value = '';
+        });
+    });
+
+    // שליחה
+    async function submitIngredients() {
+        const recipeId = [[${recipe.id}]]; // Thymeleaf
+        const dataToSend = [];
+
+        document.querySelectorAll('.ingredient-checkbox').forEach(checkbox => {
+            if (checkbox.checked) {
+                const row = checkbox.closest('tr');
+                const quantityInput = row.querySelector('.quantity-input');
+                const quantity = parseFloat(quantityInput.value);
+                if (isNaN(quantity) || quantity <= 0) return;
+
+                dataToSend.push({
+                    ingredientId: checkbox.getAttribute('data-id'),
+                    quantity: quantity
+                });
+            }
+        });
+
+        if (dataToSend.length === 0) {
+            alert("יש לבחור לפחות מצרך אחד עם כמות חוקית");
+            return;
+        }
+
+        try {
+            await window.apiCall(`/recipe/${recipeId}/ingredients/save`, "POST", dataToSend);
+            alert("נשמר בהצלחה!");
+            window.location.href = "/manageRecipe";
+        } catch (error) {
+            alert("שגיאה: " + error.enrichedMessage);
+        }
+    }
+</script>
+
+</body>
+</html>

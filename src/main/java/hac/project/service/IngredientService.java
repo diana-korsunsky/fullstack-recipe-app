@@ -22,6 +22,11 @@ public class IngredientService {
         ingredientRepository.deleteById(id);
     }
 
+    public boolean existsByName (String name) {
+        return ingredientRepository.existsByName(name);
+    }
+
+
     public boolean saveIngredient(Ingredient ingredient) {
         if (ingredientRepository.existsByName(ingredient.getName())) {
             return false;

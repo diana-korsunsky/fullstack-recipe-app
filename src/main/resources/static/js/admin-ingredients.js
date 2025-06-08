@@ -10,28 +10,51 @@
         const submitBtn = ingredientsForm.querySelector('button[type="submit"]');
         const resetBtn = document.getElementById("resetBtn");
         const tableBody = document.getElementById('ingredient-table-body');
-        const errorModal = new bootstrap.Modal(document.getElementById("errorModal"));
         const errorModalBody = document.getElementById("errorModalBody");
 
-        const handleDelete = async (id) => {
-            try {
-                await apiCall(`/admin/ingredients/${id}`, "DELETE");
-
-            } catch (err) {
-                errorModalBody.textContent = err.response?.data || "שגיאה במחיקה – ייתכן שהרכיב כבר נמחק.";
-                errorModal.show();
+        const getErrorModal = () => {
+            const modalEl = document.getElementById("errorModal");
+            if (!modalEl) {
+                return null;
             }
-            finally {
-                const updatedHtml = await apiCall("/admin/ingredients/fragment", "GET");
-                tableBody.innerHTML = updatedHtml;
+            return bootstrap.Modal.getOrCreateInstance(modalEl);
+        };
+
+        const handleDelete = async (id) => {
+            const loader = document.getElementById("loading-text");
+            try {
+                if (loader) loader.style.display = "inline-block";
+
+                await apiCall(`/admin/ingredients/${id}`, "DELETE");
+            } catch (err) {
+                const modal = getErrorModal();
+                const errorText = err?.enrichedMessage || err?.response?.data?.error || "שגיאה כללית במחיקה";
+                if (modal) {
+                    errorModalBody.textContent = errorText;
+                    modal.show();
+                }
+            } finally {
+                try {
+                    const updatedHtml = await apiCall("/admin/ingredients/fragment", "GET");
+                    tableBody.innerHTML = updatedHtml;
+                } catch (e) {
+                    // לא נציג שגיאה נוספת
+                } finally {
+                    if (loader) loader.style.display = "none";
+                }
             }
         };
+
+
 
         const handleEdit = (row) => {
             const itemId = row.getAttribute("data-id");
             if (!itemId) {
-                errorModalBody.textContent = "לא ניתן לערוך פריט ללא מזהה.";
-                errorModal.show();
+                const modal = getErrorModal();
+                if (modal) {
+                    errorModalBody.textContent = "לא ניתן לערוך פריט ללא מזהה.";
+                    modal.show();
+                }
                 return;
             }
 

@@ -42,6 +42,7 @@ public class BooksController {
                 images.put(book.getId(), base64);
             }
         }
+
         model.addAttribute("books", books);
         model.addAttribute("images", images);
         return "admin/manageBooks";
@@ -49,8 +50,7 @@ public class BooksController {
 
     @GetMapping("/addBook")
     public String addBook(Model model) {
-        model.addAttribute("book", new Book()); // אובייקט ריק כדי לקשר לטופס
-
+        model.addAttribute("book", new Book());
         return "admin/addBook";
     }
 
@@ -65,13 +65,14 @@ public class BooksController {
 
         if (result.hasErrors()) {
             model.addAttribute("book", book);
-            return "admin/addBook"; // שם הדף (HTML) להצגה מחדש
+            return "admin/addBook";
         }
 
         try {
             if (book.getImageFileUpload() != null && !book.getImageFileUpload().isEmpty()) {
                 book.setImageFile(book.getImageFileUpload().getBytes());
             }
+
         } catch (IOException e) {
             result.rejectValue("imageFileUpload", null, "שגיאה בהעלאת קובץ");
             return "admin/addBook";

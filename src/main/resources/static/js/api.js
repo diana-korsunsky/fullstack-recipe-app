@@ -8,7 +8,7 @@ window.apiCall = async (url, method, body) => {
             },
         };
 
-        // הוספת CSRF Token אם קיים
+        // CSRF Token
         const csrfToken = document.querySelector('meta[name="_csrf"]')?.getAttribute('content');
         const csrfHeader = document.querySelector('meta[name="_csrf_header"]')?.getAttribute('content');
         if (csrfToken && csrfHeader) {
@@ -23,14 +23,11 @@ window.apiCall = async (url, method, body) => {
         return response.data;
 
     } catch (error) {
-        const enrichedError = new Error(
+        // השלב הקריטי – זריקת השגיאה עם enrich
+        error.enrichedMessage =
             typeof error.response?.data === 'string'
                 ? error.response.data
-                : error.response?.data?.error || error.message || "שגיאה לא ידועה"
-        );
-        enrichedError.response = error.response;
-        enrichedError.code = error.code;
-        enrichedError.config = error.config;
-        throw enrichedError;
+                : error.response?.data?.error || error.message || "שגיאה לא ידועה";
+        throw error;
     }
 };

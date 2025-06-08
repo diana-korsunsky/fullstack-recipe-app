@@ -189,3 +189,77 @@ div.logout {
     object-fit: contain;
     margin-bottom: 1rem;
 }
+
+/* === טבלת בחירת רכיבים למתכון === */
+thead th {
+    position: sticky;
+    top: 0;
+    background-color: #f8f9fa;
+    z-index: 10;
+}
+
+.selected-row {
+    background-color: #d1e7dd;
+}
+
+.unit-label {
+    font-size: 0.9em;
+    color: #555;
+    margin-right: 5px;
+}
+
+#searchBox {
+    max-width: 300px;
+    margin-bottom: 15px;
+}
+
+/* === תיבת חיפוש עם שוליים === */
+#searchBox {
+    display: block;
+    margin: 0 auto 20px auto;
+    padding: 10px;
+    font-size: 1em;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+}
+
+/* === עיצוב שדה כמות בטבלה === */
+.quantity-input {
+    width: 100%;
+    text-align: center;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    padding: 5px;
+}
+
+/* === עיצוב טבלה כללית === */
+table.table {
+    border-collapse: collapse;
+    width: 100%;
+    margin-top: 1rem;
+    background-color: white;
+}
+
+table.table th, table.table td {
+    padding: 12px;
+    border: 1px solid #dee2e6;
+}
+
+table.table thead {
+    background-color: #f1f1f1;
+}
+
+table.table tbody tr:hover {
+    background-color: #f9f9f9;
+}
+
+/* === רספונסיביות אם רוצים להפוך לרשת ברוחב צר === */
+@media (max-width: 768px) {
+    .books-grid {
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    }
+
+    .container {
+        padding: 15px;
+    }
+}
