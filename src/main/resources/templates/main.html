@@ -23,11 +23,11 @@
         <p>אתה מחובר כ <span sec:authentication="name" ></span> </p>
     </div>
 
-    <h1 class="display-5">אתר המתכונים של דיאנה וזוהר</h1>
 
     <!-- קטע שמופיע רק לאדמין -->
     <div  class="admin-panel" sec:authorize="hasRole('ADMIN')">
-
+        <h1 class="display-5">שלום מנהל, </h1><br>
+        <h1 class="display-5">ברוך הבא למערכת הניהול של האתר</h1>
         <a class="btn btn-primary btn-lg px-5" th:href="@{/manageBooks}">מעבר לניהול הספרים</a>
         <a class="btn btn-primary btn-lg px-5" th:href="@{/admin/recipe}">מעבר לניהול המתכונים</a>
         <a class="btn btn-primary btn-lg px-5" th:href="@{/admin/ingredients}">מעבר לניהול הרכיבים</a>
@@ -35,6 +35,12 @@
 
     <!-- קטע שמופיע רק למשתמש רגיל -->
     <div  class="user-panel" sec:authorize="hasRole('USER')">
+        <h1 class="display-5">ברוכים הבאים לבלוג האוכל של דיאנה וזוהר. </h1><br>
+        <h1 class="display-5">כאן תמצאו מתכונים מעולים,טיפים ועוד! </h1><br>
+
+        <a class="btn btn-primary btn-lg px-5" th:href="@{/booksForSale}">הספרים שלי</a>
+
+
 
     </div>
 
