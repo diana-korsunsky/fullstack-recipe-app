@@ -17,10 +17,13 @@ public class ApiErrorHandler {
         return ResponseEntity.status(404).body(Map.of("error", ex.getMessage()));
     }
 
+
+
     @ExceptionHandler(Exception.class)
     public ResponseEntity<?> handleGeneralError(Exception ex) {
         return ResponseEntity.status(500).body(Map.of("error", "שגיאה כללית בשרת"));
     }
+
     @ExceptionHandler(MethodArgumentNotValidException.class)
     public ResponseEntity<?> handleValidationErrors(MethodArgumentNotValidException ex) {
         List<String> errors = ex.getBindingResult().getFieldErrors().stream()

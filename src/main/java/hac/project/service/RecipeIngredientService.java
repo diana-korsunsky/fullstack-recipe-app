@@ -1,6 +1,8 @@
 package hac.project.service;
 
-import hac.project.dto.RecipeIngredientDTO;
+import hac.project.dto.RecipeIngredientFormDTO;
+import hac.project.dto.RecipeIngredientDto;
+
 import hac.project.model.Ingredient;
 import hac.project.model.Recipe;
 import hac.project.model.RecipeIngredient;
@@ -28,7 +30,7 @@ public class RecipeIngredientService {
     /**
      * שומר את רשימת המצרכים מה-DTO, לאחר שמוחק את כל הישנים הקיימים.
      */
-    public void saveIngredientsFromDto(Long recipeId, List<RecipeIngredientDTO> dtos) {
+    public void saveIngredientsFromDto(Long recipeId, List<RecipeIngredientFormDTO> dtos) {
         Recipe recipe = recipeRepository.findById(recipeId)
                 .orElseThrow(() -> new IllegalArgumentException("מתכון לא נמצא"));
 
@@ -37,7 +39,7 @@ public class RecipeIngredientService {
 
         List<RecipeIngredient> recipeIngredients = new ArrayList<>();
 
-        for (RecipeIngredientDTO dto : dtos) {
+        for (RecipeIngredientFormDTO dto : dtos) {
             if (dto.getQuantity() <= 0) {
                 throw new IllegalArgumentException("כמות לא תקינה עבור מצרך " + dto.getIngredientId());
             }
@@ -59,9 +61,23 @@ public class RecipeIngredientService {
     /**
      * שליפת כל המצרכים של מתכון מסוים
      */
+
     public List<RecipeIngredient> getIngredientsByRecipeId(Long recipeId) {
         return recipeIngredientRepository.findByRecipeId(recipeId);
     }
+
+
+
+    public List<RecipeIngredientDto> findByRecipeId(Long recipeId) {
+        return recipeIngredientRepository.findByRecipeId(recipeId).stream()
+                .map(ri -> new RecipeIngredientDto(
+                        ri.getIngredient().getId(),
+                        ri.getIngredient().getName(),
+                        ri.getQuantity(),
+                        ri.getIngredient().getUnit().getDisplayName().toString()))
+                .toList();
+    }
+
 
     /**
      * מחיקה של כל המצרכים למתכון מסוים

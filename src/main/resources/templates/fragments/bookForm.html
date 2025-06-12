@@ -1,0 +1,68 @@
+<div th:fragment="bookForm(editMode)">
+    <form th:action="@{${editMode} ? '/editBook' : '/addBook'}" th:object="${book}"
+          id="addBook-form" th:attr="data-mode=${editMode}" method="post" enctype="multipart/form-data">
+
+        <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+        <input type="hidden" th:if="${editMode}" th:field="*{id}" />
+
+        <div class="mb-3">
+            <label for="name" class="form-label">שם הספר</label>
+            <input id="name" type="text" class="form-control" th:field="*{name}" required />
+            <div class="text-danger small" id="name-error"
+                 th:text="${#fields.hasErrors('name')} ? ${#fields.errors('name')} : ''"></div>
+        </div>
+
+        <div class="mb-3">
+            <label for="author" class="form-label">שם הסופר</label>
+            <input id="author" type="text" class="form-control" th:field="*{author}" required />
+            <div class="text-danger small" id="author-error"
+                 th:text="${#fields.hasErrors('author')} ? ${#fields.errors('author')} : ''"></div>
+        </div>
+
+        <div class="mb-3">
+            <label for="category" class="form-label">קטגוריה</label>
+            <select id="category" class="form-select" th:field="*{category}" required>
+                <option value="">בחר קטגוריה</option>
+                <option th:each="cat : ${T(hac.project.enums.BooksCategory).values()}"
+                        th:value="${cat}" th:text="${cat.displayName}"></option>
+            </select>
+            <div class="text-danger small" id="category-error"
+                 th:text="${#fields.hasErrors('category')} ? ${#fields.errors('category')} : ''"></div>
+        </div>
+
+        <div class="mb-3">
+            <label for="description" class="form-label">תיאור</label>
+            <textarea id="description" rows="4" class="form-control" th:field="*{description}"></textarea>
+            <div class="text-danger small" id="description-error"
+                 th:text="${#fields.hasErrors('description')} ? ${#fields.errors('description')} : ''"></div>
+        </div>
+
+        <div class="mb-3">
+            <label for="price" class="form-label">מחיר</label>
+            <input id="price" type="number" class="form-control" th:field="*{price}" required min="0" />
+            <div class="text-danger small" id="price-error"
+                 th:text="${#fields.hasErrors('price')} ? ${#fields.errors('price')} : ''"></div>
+        </div>
+
+        <div class="mb-3">
+            <label for="stock" class="form-label">כמות במלאי</label>
+            <input id="stock" type="number" class="form-control" th:field="*{stock}" required min="0" />
+            <div class="text-danger small" id="stock-error"
+                 th:text="${#fields.hasErrors('stock')} ? ${#fields.errors('stock')} : ''"></div>
+        </div>
+
+        <div class="mb-4">
+            <label for="imageFileUpload" class="form-label">תמונה של הספר</label>
+            <input id="imageFileUpload" type="file" class="form-control" th:field="*{imageFileUpload}"
+                   name="imageFileUpload" th:required="${!editMode}" />
+            <div class="text-danger small" id="imageFileUpload-error"
+                 th:text="${#fields.hasErrors('imageFileUpload')} ? ${#fields.errors('imageFileUpload')} : ''"></div>
+        </div>
+
+        <button type="submit" class="btn btn-primary w-100"
+                th:text="${editMode} ? 'עדכן ספר' : 'הוסף ספר'"></button>
+    </form>
+
+    <!-- טעינת JS רק כשהטופס ב־DOM -->
+    <script th:src="@{/js/bookForm.js}" defer></script>
+</div>

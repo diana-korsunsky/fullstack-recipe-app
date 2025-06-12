@@ -1,0 +1,13 @@
+<div th:fragment="ingredientList (recipeId, ingredients)">
+    <div class="overflow-auto border rounded bg-white p-2" style="max-height: 280px;">
+        <ul class="list-group mb-2">
+            <li th:each="item : ${ingredients}" class="list-group-item">
+                <span th:text="${item.ingredientName}"></span> –
+                <span th:text="${item.quantity} + ' ' + ${item.unit}"></span>
+            </li>
+        </ul>
+    </div>
+
+    <a th:href="@{'/admin/recipe/' + ${recipeId} + '/ingredients'}"
+       class="btn btn-secondary btn-sm mt-2">ערוך רכיבים</a>
+</div>

@@ -25,7 +25,7 @@ public class ApplicationConfig  {
                 .authorizeHttpRequests((requests) -> requests
                         .requestMatchers( "/css/**","/js/**","/","/register","/index" , "/images/**","/adduser","/403").permitAll()
                         .requestMatchers("/main").hasAnyRole("USER", "ADMIN")
-                        .requestMatchers("/admin/**","/addBook","/manageBooks").hasRole("ADMIN")
+                        .requestMatchers("/admin/**","/addBook","/admin/recipe/**","/manageBooks","/editBook/**").hasRole("ADMIN")
 
                 )
                 .formLogin((form) -> form
@@ -43,7 +43,7 @@ public class ApplicationConfig  {
         )
 
 
-                // comment out these lines if you want to use the default error page:
+
                 .exceptionHandling(
                         (exceptionHandling) -> exceptionHandling
                                 .accessDeniedPage("/403")

@@ -20,6 +20,12 @@ public class RecipeService {
         return recipeRepository.findById(id).orElseThrow(() -> new IllegalArgumentException("המתכון לא נמצא"));
     }
 
+
+    public void  deleteById(long id) {
+         recipeRepository.deleteById(id);
+    }
+
+
     public boolean validateRecipeNameNotExists(String name) {
         return !recipeRepository.existsByName(name);
     }

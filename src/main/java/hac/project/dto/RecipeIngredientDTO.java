@@ -1,31 +1,15 @@
 package hac.project.dto;
+import lombok.*;
 
-public class RecipeIngredientDTO {
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
+@ToString
+
+public class RecipeIngredientDto {
     private Long ingredientId;
+    private String ingredientName;
     private double quantity;
-
-    // קונסטרקטורים
-    public RecipeIngredientDTO() {}
-
-    public RecipeIngredientDTO(Long ingredientId, double quantity) {
-        this.ingredientId = ingredientId;
-        this.quantity = quantity;
-    }
-
-    // גטרים וסטרים
-    public Long getIngredientId() {
-        return ingredientId;
-    }
-
-    public void setIngredientId(Long ingredientId) {
-        this.ingredientId = ingredientId;
-    }
-
-    public double getQuantity() {
-        return quantity;
-    }
-
-    public void setQuantity(double quantity) {
-        this.quantity = quantity;
-    }
+    private String unit;
 }

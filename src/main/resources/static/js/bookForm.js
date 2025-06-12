@@ -102,8 +102,10 @@
                 if (val.length > 100) return "התיאור צריך להיות באורך של עד 100 תווים";
             },
             price: (val) => {
-                if (!val) return "יש להזין מחיר";
+                if (!val) return "יש להזין את המחיר של הספר ";
                 if (isNaN(val) || Number(val) < 0) return "מחיר לא יכול להיות שלילי או טקסט";
+                if (!/^\d+$/.test(val)) return "מותר להזין רק מספרים שלמים";
+
                 return '';
             },
             stock: (val) => {
@@ -113,9 +115,19 @@
                 return '';
             },
             imageFileUpload: (val) => {
+                const file = imageFileUpload.files?.[0];
+                const allowedTypes = ['image/jpeg', 'image/png', 'image/jpg'];
+                const maxSize = 1 * 1024 * 1024;
                 const formMode =addBookForm.dataset.mode === 'true' ? 'edit' : 'add';
-                if (formMode === "add" && !val) return "יש להעלות תמונה";
+
+                if (!file) {return formMode === 'add' ? "יש להעלות תמונה של הספר" : '';}
+
+
+                if (!allowedTypes.includes(file.type)) {return "רק קבצי תמונה מסוג PNG או JPG מותרים";}
+                if (file.size > maxSize) {return "גודל הקובץ חורג מהמותר (עד 1MB)";}
+
                 return '';
+
             }
         };
 

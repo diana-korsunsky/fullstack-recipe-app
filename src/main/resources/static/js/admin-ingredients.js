@@ -38,7 +38,6 @@
                     const updatedHtml = await apiCall("/admin/ingredients/fragment", "GET");
                     tableBody.innerHTML = updatedHtml;
                 } catch (e) {
-                    // לא נציג שגיאה נוספת
                 } finally {
                     if (loader) loader.style.display = "none";
                 }

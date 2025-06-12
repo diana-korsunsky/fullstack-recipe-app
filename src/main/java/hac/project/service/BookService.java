@@ -15,9 +15,19 @@ public class BookService {
     @Autowired
     private BookRepository bookRepository;
 
+
+    public void deleteById(Long id) {
+        bookRepository.deleteById(id);
+    }
+
     public List<Book> getAllBooks() {
         return bookRepository.findAll();
     }
+
+
+    public Book getBookById(Long id) {
+        return bookRepository.findById(id).orElseThrow(()->
+                new IllegalArgumentException("ספר לא נמצא "));}
 
     public boolean validateBookNameNotExists(String name) {
         return !bookRepository.existsByName(name);

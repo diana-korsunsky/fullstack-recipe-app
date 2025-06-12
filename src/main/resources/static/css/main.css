@@ -1,5 +1,5 @@
-/* === רקע כללי === */
-body {
+/* === דפי טפסים === */
+body.form-page {
     background: linear-gradient(135deg, #fdfcfb, #e2d1c3);
     min-height: 100vh;
     margin: 0;
@@ -13,49 +13,258 @@ body {
     font-size: 1em;
 }
 
-/* === לוגו בראש הדף === */
-.logo-container {
+/* === דף התחברות ספציפי === */
+body.login-page {
+    background: linear-gradient(135deg, #fff5e4, #ffe1e1);
+    min-height: 100vh;
+    margin: 0;
+    padding: 20px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* לוגו בעמוד התחברות */
+
+
+/* כרטיס התחברות */
+.login-page .card {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+    max-width: 800px !important;
+    width: 90%;
+    padding: 4rem !important;
+    margin: 2rem auto;
+}
+
+.login-page .card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+}
+
+/* כותרת עמוד התחברות */
+.login-page h2 {
+    font-size: 2.8rem !important;
+    font-weight: 600;
+    /*color: #2c3e50;*/
+    margin-bottom: 3rem !important;
+    /*text-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);*/
+    line-height: 1.3;
+}
+
+/* שדות טופס התחברות */
+.login-page .form-control {
+    border: 2px solid #e8e8e8;
+    border-radius: 15px;
+    padding: 20px 24px;
+    font-size: 1.3rem;
+    transition: all 0.3s ease;
+    background: rgba(255, 255, 255, 0.8);
+    direction: rtl;
+    text-align: right;
+    min-height: 60px;
+}
+
+.login-page .form-control:focus {
+    border-color: #000911;
+    box-shadow: 0 0 0 0.3rem rgb(0, 9, 17);
+    background: rgba(255, 255, 255, 1);
+    outline: none;
+}
+
+.login-page .form-label {
+    font-weight: 600;
+    /*color: #000911;*/
+    margin-bottom: 15px;
+    font-size: 1.3rem;
+    text-align: right;
+    display: block;
+}
+
+/*.login-page .mb-3 {*/
+/*    !*margin-bottom: 2.5rem !important;*!*/
+/*}*/
+
+/* כפתור התחברות */
+.login-page .btn-primary {
+    background: linear-gradient(135deg, #db9b9b, #e08074);
+    border: none;
+    border-radius: 15px;
+    padding: 20px 40px;
+    font-size: 1.5rem;
+    font-weight: 600;
+    width: 100%;
+    transition: all 0.3s ease;
+    text-transform: none;
+    /*box-shadow: 0 4px 15px rgb(0, 9, 17);*/
+    margin-top: 2.5rem;
+    min-height: 70px;
+}
+
+.login-page .btn-primary:hover {
+    /*background: linear-gradient(135deg, #ff4d3d, #ff6f61);*/
+    transform: translateY(-2px);
+    /*box-shadow: 0 6px 20px rgba(255, 111, 97, 0.4);*/
+}
+
+.login-page .btn-primary:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 10px rgba(255, 111, 97, 0.3);
+}
+
+/* הודעות שגיאה */
+.login-page .alert-danger {
+    /*background: linear-gradient(135deg, #ffe6e6, #ffcccc);*/
+    /*border: 1px solid #ff9999;*/
+    /*color: #cc0000;*/
+    border-radius: 15px;
+    padding: 20px 24px;
+    font-size: 1.1rem;
+    font-weight: 500;
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(204, 0, 0, 0.1);
+    margin-bottom: 2rem;
+}
+
+/* שגיאות שדות */
+.login-page .text-danger {
+    /*color: #dc3545;*/
+    font-size: 1.05rem;
+    margin-top: 10px;
+    text-align: right;
+}
+
+/* קישור חזרה לדף הבית */
+.login-page .text-secondary {
+    color: #6c757d !important;
+    font-size: 1.1rem;
+    transition: color 0.3s ease;
+    text-decoration: none !important;
+    margin-top: 2rem;
+    display: inline-block;
+}
+
+.login-page .text-secondary:hover {
+    color: #ff6f61 !important;
+    text-decoration: underline !important;
+}
+
+/* רספונסיבי */
+@media (max-width: 768px) {
+    .login-page .logo-container {
+        transform: scale(1.2);
+        top: 15px;
+        right: 15px;
+    }
+
+
+
+    .login-page h2 {
+        font-size: 2.2rem !important;
+    }
+
+    .login-page .btn-primary {
+        padding: 18px 32px;
+        font-size: 1.3rem;
+        min-height: 65px;
+    }
+
+    .login-page .form-control {
+        padding: 18px 22px;
+        font-size: 1.2rem;
+        min-height: 55px;
+    }
+
+    .login-page .form-label {
+        font-size: 1.2rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .login-page .logo-container {
+        transform: scale(1);
+        top: 10px;
+        right: 10px;
+    }
+
+    .login-page h2 {
+        font-size: 1.8rem !important;
+        margin-bottom: 2.5rem !important;
+    }
+
+    .login-page .card {
+        padding: 2.5rem !important;
+        margin: 15px 5px;
+        width: 98%;
+    }
+
+    .login-page .btn-primary {
+        padding: 16px 28px;
+        font-size: 1.2rem;
+        min-height: 60px;
+    }
+
+    .login-page .form-control {
+        padding: 16px 20px;
+        font-size: 1.1rem;
+        min-height: 50px;
+    }
+
+    .login-page .form-label {
+        font-size: 1.1rem;
+    }
+}
+
+/* ===== שאר הסגנונות המקוריים ===== */
+body .logo-container {
     position: absolute;
     top: 10px;
     right: 10px;
     z-index: 999;
+    transform-origin: top right;
+    transform: scale(2.2);
 }
 
-.logo-image {
-    display: block;
-    margin: auto;
-    max-width: 100%;
-    height: auto;
+body.form-page .book-image {
+    width: 100% !important;
+    height: 200px !important;
+    object-fit: contain !important;
+    object-position: center !important;
+    display: block !important;
+    background-color: #f8f9fa !important;
+    padding: 5px !important;
+    border-radius: 8px !important;
 }
 
-/* === קונטיינר כללי / טופס === */
-.container {
-    max-width: 600px;
-    background: white;
+body.form-page .container {
+    max-width: 1200px;
+    width: 100%;
     padding: 30px;
-    border-radius: 1rem;
-    box-shadow: 0 0 15px rgba(0,0,0,0.1);
-    direction: rtl;
-    text-align: right;
+    border-radius: 0;
+    box-shadow: none;
 }
 
-/* === טיפוגרפיה === */
-h1, h2 {
-    font-size: 2.5rem;
+body.form-page h1, body.form-page h2 {
+    font-size: 3.5rem;
     margin-bottom: 1rem;
     color: #333;
 }
 
-/* === תוויות === */
-label {
+body.form-page h1.display-4 {
+    font-size: 5.5rem;
+}
+
+body.form-page label {
     font-weight: bold;
     display: block;
     margin-top: 15px;
     text-align: right;
 }
 
-/* === שדות טופס === */
-input, select, textarea {
+body.form-page input,
+body.form-page select,
+body.form-page textarea {
     width: 100%;
     padding: 10px;
     margin-top: 5px;
@@ -65,12 +274,11 @@ input, select, textarea {
     font-size: 1em;
 }
 
-/* === כפתורים כלליים === */
-button, .btn {
+body.form-page button,
+body.form-page .btn {
     margin-top: 20px;
     width: 100%;
     padding: 12px;
-    background-color: #ff6f61;
     border: none;
     color: white;
     font-size: 1.1em;
@@ -79,59 +287,163 @@ button, .btn {
     transition: background-color 0.3s ease;
 }
 
-button:hover, .btn-primary:hover {
+/*button:not(.btn-warning):not(.btn-danger):not(.btn-success):not(.btn-primary),*/
+/*body.form-page .btn:not(.btn-warning):not(.btn-danger):not(.btn-success):not(.btn-primary) {*/
+/*    background-color: #ff6f61;*/
+/*}*/
+
+button:hover:not(.btn-warning):not(.btn-danger):not(.btn-success):not(.btn-primary),
+body.form-page .btn:hover:not(.btn-warning):not(.btn-danger):not(.btn-success):not(.btn-primary) {
     background-color: #ff4d3d;
 }
 
-/* === כפתור התחברות === */
-.btn-primary {
+body.form-page .btn-primary {
     background-color: #ff6f61;
     border-color: #ff6f61;
 }
 
-.btn-primary:hover {
+body.form-page .btn-primary:hover {
     background-color: #ff4d3d;
     border-color: #ff4d3d;
 }
 
-/* === כפתור הרשמה / הצלחה === */
-.btn-success {
+body.form-page .btn-success {
     background-color: #45b29a;
     border-color: #45b29a;
 }
 
-.btn-success:hover {
+body.form-page .btn-success:hover {
     background-color: #379f88;
     border-color: #379f88;
 }
 
-/* === כפתור מסגרת ירוק === */
-.btn-outline-success {
+body.form-page .btn-outline-success {
     color: #45b29a;
     border: 1px solid #45b29a;
     background-color: transparent;
 }
 
-.btn-outline-success:hover {
+body.form-page .btn-outline-success:hover {
     background-color: #45b29a;
     color: white;
 }
 
-/* === הודעות שגיאה והצלחה === */
-.error, p.error, .alert-danger {
+body.form-page .error,
+body.form-page p.error,
+body.form-page .alert-danger {
     color: red;
     font-weight: bold;
     font-size: 0.9em;
     margin-top: 5px;
 }
 
-.alert-success {
+body.form-page .alert-success {
     color: green;
     font-weight: bold;
     margin-top: 10px;
 }
 
-/* === כרטיסים (למשל דף נחיתה / התחברות) === */
+body.form-page .card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border-radius: 1rem;
+}
+
+body.form-page .card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+}
+
+body.form-page div.logout {
+    float: right;
+}
+
+body.form-page .bg-main {
+    background: linear-gradient(135deg, #fff5e4, #ffe1e1);
+}
+
+
+
+body.form-page .book-card {
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+body.form-page .book-actions {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 1rem;
+}
+
+body.form-page thead th {
+    position: sticky;
+    top: 0;
+    background-color: #f8f9fa;
+    z-index: 10;
+}
+
+body.form-page .selected-row {
+    background-color: #d1e7dd;
+}
+
+body.form-page .unit-label {
+    font-size: 0.9em;
+    color: #555;
+    margin-right: 5px;
+}
+
+body.form-page #searchBox {
+    display: block;
+    margin: 0 auto 20px auto;
+    padding: 10px;
+    font-size: 1em;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    max-width: 300px;
+}
+
+body.form-page .quantity-input {
+    width: 100%;
+    text-align: center;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    padding: 5px;
+}
+
+body.form-page table.table {
+    border-collapse: collapse;
+    width: 100%;
+    margin-top: 1rem;
+    background-color: white;
+}
+
+body.form-page table.table th,
+body.form-page table.table td {
+    padding: 12px;
+    border: 1px solid #dee2e6;
+}
+
+body.form-page table.table thead {
+    background-color: #f1f1f1;
+}
+
+body.form-page table.table tbody tr:hover {
+    background-color: #f9f9f9;
+}
+
+/* סגנונות כלליים */
+.bg-main {
+    background: linear-gradient(135deg, #fff5e4, #ffe1e1);
+}
+
+.alert-danger, .error, #errorModalBody {
+    color: red;
+    font-weight: bold;
+    font-size: 0.9em;
+}
+
 .card {
     transition: transform 0.3s ease, box-shadow 0.3s ease;
     border-radius: 1rem;
@@ -142,55 +454,234 @@ button:hover, .btn-primary:hover {
     box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
 }
 
-/* === אזור יציאה (logout) === */
-div.logout {
-    float: right;
-}
-
-/* === רקע מותאם לדפי login/register === */
-.bg-main {
+/* === סגנונות דף נחיתה === */
+body.landing-page {
     background: linear-gradient(135deg, #fff5e4, #ffe1e1);
+    min-height: 100vh;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #2c3e50;
+    overflow-x: hidden;
+    position: relative;
 }
 
-.login-page .btn-primary {
+
+/* קונטיינר ראשי */
+.welcome-container {
+    margin: 0 auto;
+    padding: 4rem 2rem;
+    text-align: center;
+
+}
+
+
+
+/* כותרת ראשית */
+.landing-page h1.display-5 {
+    font-size: 4.5rem;
+    font-weight: 700;
+    margin-bottom: 2rem;
+    color: #2c3e50;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    position: relative;
+    display: inline-block;
+}
+
+
+
+/* טקסט מידע */
+.landing-page p {
+    font-size: 1.4rem;
+    margin-bottom: 3rem;
+    line-height: 1.6;
+    color: #34495e;
+}
+
+/* כפתורים */
+.landing-page .btn {
+    padding: 1.2rem 2.5rem;
+    font-size: 1.3rem;
+    font-weight: 600;
+    border-radius: 50px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    margin: 0.8rem;
+    min-width: 250px;
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.landing-page .btn::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
     width: 100%;
-    font-size: 1.2em;
-    padding: 12px;
+    height: 100%;
+    background: linear-gradient(135deg, #a1abbd, #6e8ab8);
+    z-index: -1;
 }
 
-/* === תצוגת רשת של כרטיסי ספרים === */
+
+
+.landing-page .btn-primary {
+    border: none;
+    color: white;
+}
+
+.landing-page .btn-lg {
+    padding: 1.5rem 3rem;
+    font-size: 1.5rem;
+}
+
+.landing-page .btn:hover {
+
+    box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+}
+
+/* טופס התנתקות */
+.logout-form {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    z-index: 100;
+}
+
+.logout-form .btn {
+    padding: 0.8rem 1.5rem;
+    font-size: 1.4rem;
+    min-width: auto;
+    /*background: rgba(255,255,255,0.9);*/
+
+}
+
+/* הודעת משתמש מחובר */
+.user-status {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    padding: 0.8rem 1.5rem;
+    border-radius: 50px;
+    font-size: 1rem;
+}
+
+/* בלוקים לפי הרשאות */
+.admin-panel, .user-panel {
+
+    padding: 3rem;
+    border-radius: 20px;
+    margin: 2rem auto;
+    max-width: 800px;
+
+}
+
+.admin-panel p, .user-panel p {
+    font-size: 1.6rem;
+    margin-bottom: 2rem;
+}
+
+
+
+    .welcome-container {
+        padding: 3rem 1rem;
+    }
+
+
+.container-recipes {
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 30px;
+    box-sizing: border-box;
+}
+
 .books-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
     gap: 2rem;
-    padding: 2rem;
     width: 100%;
-    max-width: 1400px;
     box-sizing: border-box;
 }
 
-/* === כרטיס ספר אישי === */
+/* === כרטיס אישי === */
 .book-card {
     background: white;
     border-radius: 1rem;
-    box-shadow: 0 0 15px rgba(0,0,0,0.1);
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
     padding: 1rem;
-    text-align: center;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    height: 100%;
+    text-align: center;
 }
 
-/* === תמונת ספר מוקטנת === */
+/* === תמונת כרטיס === */
 .book-image {
     width: 100%;
-    height: 220px;
-    object-fit: contain;
-    margin-bottom: 1rem;
+    height: 250px;
+    object-fit: cover;
+    object-position: center top;
+    display: block;
 }
 
-/* === טבלת בחירת רכיבים למתכון === */
+/* === כפתורים בכרטיס === */
+.book-card .btn-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-top: auto;
+}
+
+.book-card {
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.btn-group {
+    flex-direction: column;
+}
+
+.book-actions {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 1rem;
+}
+
+
+
+.container-recipes.btn-warning {
+    background-color: #f0ad4e;
+    color: white;
+}
+
+.container-recipes.btn-danger {
+    background-color: #d9534f;
+    color: white;
+}
+
+.container-recipes.btn-info {
+    background-color: #5bc0de;
+    color: white;
+}
+
+.container-recipes.btn-success {
+    background-color: #45b29a;
+    color: white;
+}
+
+.ingredients-section {
+    background: #f9f9f9;
+    padding: 10px;
+    border-radius: 8px;
+    margin-top: 10px;
+    text-align: right;
+}
+
+
 thead th {
     position: sticky;
     top: 0;
@@ -206,6 +697,11 @@ thead th {
     font-size: 0.9em;
     color: #555;
     margin-right: 5px;
+}
+
+body.form-page.recipe-page {
+    display: block;
+    text-align: right;
 }
 
 #searchBox {
@@ -253,13 +749,83 @@ table.table tbody tr:hover {
     background-color: #f9f9f9;
 }
 
-/* === רספונסיביות אם רוצים להפוך לרשת ברוחב צר === */
-@media (max-width: 768px) {
-    .books-grid {
-        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    }
 
-    .container {
-        padding: 15px;
-    }
+.formBook body {
+    background-color: white;
+    min-height: 100vh;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-size: 1em;
 }
+
+.formBook h1,
+.formBook h2 {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    color: #333;
+}
+
+.formBook label {
+    font-weight: bold;
+    display: block;
+    margin-top: 15px;
+    text-align: right;
+}
+
+.formBook input,
+.formBook select,
+.formBook textarea {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    box-sizing: border-box;
+    font-size: 1em;
+}
+
+.formBook button,
+.formBook .btn {
+    margin-top: 20px;
+    width: 100%;
+    padding: 12px;
+    border: none;
+    color: white;
+    font-size: 1.1em;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.formBook button:not(.btn-warning):not(.btn-danger):not(.btn-success):not(.btn-primary),
+.formBook .btn:not(.btn-warning):not(.btn-danger):not(.btn-success):not(.btn-primary) {
+    background-color: #ff6f61;
+}
+
+.formBook button:hover:not(.btn-warning):not(.btn-danger):not(.btn-success):not(.btn-primary),
+.formBook .btn:hover:not(.btn-warning):not(.btn-danger):not(.btn-success):not(.btn-primary) {
+    background-color: #ff4d3d;
+}
+
+.formBook .error,
+.formBook p.error,
+.formBook .alert-danger {
+    color: red;
+    font-weight: bold;
+    font-size: 0.9em;
+    margin-top: 5px;
+}
+
+.formBook .alert-success {
+    color: green;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+

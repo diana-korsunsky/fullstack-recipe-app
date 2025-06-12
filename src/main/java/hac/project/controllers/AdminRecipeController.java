@@ -1,14 +1,13 @@
 package hac.project.controllers;
 
+import hac.project.dto.RecipeIngredientDto;
 import hac.project.enums.Role;
 import hac.project.model.Book;
 import hac.project.model.Ingredient;
 import hac.project.model.Recipe;
-import hac.project.model.UserInfo;
-import hac.project.service.BookService;
 import hac.project.service.IngredientService;
 import hac.project.service.RecipeService;
-import hac.project.service.UserInfoService;
+import hac.project.service.RecipeIngredientService;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
@@ -19,25 +18,62 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 
-import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import java.io.IOException;
+import java.util.Base64;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 
 @Controller
-@RequestMapping("/admin/Recipe")
+@RequestMapping("/admin/recipe")
 public class AdminRecipeController {
-
 
     @Autowired
     private RecipeService recipeService;
+    @Autowired
+    private IngredientService ingredientService;
+
+    @Autowired
+    private RecipeIngredientService recipeIngredientService;
+
+    @GetMapping
+    public String menu(Model model) {
+        List<Recipe> recipes = recipeService.getAllRecipes();
+
+        Map<Long, String> images = new HashMap<>();
+
+        for (Recipe recipe : recipes) {
+            if (recipe.getImageFile() != null) {
+                String base64 = Base64.getEncoder().encodeToString(recipe.getImageFile());
+                images.put(recipe.getId(), base64);
+            }
+        }
+
+        model.addAttribute("recipes", recipes);
+        model.addAttribute("images", images);
+
+        return "admin/recipeMenu";
+    }
+
+
+    @GetMapping("/{id}/ingredients/fragment")
+    public String getIngredientsFragment(@PathVariable Long id, Model model) {
+        List<RecipeIngredientDto> ingredients = recipeIngredientService.findByRecipeId(id);
+        model.addAttribute("ingredients", ingredients);
+        model.addAttribute("recipeId", id);
+        return "fragments/ingredientsFragment :: ingredientList";
+    }
+
 
     @GetMapping("/add")
     public String addRecipe(Model model) {
         model.addAttribute("recipe", new Recipe());
         return "admin/addRecipe";
     }
+
+
     @PostMapping("/add")
     public String addRecipe(@Valid  Recipe recipe, BindingResult result, Model model)
     {
@@ -65,8 +101,7 @@ public class AdminRecipeController {
 
     }
 
-    @Autowired
-    private IngredientService ingredientService;
+
 
     @GetMapping("/{id}/ingredients")
     public String addIngredientsToRecipe(@PathVariable("id") Long recipeId, Model model) {
@@ -77,4 +112,27 @@ public class AdminRecipeController {
         model.addAttribute("ingredients", ingredients);
         return "admin/addIngredientsToRecipe";
     }
+
+
+
+    @GetMapping("/fragment")
+    public String fragment(Model model) {
+        List<Recipe> recipes = recipeService.getAllRecipes();
+
+        Map<Long, String> images = new HashMap<>();
+
+        for (Recipe recipe : recipes) {
+            if (recipe.getImageFile() != null) {
+                String base64 = Base64.getEncoder().encodeToString(recipe.getImageFile());
+                images.put(recipe.getId(), base64);
+            }
+        }
+
+        model.addAttribute("recipes", recipes);
+        model.addAttribute("images", images);
+
+        return "admin/recipeMenu :: recipesGrid";
+    }
+
 }
+

@@ -1,40 +1,45 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl"
       xmlns="http://www.w3.org/1999/xhtml"
-      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
-      xmlns:th="http://www.thymeleaf.org" >
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 
 <head th:insert="fragments/head.html :: head">
 </head>
-<body>
-<form id="login-form" th:action="@{/logout}" method="post" novalidate>
-    <div class="d-grid">
-        <button type="submit" class="btn btn-primary">התנתק</button>
-    </div>
+
+<body class="landing-page">
+
+<div th:insert="fragments/logo.html :: logo"></div>
+
+
+<!-- כפתור התנתקות -->
+<form id="logout-form" th:action="@{/logout}" method="post" novalidate class="logout-form">
+    <button type="submit" class="btn btn-primary">התנתק</button>
 </form>
 
-<h1>Welcome to the site!</h1>
+<div class="welcome-container ">
+    <!-- קטע שמופיע לכולם -->
+    <div    sec:authorize="isAuthenticated()">
+        <p>אתה מחובר כ <span sec:authentication="name" ></span> </p>
+    </div>
 
-<!-- קטע שמופיע רק לאדמין -->
-<div sec:authorize="hasRole('ADMIN')">
-    <p>שלום מנהל</p>
-    <a class="btn btn-primary btn-lg px-5" th:href="@{/manageBooks}">מעבר לדף ניהול הספרים </a>
+    <h1 class="display-5">אתר המתכונים של דיאנה וזוהר</h1>
+
+    <!-- קטע שמופיע רק לאדמין -->
+    <div  class="admin-panel" sec:authorize="hasRole('ADMIN')">
+
+        <a class="btn btn-primary btn-lg px-5" th:href="@{/manageBooks}">מעבר לניהול הספרים</a>
+        <a class="btn btn-primary btn-lg px-5" th:href="@{/admin/recipe}">מעבר לניהול המתכונים</a>
+        <a class="btn btn-primary btn-lg px-5" th:href="@{/admin/ingredients}">מעבר לניהול הרכיבים</a>
+    </div>
+
+    <!-- קטע שמופיע רק למשתמש רגיל -->
+    <div  class="user-panel" sec:authorize="hasRole('USER')">
+
+    </div>
 
 
 </div>
-
-<!-- קטע שמופיע רק למשתמש רגיל -->
-<div sec:authorize="hasRole('USER')">
-    <p>שלום משתמש יקר</p>
-
-</div>
-
-<!-- קטע שמופיע לכולם -->
-<div sec:authorize="isAuthenticated()">
-    <p>אתה מחובר כ <span sec:authentication="name"></span></p>
-</div>
-
-
 
 </body>
 </html>

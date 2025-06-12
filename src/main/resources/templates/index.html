@@ -5,29 +5,45 @@
 
 <head th:insert="fragments/head.html :: head"></head>
 
-<body>
+<body class="form-page">
+
 <div th:insert="fragments/logo.html :: logo"></div>
 
-<div sec:authorize="isAuthenticated()">
-    <p>שלום, <span sec:authentication="name"></span>! אתה מחובר.</p>
-</div>
-
-<div sec:authorize="isAnonymous()">
-    <p>שלום אורח! התחבר כדי להמשיך.</p>
-</div>
-<div class="container-fluid bg-light d-flex flex-column justify-content-center align-items-center min-vh-100 text-center">
-    <h1 class="display-4 fw-bold mb-3">שלום רב 👋</h1>
-    <h1 class="lead mb-4">הגעת לאתר המתכונים של דיאנה וזוהר 🍲<br>כאן תמצא עולם של טעמים, השראה, ותוכל לרכוש ספרי בישול!</h1>
-
-
-    <div th:if="${param.success}" class="alert alert-success text-center mt-3">
-        ההרשמה בוצעה בהצלחה! ניתן כעת להתחבר.
+<div  sec:authorize="isAuthenticated()">
+        <p>שלום, <span sec:authentication="name"></span>! אתה מחובר.</p>
+    </div>
+    <div sec:authorize="isAnonymous()">
+        <p>  שלום אורח! התחבר כדי להמשיך.</p>
     </div>
 
-    <div class="d-flex flex-column flex-sm-row gap-3">
-        <a class="btn btn-primary btn-lg px-5" th:href="@{/login}">התחברות</a>
-        <a class="btn btn-success btn-lg px-5" th:href="@{/register}">הרשמה</a>
+<div th:if="${param.success}" class="alert alert-success text-center mt-3 ">
+    ההרשמה בוצעה בהצלחה! ניתן כעת להתחבר.
+</div>
+
+<!-- תוכן מרכזי -->
+<div class="container-fluid vh-100 d-flex align-items-center justify-content-center">
+
+    <div class="row w-100 justify-content-center ">
+        <div class="col-12 col-md-8 col-lg-6 text-center">
+
+    <h1 class="display-4 fw-bold mb-5">שלום רב 👋</h1>
+
+    <h1 class="lead mb-4">
+        הגעת לאתר המתכונים של דיאנה וזוהר 🍲<br>
+        כאן תמצא עולם של טעמים, השראה, ותוכל לרכוש ספרי בישול!
+    </h1>
+
+
+
+    <div class=" gap-3 d-sm-flex justify-content-center">
+        <a class="btn btn-primary btn-md px-5 py-2 fs-2 w-auto" th:href="@{/login}">התחברות</a>
+        <a class="btn btn-success btn-md px-5 py-2 fs-2 w-auto" th:href="@{/register}">הרשמה</a>
     </div>
+
+        </div>
+    </div>
+
+
 </div>
 
 </body>
