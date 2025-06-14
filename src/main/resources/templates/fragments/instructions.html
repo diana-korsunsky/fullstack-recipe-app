@@ -1,0 +1,22 @@
+<!-- fragments/instructions.html -->
+<div th:fragment="instructions">
+    <div class="col-12">
+
+        <button type="button" id="back" class="btn btn-success  w-100 mt-3">חזרה לשלב הקודם</button>
+
+        <label for="instructions" class="form-label">אופן ההכנה:</label>
+
+        <textarea th:field="*{instructions}"
+                  id="instructions"
+                  class="form-control"
+                  rows="8"
+                  placeholder="כתוב כאן את כל שלבי ההכנה, לדוגמה:
+1. חותכים את הירקות
+2. מטגנים על אש בינונית
+3. מוסיפים מלח לפי הטעם..."></textarea>
+
+        <div class="text-danger small"
+             th:text="${#fields.hasErrors('instructions')} ? ${#fields.errors('instructions')} : ''">
+        </div>
+    </div>
+</div>

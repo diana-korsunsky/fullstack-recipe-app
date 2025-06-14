@@ -1,11 +1,15 @@
 package hac.project.service;
 
+import hac.project.enums.RecipeMainCategory;
+import hac.project.enums.RecipeSubCategory;
 import hac.project.model.Recipe;
 import hac.project.repo.RecipeRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.util.Arrays;
 import java.util.List;
+import java.util.stream.Collectors;
 
 @Service
 public class RecipeService {
@@ -19,6 +23,14 @@ public class RecipeService {
     public Recipe getRecipeById(long id) {
         return recipeRepository.findById(id).orElseThrow(() -> new IllegalArgumentException("המתכון לא נמצא"));
     }
+
+    public List<Recipe> getRecipesByMainCategory(RecipeMainCategory mainCategory) {
+        List<RecipeSubCategory> subCategories = Arrays.stream(RecipeSubCategory.values())
+                .filter(sub -> sub.getMainCategory() == mainCategory)
+                .collect(Collectors.toList());
+        return recipeRepository.findByCategoryIn(subCategories);
+    }
+
 
 
     public void  deleteById(long id) {

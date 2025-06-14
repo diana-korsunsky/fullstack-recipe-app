@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+<head th:insert="fragments/head.html :: head"></head>
+
+<body class="form-page recipe-page book-sale-page no-bg">
+
+<div th:insert= "fragments/menu.html :: menu"></div>
+
+<div class="mb-5 text-end logout-form">
+<button class="cart-button">
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" stroke="currentColor"
+         stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-shopping-cart"
+         viewBox="0 0 24 24">
+        <circle cx="9" cy="21" r="1"></circle>
+        <circle cx="20" cy="21" r="1"></circle>
+        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+    </svg>
+    <span class="cart-badge">0</span> <!--לא לשכוח!!!    צריך להוסיף SETION על מספר הפריטים בסל -->
+</button>
+</div>
+
+<h1 class="text-center my-4">ספרים למכירה</h1>
+
+<div  id="books-container"  th:fragment="booksGrid">
+    <div class="container container-recipes mt-4">
+        <div class="row justify-content-center g-4">
+            <h3 class="mb-5">כאן תוכלו למצוא ספרים שנכתבו כדי שתצליחו לבשל בבית בקלות, בהנאה ועם המון טעם</h3>
+            <div class="col-sm-12 col-md-6 col-lg-4" th:each="book : ${books}">
+                <div class="book-card-wrapper">
+                    <div th:if="${book.stock == 0}" class="out-of-stock-ribbon">חסר במלאי</div>
+
+                    <div class="book-card d-flex flex-column h-100" dir="rtl">
+                        <img th:if="${images[book.id] != null}"
+                             th:src="'data:image/jpeg;base64,' + ${images[book.id]}"
+                             alt="תמונת הספר" class="book-image"/>
+
+                        <div class="flex-grow-1 d-flex flex-column text-right">
+                            <h5 class="card-title mt-3" th:text="${book.name}">שם הספר</h5>
+                            <hr>
+                            <p class="card-text mb-2" th:text="${book.description}"></p>
+
+                            <div class="d-grid gap-2 mt-auto">
+                                <button type="button" class="btn-details">לפרטים נוספים</button>
+                                <button th:if="${book.stock > 0}" type="button" class="btn-cart">הוסף לסל 🛒</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

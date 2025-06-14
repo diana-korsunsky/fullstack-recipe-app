@@ -1,5 +1,6 @@
 package hac.project.controllers;
 
+import hac.project.enums.RecipeMainCategory;
 import hac.project.model.UserInfo;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -19,7 +20,11 @@ public class MyController {
 
 
     @GetMapping("/main")
-    public String main() {
+
+    public String main(Model model) {
+
+        model.addAttribute("categories", RecipeMainCategory.values());
+
         return "main";
     }
 

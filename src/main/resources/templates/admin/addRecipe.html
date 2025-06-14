@@ -1,11 +1,8 @@
-
 <!DOCTYPE html>
 <html lang="he" dir="rtl" xmlns:th="http://www.thymeleaf.org">
 
 <head th:insert="fragments/head.html :: head">
-
-    <title>הוספת  מתכון לאתר</title>
-
+    <title>הוספת מתכון לאתר</title>
 </head>
 
 <body>
@@ -14,43 +11,75 @@
 
     <h2 class="text-center mb-4">הוספת מתכון חדש לאתר</h2>
 
-    <form class="row g-3 needs-validation" th:action="@{/admin/recipe/add}" th:object="${recipe}" id="addRecipe-form" method="post" enctype="multipart/form-data" novalidate>
-        <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+    <form class="row g-3 needs-validation"
+          th:action="@{/admin/recipe/add}"
+          th:object="${recipe}"
+          id="addRecipe-form"
+          method="post"
+          enctype="multipart/form-data"
+          novalidate>
 
-        <div class="col-12">
-            <label for="name" class="form-label">שם המתכון:</label>
-            <input id="name" type="text" th:field="*{name}" class="form-control" required />
-            <div class="text-danger small" th:text="${#fields.hasErrors('name')} ? ${#fields.errors('name')} : ''"></div>
+
+        <!-- שלב 1 -->
+        <div id="step1">
+            <div class="col-12">
+                <label for="name" class="form-label">שם המתכון:</label>
+                <input id="name" type="text" th:field="*{name}" class="form-control" required />
+                <div class="text-danger small"  id="name-error"
+                     th:text="${#fields.hasErrors('name')} ? ${#fields.errors('name')} : ''"></div>
+            </div>
+
+            <div class="col-12">
+                <label for="category" class="form-label">קטגוריה:</label>
+                <select id="category" th:field="*{category}" class="form-select" required>
+                    <option value="">בחר קטגוריה</option>
+                    <option th:each="cat : ${T(hac.project.enums.RecipeSubCategory).values()}"
+                            th:value="${cat}" th:text="${cat.displayName}"></option>
+                </select>
+                <div class="text-danger small"  id="category-error"
+                     th:text="${#fields.hasErrors('category')} ? ${#fields.errors('category')} : ''"></div>
+            </div>
+
+            <div class="col-12">
+                <label for="description" class="form-label">טקסט חופשי:</label>
+                <textarea id="description" th:field="*{description}" rows="4" class="form-control"></textarea>
+                <div class="text-danger small" id="description-error"
+                     th:text="${#fields.hasErrors('description')} ? ${#fields.errors('description')} : ''"></div>
+            </div>
+
+            <div class="col-12">
+                <label for="imageFileUpload" class="form-label">תמונה של המתכון:</label>
+                <input id="imageFileUpload" type="file" th:field="*{imageFileUpload}" class="form-control" required />
+                <div class="text-danger small" id="imageFileUpload-error"
+                     th:text="${#fields.hasErrors('imageFileUpload')} ? ${#fields.errors('imageFileUpload')} : ''"></div>
+            </div>
+
+            <div class="col-12">
+                <button type="button" class="btn btn-primary w-100 mt-3"  id="next">המשך לשלב הבא</button>
+            </div>
         </div>
 
-        <div class="col-12">
-            <label for="category" class="form-label">קטגוריה:</label>
-            <select id="category" th:field="*{category}" class="form-select" required>
-                <option value="">בחר קטגוריה</option>
-                <option th:each="cat : ${T(hac.project.enums.RecipeSubCategory).values()}"
-                        th:value="${cat}" th:text="${cat.displayName}"></option>
-            </select>
-            <div class="text-danger small" th:text="${#fields.hasErrors('category')} ? ${#fields.errors('category')} : ''"></div>
+        <!-- שלב 2 -->
+        <div id="step2" class="d-none">
+            <div th:insert="fragments/instructions :: instructions"></div>
+
+            <div class="col-12">
+                <button type="submit" class="btn btn-success w-100 mt-3">הוסף מתכון ועבור לדף הוספת מצרכים</button>
+            </div>
         </div>
 
-        <div class="col-12">
-            <label for="description" class="form-label">טקסט חופשי:</label>
-            <textarea id="description" th:field="*{description}" rows="4" class="form-control"></textarea>
-            <div class="text-danger small" id="description-error"></div>
-        </div>
-
-        <div class="col-12">
-            <label for="imageFileUpload" class="form-label">תמונה של המתכון:</label>
-            <input id="imageFileUpload" type="file" th:field="*{imageFileUpload}" class="form-control" required />
-            <div class="text-danger small" th:text="${#fields.hasErrors('imageFileUpload')} ? ${#fields.errors('imageFileUpload')} : ''"></div>
-        </div>
-
-        <div class="col-12">
-            <button type="submit" class="btn btn-success w-100 mt-3">הוסף מתכון</button>
-        </div>
     </form>
+
+
+
 </div>
+
+<div th:insert="fragments/errorModal :: errorModal"></div>
+
 
 </body>
 
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="/js/addRecipe.js"></script>
 </html>

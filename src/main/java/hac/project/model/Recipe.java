@@ -30,6 +30,12 @@ public class Recipe {
     @Size(message = "התיאור צריך להיות באורך של עד 250 תווים",max = 250)
     private String description;
 
+
+    @Lob
+    @NotBlank(message = "יש להזין לפחות שלב אחד באופן ההכנה")
+    @Column(columnDefinition = "LONGTEXT")
+    private String instructions;
+
     @Transient
     private MultipartFile imageFileUpload;
 

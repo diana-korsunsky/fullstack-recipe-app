@@ -26,6 +26,7 @@ public class ApplicationConfig  {
                         .requestMatchers( "/css/**","/js/**","/","/register","/index" , "/images/**","/adduser","/403").permitAll()
                         .requestMatchers("/main").hasAnyRole("USER", "ADMIN")
                         .requestMatchers("/admin/**","/addBook","/admin/recipe/**","/manageBooks","/editBook/**").hasRole("ADMIN")
+                        .requestMatchers("/user/**").hasRole("USER")
 
                 )
                 .formLogin((form) -> form
