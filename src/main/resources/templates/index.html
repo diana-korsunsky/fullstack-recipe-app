@@ -1,50 +1,58 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl"
-      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
-      xmlns:th="http://www.thymeleaf.org">
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 
 <head th:insert="fragments/head.html :: head"></head>
 
-<body class="form-page">
+<body class="bg-light d-flex flex-column min-vh-100">
 
-<div th:insert="fragments/logo.html :: logo"></div>
-
-<div  sec:authorize="isAuthenticated()">
-        <p>שלום, <span sec:authentication="name"></span>! אתה מחובר.</p>
-    </div>
-    <div sec:authorize="isAnonymous()">
-        <p>  שלום אורח! התחבר כדי להמשיך.</p>
-    </div>
-
-<div th:if="${param.success}" class="alert alert-success text-center mt-3 ">
-    ההרשמה בוצעה בהצלחה! ניתן כעת להתחבר.
+<!-- Logo in top-right corner, styled via CSS to float above content -->
+<div class="logo-container">
+    <img src="/images/logo.png" alt="Website Logo" class="logo-img">
 </div>
 
-<!-- תוכן מרכזי -->
-<div class="container-fluid vh-100 d-flex align-items-center justify-content-center">
-
-    <div class="row w-100 justify-content-center ">
-        <div class="col-12 col-md-8 col-lg-6 text-center">
-
-    <h1 class="display-4 fw-bold mb-5">שלום רב 👋</h1>
-
-    <h1 class="lead mb-4">
-        הגעת לאתר המתכונים של דיאנה וזוהר 🍲<br>
-        כאן תמצא עולם של טעמים, השראה, ותוכל לרכוש ספרי בישול!
-    </h1>
-
-
-
-    <div class=" gap-3 d-sm-flex justify-content-center">
-        <a class="btn btn-primary btn-md px-5 py-2 fs-2 w-auto" th:href="@{/login}">התחברות</a>
-        <a class="btn btn-success btn-md px-5 py-2 fs-2 w-auto" th:href="@{/register}">הרשמה</a>
+<!-- Section for user status messages (authenticated or anonymous) -->
+<section class="container text-center my-3">
+    <!-- Message shown to logged-in users -->
+    <div sec:authorize="isAuthenticated()" class="fw-semibold fs-5 text-primary">
+        אתה מחובר כ: <span sec:authentication="name"></span>
     </div>
 
+    <!-- Message shown to guests -->
+    <div sec:authorize="isAnonymous()" class="text-muted fs-5">
+        שלום אורח. ניתן להתחבר או להירשם כדי להמשיך.
+    </div>
+
+    <!-- Registration success alert -->
+    <div th:if="${param.success}" class="alert alert-success text-center rounded-3 shadow-sm mt-3">
+        ההרשמה בוצעה בהצלחה. כעת אפשר להתחבר.
+    </div>
+</section>
+
+<!-- Main content area with background image defined in CSS class 'main-hero' -->
+<main class="container-fluid flex-grow-1 d-flex align-items-center justify-content-center py-5 main-hero">
+    <div class="row w-100 justify-content-center">
+        <div class="col-12 col-md-10 col-lg-8 col-xl-6">
+            <!-- Card with welcome message and login/register buttons -->
+            <div class="card shadow-lg border-0 p-5 text-center bg-white bg-opacity-75 rounded-4">
+                <h1 class="display-5 fw-bold text-dark mb-4">ברוכים הבאים לאתר המתכונים</h1>
+                <p class="lead mb-4 text-muted">
+                    כאן תוכלו למצוא מתכונים מכל הסוגים, טיפים קולינריים, וגם לרכוש ספרי בישול איכותיים.
+                </p>
+                <div class="d-flex flex-column flex-sm-row justify-content-center gap-3">
+                    <a th:href="@{/login}" class="btn btn-primary btn-lg px-4 shadow-sm">התחברות</a>
+                    <a th:href="@{/register}" class="btn btn-outline-primary btn-lg px-4 shadow-sm">הרשמה</a>
+                </div>
+            </div>
         </div>
     </div>
+</main>
 
-
-</div>
+<!-- Footer -->
+<footer class="text-center py-4 small text-muted">
+    &copy; 2025 אתר המתכונים של דיאנה וזוהר. כל הזכויות שמורות.
+</footer>
 
 </body>
 </html>

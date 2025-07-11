@@ -1,0 +1,21 @@
+<div th:fragment="commentSection(recipe, currentUser)" class="mt-5">
+    <h3 class="text-primary mb-4">תגובות</h3>
+
+    <!-- טופס הוספת תגובה -->
+    <form id="add-comment" class="mb-4 needs-validation" novalidate>
+        <input type="hidden" id="recipeId" th:value="${recipe.id}" />
+        <div class="mb-3">
+            <label for="description" class="form-label">התגובה שלך</label>
+            <textarea id="description" class="form-control" rows="3"
+                      placeholder="כתוב כאן את דעתך על המתכון..." required></textarea>
+            <div id="description-error" class="text-danger small mt-1"></div>
+        </div>
+        <div class="text-end">
+            <button type="submit" class="btn btn-primary">שלח תגובה</button>
+        </div>
+    </form>
+
+    <!-- כאן נבנה דינאמית את התגובות -->
+    <div id="comment-list" class="mt-4"></div>
+
+</div>

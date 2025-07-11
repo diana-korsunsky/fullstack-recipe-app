@@ -8,12 +8,15 @@
 </head>
 
 <body class="form-page recipe-page ">
-<div th:insert="fragments/logo.html :: logo"></div>
+<div th:insert="admin/menu.html :: adminMenu"></div>
+
 <!-- כפתור הוספת ספר -->
 
-<div class="mb-5 text-end logout-form">
-    <a th:href="@{/addBook}" class="btn btn-success">הוסף ספר חדש</a>
+<div class="book-add-btn-wrapper">
+    <a th:href="@{/addBook}" class="btn btn-add-book">הוסף ספר חדש</a>
 </div>
+
+
 
 <div  id="books-container"  th:fragment="booksGrid">
 
@@ -32,10 +35,10 @@
                 <hr>
                 <p class="card-text mb-2">
                     <strong>מחבר:</strong> <span th:text="${book.author}"></span><br><br>
-                    <strong>קטגוריה:</strong> <span th:text="${book.category}"></span><br><br>
+                    <strong>קטגוריה:</strong> <span th:text="${book.category.getDisplayName()}"></span><br><br>
                     <strong>כמות במלאי:</strong> <span th:text="${book.stock}"></span><br><br>
                     <strong>מחיר:</strong> <span th:text="${book.price}"></span> ₪<br><br>
-                    <strong>תיאור:</strong> <span th:text="${book.description}"></span>
+                    <strong>תיאור כללי:</strong> <span th:text="${book.shortDescription}"></span>
                 </p>
 
                 <div class="btn-group mt-auto">

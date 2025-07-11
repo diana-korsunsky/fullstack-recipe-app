@@ -7,13 +7,16 @@
         const bookName = document.getElementById('name');
         const author = document.getElementById('author');
         const category = document.getElementById('category');
-        const description = document.getElementById('description');
+        const shortDescription = document.getElementById('shortDescription');
+        const fullDescription = document.getElementById('fullDescription');
         const price = document.getElementById('price');
         const stock = document.getElementById('stock');
         const imageFileUpload = document.getElementById('imageFileUpload');
 
+
         const initAddBookForm = () => {
-            // Validate on input
+
+
             bookName.oninput = (e) => {
                 validateField('name', e.target.value);
             };
@@ -23,8 +26,11 @@
             category.oninput = (e) => {
                 validateField('category', e.target.value);
             };
-            description.oninput = (e) => {
-                validateField('description', e.target.value);
+            shortDescription.oninput = (e) => {
+                validateField('shortDescription', e.target.value);
+            };
+            fullDescription.oninput = (e) => {
+                validateField('fullDescription', e.target.value);
             };
             price.oninput = (e) => {
                 validateField('price', e.target.value);
@@ -72,7 +78,8 @@
                 name: bookName.value,
                 author: author.value,
                 category: category.value,
-                description: description.value,
+                shortDescription: shortDescription.value,
+                fullDescription: fullDescription.value,
                 price: price.value,
                 stock: stock.value,
                 imageFileUpload: imageFileUpload.value
@@ -98,14 +105,18 @@
                 if (!val.trim()) return "יש להזין את הקטגוריה של הספר";
                 return '';
             },
-            description: (val) => {
-                if (val.length > 100) return "התיאור צריך להיות באורך של עד 100 תווים";
+            shortDescription: (val) => {
+                if (!val.trim()) return "נא להזין תיאור קצר של הספר";
+
+                if (val.length > 200) return "התיאור הקצר של הספר לא יכול לעלות על 200 תווים";
+            },
+            fullDescription: (val) => {
+                if (!val.trim()) return "נא להזין תיאור מלא של הספר";
+                if (val.length > 2000) return "התיאור המלא של הספר לא יכול לעלות על 2000 תווים";
             },
             price: (val) => {
                 if (!val) return "יש להזין את המחיר של הספר ";
                 if (isNaN(val) || Number(val) < 0) return "מחיר לא יכול להיות שלילי או טקסט";
-                if (!/^\d+$/.test(val)) return "מותר להזין רק מספרים שלמים";
-
                 return '';
             },
             stock: (val) => {
@@ -117,29 +128,45 @@
             imageFileUpload: (val) => {
                 const file = imageFileUpload.files?.[0];
                 const allowedTypes = ['image/jpeg', 'image/png', 'image/jpg'];
-                const maxSize = 1 * 1024 * 1024;
+                const maxSize = 2 * 1024 * 1024;
                 const formMode =addBookForm.dataset.mode === 'true' ? 'edit' : 'add';
 
                 if (!file) {return formMode === 'add' ? "יש להעלות תמונה של הספר" : '';}
 
 
                 if (!allowedTypes.includes(file.type)) {return "רק קבצי תמונה מסוג PNG או JPG מותרים";}
-                if (file.size > maxSize) {return "גודל הקובץ חורג מהמותר (עד 1MB)";}
+                if (file.size > maxSize) {return "גודל הקובץ חורג מהמותר (עד 2MB)";}
 
                 return '';
 
             }
         };
+        const showErrorModal = (message) => {
+            const errorModalBody = document.getElementById("errorModalBody");
+            if (errorModalBody) errorModalBody.textContent = message;
+            const modal = new bootstrap.Modal(document.getElementById("errorModal"));
+            modal.show();
+        };
+        const checkServerError = () => {
+            const errorMessageInput = document.getElementById("errorMessageInput");
+            if (errorMessageInput && errorMessageInput.value) {
+                showErrorModal(errorMessageInput.value);
+            }
+        };
+
 
 
         return {
-            initAddBookForm
+            initAddBookForm,
+            checkServerError
         };
 
     })();
 
     document.addEventListener('DOMContentLoaded', () => {
         newBook.initAddBookForm();
+        newBook.checkServerError();
+
     });
 
 })();

@@ -75,19 +75,7 @@
 
             try {
                 await window.apiCall(`/admin/api/recipe/${recipeId}/ingredients`, "POST", dataToSend);
-
-                const toastEl = document.getElementById('successToast');
-                const toastBody = document.getElementById('successToastBody');
-                toastBody.textContent = "הרכיבים נשמרו במתכון בהצלחה";
-
-                const toast = bootstrap.Toast.getOrCreateInstance(toastEl);
-                toast.show();
-
-                // מעבר לדף אחר לאחר 3 שניות
-                setTimeout(() => {
-                    window.location.href = "/admin/recipe";
-                }, 3000);
-
+                window.location.href = "/admin/recipe";
             }
             catch (error) {
                 const modal = getErrorModal();

@@ -38,19 +38,15 @@ public class RecipeIngredientApiController {
     }
 
 
-
     @DeleteMapping("{id}")
-    public ResponseEntity<?> deleteRecipe(@PathVariable Long id) {
+    @ResponseBody
+    public void deleteRecipe(@PathVariable Long id) {
         Recipe recipe = recipeService.getRecipeById(id);
-
         if (recipe == null) {
             throw new IllegalArgumentException("המתכון לא נמצא");
         }
-
         recipeService.deleteById(id);
-        return ResponseEntity.ok().build();
     }
-
 
 
 

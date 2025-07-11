@@ -1,0 +1,67 @@
+<!-- ===== Admin Homepage (main-admin.html) ===== -->
+<!DOCTYPE html>
+<html lang="he" dir="rtl"
+      xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+<head th:insert="fragments/head.html :: head">
+    <title>ניהול האתר - דיאנה וזוהר</title>
+</head>
+
+<body class="landing-page">
+<!-- Admin navigation bar -->
+<div th:insert="admin/menu.html :: adminMenu"></div>
+
+<div class="container py-5">
+    <!-- Welcome message for authenticated admin -->
+    <div sec:authorize="isAuthenticated()" class="text-center mb-4">
+        <p class="lead">שלום מנהל/ת <span sec:authentication="name"></span></p>
+    </div>
+
+    <!-- Centered content area with responsive layout -->
+    <div class="row justify-content-center">
+        <div class="col-12 col-sm-10 col-md-8 col-lg-6">
+
+            <!-- Show this if there are pending comments -->
+            <p th:if="${pendingComments > 0}"
+               class="text-danger small d-table mx-auto">
+                <a th:href="@{/admin/manageComment}" class="text-decoration-none text-danger fw-bold">
+                    ישנן <span th:text="${pendingComments}"></span> תגובות שממתינות לאישור!
+                </a>
+            </p>
+
+            <!-- Show this if there are no pending comments but there are pending orders -->
+            <p th:if="${pendingComments == 0 and pendingOrders > 0}"
+               class="text-muted small d-table mx-auto mt-2">
+                אין תגובות שממתינות לאישור.
+            </p>
+
+            <!-- Show this if there are pending orders -->
+            <p th:if="${pendingOrders > 0}"
+               class="text-danger small d-table mx-auto mt-2">
+                <a th:href="@{/admin/order/management}" class="text-decoration-none text-danger fw-bold">
+                    ישנן <span th:text="${pendingOrders}"></span> הזמנות שממתינות לטיפול!
+                </a>
+            </p>
+
+            <!-- Show this if there are no pending orders but there are pending comments -->
+            <p th:if="${pendingOrders == 0 and pendingComments > 0}"
+               class="text-muted small d-table mx-auto mt-2">
+                אין הזמנות שממתינות לטיפול.
+            </p>
+
+            <!-- Show this if there are neither pending comments nor pending orders -->
+            <p th:if="${pendingOrders == 0 and pendingComments == 0}"
+               class="text-muted small d-table mx-auto mt-3">
+                אין תגובות או הזמנות שממתינות לטיפול כרגע
+            </p>
+
+        </div>
+    </div>
+</div>
+
+<!-- Bootstrap JS bundle -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

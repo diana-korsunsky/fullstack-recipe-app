@@ -1,40 +1,81 @@
 package hac.project.service;
 
 import hac.project.enums.RecipeMainCategory;
-import hac.project.enums.RecipeSubCategory;
 import hac.project.model.Recipe;
 import hac.project.repo.RecipeRepository;
+import jakarta.persistence.EntityNotFoundException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.util.Arrays;
 import java.util.List;
 import java.util.stream.Collectors;
+
+import static org.springframework.http.HttpStatus.NOT_FOUND;
 
 @Service
 public class RecipeService {
     @Autowired
     private RecipeRepository recipeRepository;
 
+
     public List<Recipe> getAllRecipes() {
         return recipeRepository.findAll();
     }
 
-    public Recipe getRecipeById(long id) {
-        return recipeRepository.findById(id).orElseThrow(() -> new IllegalArgumentException("המתכון לא נמצא"));
+    public Recipe getRecipeById(Long id) {
+        return recipeRepository.findById(id).orElseThrow(() ->
+                new EntityNotFoundException("המתכון עם מזהה " + id + " לא נמצא"));
     }
+
+
+    @Autowired
+    private RecipeRatingService ratingService;
+
+    /**
+     * מחזיר את המתכונים עם הדירוגים הממוצעים הגבוהים ביותר (עד למספר מוגבל).
+     */
+    public List<Recipe> getTopRatedRecipes(int limit) {
+        return recipeRepository.findAll().stream()
+                .filter(r -> r.getRatings() != null && !r.getRatings().isEmpty())
+                .sorted((r1, r2) -> {
+                    double avg1 = ratingService.getAverageRating(r1);
+                    double avg2 = ratingService.getAverageRating(r2);
+                    return Double.compare(avg2, avg1); // גבוהים קודם
+                })
+                .limit(limit)
+                .collect(Collectors.toList());
+    }
+
+
+    public List<Recipe> findByNameContainingIgnoreCase(String name) {
+        return recipeRepository.findByNameContainingIgnoreCase(name);
+    }
+
+    public boolean isValidRecipe(long id) {
+        if (recipeRepository.existsById(id)) {
+            return true;
+        }
+        throw new ResponseStatusException(NOT_FOUND, "המתכון לא נמצא");
+    }
+
 
     public List<Recipe> getRecipesByMainCategory(RecipeMainCategory mainCategory) {
-        List<RecipeSubCategory> subCategories = Arrays.stream(RecipeSubCategory.values())
-                .filter(sub -> sub.getMainCategory() == mainCategory)
-                .collect(Collectors.toList());
-        return recipeRepository.findByCategoryIn(subCategories);
+        return recipeRepository.findByCategory(mainCategory);
     }
 
 
 
-    public void  deleteById(long id) {
-         recipeRepository.deleteById(id);
+
+    @Transactional
+    public void deleteById(Long id) {
+        Recipe recipe = recipeRepository.findById(id)
+                .orElseThrow(() -> new EntityNotFoundException("Recipe not found"));
+
+        recipe.setDeleted(true);
+        recipeRepository.save(recipe);
     }
 
 

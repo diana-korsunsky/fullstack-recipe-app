@@ -22,6 +22,12 @@ public interface CommentRepository extends JpaRepository<Comment, Long> {
 
     void deleteByRecipeIdAndUserId(Long recipeId, Long userId);
 
+    List<Comment> findByRecipeIdAndApprovedTrueOrderByCreatedAtDesc(Long recipeId);
+
+    List<Comment> findByRecipeIdAndApprovedTrueAndDeletedFalseOrderByCreatedAtDesc(Long recipeId);
+
+    long countByApprovedFalseAndDeletedFalse();
+
     void deleteById(Long id);
 
     @Modifying

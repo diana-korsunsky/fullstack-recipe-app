@@ -1,5 +1,6 @@
 package hac.project;
 
+import hac.project.dto.CurrentPurchase;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
@@ -10,6 +11,8 @@ import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.provisioning.InMemoryUserDetailsManager;
 import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.web.context.annotation.SessionScope;
+
 import static org.springframework.security.config.Customizer.withDefaults;
 
 @Configuration
@@ -26,7 +29,7 @@ public class ApplicationConfig  {
                         .requestMatchers( "/css/**","/js/**","/","/register","/index" , "/images/**","/adduser","/403").permitAll()
                         .requestMatchers("/main").hasAnyRole("USER", "ADMIN")
                         .requestMatchers("/admin/**","/addBook","/admin/recipe/**","/manageBooks","/editBook/**").hasRole("ADMIN")
-                        .requestMatchers("/user/**").hasRole("USER")
+                        .requestMatchers("/user/**","/card/api/**").hasRole("USER")
 
                 )
                 .formLogin((form) -> form
@@ -63,5 +66,12 @@ public class ApplicationConfig  {
     public WebSecurityCustomizer webSecurityCustomizer() {
         return (web) -> web.ignoring().requestMatchers("/favicon.ico");
     }
+    @Bean
+    @SessionScope
+    public CurrentPurchase currentPurchase(){
+        return new CurrentPurchase();
+    }
+
+
 
 }

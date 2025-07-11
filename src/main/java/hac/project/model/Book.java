@@ -1,13 +1,12 @@
 package hac.project.model;
 
+import hac.project.enums.BooksCategory;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 import lombok.*;
-import org.aspectj.bridge.IMessage;
-import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.multipart.MultipartFile;
 
 import java.io.Serializable;
@@ -32,15 +31,21 @@ public class Book implements Serializable {
     @NotNull(message = "יש להזין כמות רצוייה של ספרים")
     private Integer stock;
 
-    @Size(message = "התיאור צריך להיות באורך של עד 100 תווים",max = 100)
-    private String description;
+    @NotBlank(message = "נא להזין תיאור מלא של הספר")
+    @Size(message = "התיאור המלא של הספר לא יכול לעלות על 2000 תווים", max = 2000)
+    private String fullDescription;
+
+    @NotBlank(message = "נא להזין תיאור קצר של הספר")
+    @Size(message = "התיאור הקצר של הספר לא יכול לעלות על 200 תווים", max = 200)
+    private String shortDescription;
 
     @Min(value = 0, message = "מחיר לא יכול להיות שלילי")
     @NotNull(message = "יש להזין מחיר")
     private double price;
 
-    @NotBlank(message = "יש להזין את הקטגוריה של הספר")
-    private String category;
+    @NotNull(message = "יש להזין את הקטגוריה של הספר")
+    @Enumerated(EnumType.STRING)
+    private BooksCategory category;
 
     @NotBlank(message = "יש להזין את שם הסופר")
     private String author;
@@ -52,5 +57,6 @@ public class Book implements Serializable {
     @Column(columnDefinition = "LONGBLOB")
     private byte[] imageFile;
 
+    private boolean deleted = false;
 
 }

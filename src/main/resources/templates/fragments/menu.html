@@ -37,8 +37,15 @@
                                                 <h6 class="fw-bold text-dark border-bottom pb-1" th:text="${category.displayName}"></h6>
                                             </a>
                                         </div>
+
+                                    </div>
+                                    <div class="col">
+                                        <a th:href="@{/user/recipes/favorites}" class="text-decoration-none">
+                                            <h6 class="fw-bold text-primary border-bottom pb-1">המועדפים שלי</h6>
+                                        </a>
                                     </div>
                                 </div>
+
 
                                 <!-- תמונה - רק במסך גדול -->
                                 <div class="d-none d-lg-block text-center" style="width: 200px;">
@@ -56,6 +63,15 @@
                         <a href="/user/books/" class="nav-link">ספרים</a>
                     </li>
 
+
+                    <li class="nav-item">
+                        <a href="/user/profile" class="nav-link">ניהול פרטים אישיים </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a href="/user/books/orderHistory" class="nav-link">ההזמנות שלי </a>
+                    </li>
+
                     <li class="nav-item">
                         <a href="/contact" class="nav-link">צור קשר</a>
                     </li>
@@ -69,9 +85,12 @@
                 </ul>
 
                 <div class="d-none d-lg-flex align-items-center">
-                    <!-- שדה חיפוש -->
-                    <form class="me-3" role="search" style="max-width: 250px;">
-                        <input class="form-control form-control-sm" type="search" placeholder="חיפוש מתכון..." aria-label="Search">
+
+
+                    <!-- שדה חיפוש סטטי -->
+                    <form class="me-3" role="search" th:action="@{/user/recipes/search}" method="get" style="max-width: 250px;">
+                        <input name="q" class="form-control form-control-sm" type="search"
+                               placeholder="חפש מתכון..." aria-label="Search">
                     </form>
 
                     <!-- כפתור התנתקות -->

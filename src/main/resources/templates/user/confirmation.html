@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+<head th:insert="fragments/head.html :: head"></head>
+
+<body class="bg-light text-center" dir="rtl">
+
+<div th:insert= "fragments/menu.html :: menu"></div>
+
+<div class="container d-flex justify-content-center align-items-center min-vh-100">
+    <div class="card shadow cfm-confirmation-card p-4 col-md-8 col-lg-6 bg-white">
+
+        <h2 class="text-success mb-3 cfm-title">תודה שרכשת!</h2>
+
+        <p class="lead cfm-subtitle">ההזמנה שלך התקבלה בהצלחה.</p>
+
+        <hr class="my-4">
+
+        <p class="mb-1 cfm-order-label">מספר ההזמנה שלך הוא:</p>
+        <p class="fs-5 fw-bold text-primary cfm-order-id">
+            <span th:text="${purchaseId}"></span>
+        </p>
+
+        <div class="mt-4">
+            <a href="/main" class="btn btn-primary me-2 cfm-home-btn">חזרה לדף הבית</a>
+        </div>
+
+    </div>
+</div>
+
+
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+<!--<script th:src="@{/js/user-books.js}" defer></script>-->
+</body>
+</html>

@@ -39,6 +39,7 @@ public class IngredientService {
         return ingredientRepository.findById(id).orElseThrow(() ->
                 new IllegalArgumentException("רכיב לא נמצא"));
     }
+
     public List<Ingredient> findByCategory(String category) {
         try {
             IngredientCategory enumCategory = IngredientCategory.valueOf(category.toUpperCase());

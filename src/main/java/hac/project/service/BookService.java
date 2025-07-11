@@ -23,6 +23,11 @@ public class BookService {
     public List<Book> getAllBooks() {
         return bookRepository.findAll();
     }
+    public List<Book> getAllActiveBooks() {
+        return bookRepository.findAllByDeletedFalse(); // אם יש לך את השדה deleted
+    }
+
+
 
 
     public Book getBookById(Long id) {

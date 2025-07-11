@@ -1,103 +1,63 @@
-(() => {
-    'use strict';
+const Register = (() => {
+    const registerForm = document.getElementById('register-form');
+    const fields = ['email', 'userName', 'password', 'firstName', 'lastName', 'address'];
+    const elements = Object.fromEntries(fields.map(id => [id, document.getElementById(id)]));
 
-    const Register = (() => {
+    const initRegisterForm = () => {
+        for (const id of fields) {
+            elements[id].oninput = (e) => validateField(id, e.target.value);
+        }
 
-        const registerForm = document.getElementById('register-form');
-        const email = document.getElementById('email');
-        const userName = document.getElementById('userName');
-        const password = document.getElementById('password');
+        registerForm.addEventListener('submit', (event) => {
+            event.preventDefault();
+            elements['email'].value = elements['email'].value.toLowerCase();
+            if (!validateForm()) return;
+            registerForm.submit();
+        });
+    };
 
-        const initRegisterForm = () => {
-            // Validate on input
-            email.oninput = (e) => {
-                validateField('email', e.target.value);
-            };
-            userName.oninput = (e) => {
-                validateField('userName', e.target.value);
-            };
-            password.oninput = (e) => {
-                validateField('password', e.target.value);
-            };
+    const validateField = (fieldName, value) => {
+        const rule = validationRules[fieldName];
+        const error = rule ? rule(value) : '';
 
-            // Validate on submit
-            registerForm.addEventListener('submit', (event) => {
-                event.preventDefault();
+        const errorElement = document.getElementById(`${fieldName}-error`);
+        const inputElement = elements[fieldName];
 
-                // Normalize email
-                email.value = email.value.toLowerCase();
+        if (errorElement && inputElement) {
+            errorElement.textContent = error;
+            inputElement.classList.remove('is-valid', 'is-invalid');
+            inputElement.classList.add(error ? 'is-invalid' : 'is-valid');
+        }
 
-                if (!validateForm()) return;
+        return !error;
+    };
 
-                registerForm.submit();
-            });
-        };
+    const validateForm = () => {
+        return fields.every(field => validateField(field, elements[field].value));
+    };
 
-        const validateField = (fieldName, value) => {
-            const rule = validationRules[fieldName];
-            const error = rule ? rule(value) : '';
+    const hebrewPattern = /^[א-ת ]+$/;
 
-            const errorElement = document.getElementById(`${fieldName}-error`);
-            const inputElement = document.getElementById(fieldName === 'emailRegister' ? 'email' : fieldName);
+    const validationRules = {
+        email: value => !value.trim() ? "יש להזין כתובת מייל" :
+            !/.+@.+\..+/.test(value) ? "יש להזין מייל תקין" : '',
 
-            if (errorElement && inputElement) {
-                errorElement.textContent = error;
+        userName: value => !value.trim() ? "יש להזין שם משתמש" :
+            !/^[A-Za-z1-9א-ת]+$/.test(value) ? "שם משתמש רק באותיות או ספרות" :
+                (value.length < 5 || value.length > 10) ? "אורך 5-10 תווים" : '',
 
-                // נקה קלאסים קודמים
-                inputElement.classList.remove('is-valid', 'is-invalid');
+        password: value => !value.trim() ? "יש להזין סיסמה" :
+            value.length < 6 ? "סיסמה באורך 6 תווים לפחות" : '',
 
-                if (error) {
-                    inputElement.classList.add('is-invalid'); // אדום
-                } else {
-                    inputElement.classList.add('is-valid');   // ירוק
-                }
-            }
+        firstName: value => !value.trim() ? "יש להזין שם פרטי" :
+            !hebrewPattern.test(value) ? "רק בעברית" : '',
 
-            return !error;
-        };
+        lastName: value => !value.trim() ? "יש להזין שם משפחה" :
+            !hebrewPattern.test(value) ? "רק בעברית" : '',
 
-        const validateForm = () => {
-            const fields = {
-                emailRegister: email.value,
-                userName: userName.value,
-                password: password.value
-            };
-            let isValid = true;
-            for (const [fieldName, value] of Object.entries(fields)) {
-                if (!validateField(fieldName, value)) isValid = false;
-            }
-            return isValid;
-        };
+        address: value => !value.trim() ? "יש להזין כתובת מגורים" : ''
+    };
 
-        const validationRules = {
-            email: (value) => {
-                if (!value.trim()) return "יש להזין כתובת מייל";
-                const pattern = /.+@.+\..+/;
-                if (!pattern.test(value)) return "יש להזין מייל תקין";
-                return '';
-            },
-            userName: (value) => {
-                if (!value.trim()) return "יש להזין שם משתמש";
-                const pattern = /^[A-Za-z1-9א-ת ]+$/;
-                if (!pattern.test(value)) return "שם משתמש צריך להכיל רק אותיות בעברית או באנגלית ומספרים";
-                if (value.length < 3 || value.length > 10) return "שם משתמש חייב להיות באורך 3-10 תווים";
-                return '';
-            },
-            password: (value) => {
-                if (!value.trim()) return "יש להזין סיסמה";
-                if (value.length < 3) return "הסיסמה חייבת להכיל לפחות 6 תווים";
-                return '';
-            }
-        };
-
-        return {
-            initRegisterForm
-        };
-
-    })();
-
-    document.addEventListener('DOMContentLoaded', () => {
-        Register.initRegisterForm();
-    });
-
+    return { initRegisterForm };
 })();
+document.addEventListener('DOMContentLoaded', Register.initRegisterForm);

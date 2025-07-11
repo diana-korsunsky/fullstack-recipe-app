@@ -1,6 +1,6 @@
 /* === דפי טפסים === */
 body.form-page {
-    background: linear-gradient(135deg, #fdfcfb, #e2d1c3);
+    /*background: linear-gradient(135deg, #fdfcfb, #e2d1c3);*/
     min-height: 100vh;
     margin: 0;
     padding: 0;
@@ -15,14 +15,14 @@ body.form-page {
 
 /* === דף התחברות ספציפי === */
 body.login-page {
-    background: linear-gradient(135deg, #fff5e4, #ffe1e1);
+    /*background: linear-gradient(135deg, #fff5e4, #ffe1e1);*/
     min-height: 100vh;
     margin: 0;
     padding: 20px;
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
-/* לוגו בעמוד התחברות */
+
 
 
 /* כרטיס התחברות */
@@ -35,7 +35,8 @@ body.login-page {
     max-width: 800px !important;
     width: 90%;
     padding: 4rem !important;
-    margin: 2rem auto;
+    /*margin: 2rem auto;*/
+    overflow: hidden;
 }
 
 .login-page .card:hover {
@@ -87,31 +88,31 @@ body.login-page {
 /*}*/
 
 /* כפתור התחברות */
-.login-page .btn-primary {
-    background: linear-gradient(135deg, #db9b9b, #e08074);
-    border: none;
-    border-radius: 15px;
-    padding: 20px 40px;
-    font-size: 1.5rem;
-    font-weight: 600;
-    width: 100%;
-    transition: all 0.3s ease;
-    text-transform: none;
-    /*box-shadow: 0 4px 15px rgb(0, 9, 17);*/
-    margin-top: 2.5rem;
-    min-height: 70px;
-}
+/*.login-page .btn-primary {*/
+/*    background: linear-gradient(135deg, #db9b9b, #e08074);*/
+/*    border: none;*/
+/*    border-radius: 15px;*/
+/*    padding: 20px 40px;*/
+/*    font-size: 1.5rem;*/
+/*    font-weight: 600;*/
+/*    width: 100%;*/
+/*    transition: all 0.3s ease;*/
+/*    text-transform: none;*/
+/*    !*box-shadow: 0 4px 15px rgb(0, 9, 17);*!*/
+/*    margin-top: 2.5rem;*/
+/*    min-height: 70px;*/
+/*}*/
 
-.login-page .btn-primary:hover {
-    /*background: linear-gradient(135deg, #ff4d3d, #ff6f61);*/
-    transform: translateY(-2px);
-    /*box-shadow: 0 6px 20px rgba(255, 111, 97, 0.4);*/
-}
+/*.login-page .btn-primary:hover {*/
+/*    !*background: linear-gradient(135deg, #ff4d3d, #ff6f61);*!*/
+/*    transform: translateY(-2px);*/
+/*    !*box-shadow: 0 6px 20px rgba(255, 111, 97, 0.4);*!*/
+/*}*/
 
-.login-page .btn-primary:active {
-    transform: translateY(0);
-    box-shadow: 0 2px 10px rgba(255, 111, 97, 0.3);
-}
+/*.login-page .btn-primary:active {*/
+/*    transform: translateY(0);*/
+/*    box-shadow: 0 2px 10px rgba(255, 111, 97, 0.3);*/
+/*}*/
 
 /* הודעות שגיאה */
 .login-page .alert-danger {
@@ -151,12 +152,12 @@ body.login-page {
 }
 
 /* רספונסיבי */
-@media (max-width: 768px) {
-    .login-page .logo-container {
-        transform: scale(1.2);
-        top: 15px;
-        right: 15px;
-    }
+/*@media (max-width: 768px) {*/
+/*    .login-page .logo-container {*/
+/*        transform: scale(1.2);*/
+/*        top: 15px;*/
+/*        right: 15px;*/
+/*    }*/
 
 
 
@@ -164,11 +165,11 @@ body.login-page {
         font-size: 2.2rem !important;
     }
 
-    .login-page .btn-primary {
-        padding: 18px 32px;
-        font-size: 1.3rem;
-        min-height: 65px;
-    }
+    /*.login-page .btn-primary {*/
+    /*    padding: 18px 32px;*/
+    /*    font-size: 1.3rem;*/
+    /*    min-height: 65px;*/
+    /*}*/
 
     .login-page .form-control {
         padding: 18px 22px;
@@ -179,14 +180,14 @@ body.login-page {
     .login-page .form-label {
         font-size: 1.2rem;
     }
-}
 
-@media (max-width: 480px) {
-    .login-page .logo-container {
-        transform: scale(1);
-        top: 10px;
-        right: 10px;
-    }
+
+/*@media (max-width: 480px) {*/
+/*    .login-page .logo-container {*/
+/*        transform: scale(1);*/
+/*        top: 10px;*/
+/*        right: 10px;*/
+/*    }*/
 
     .login-page h2 {
         font-size: 1.8rem !important;
@@ -199,11 +200,11 @@ body.login-page {
         width: 98%;
     }
 
-    .login-page .btn-primary {
-        padding: 16px 28px;
-        font-size: 1.2rem;
-        min-height: 60px;
-    }
+    /*.login-page .btn-primary {*/
+    /*    padding: 16px 28px;*/
+    /*    font-size: 1.2rem;*/
+    /*    min-height: 60px;*/
+    /*}*/
 
     .login-page .form-control {
         padding: 16px 20px;
@@ -214,16 +215,24 @@ body.login-page {
     .login-page .form-label {
         font-size: 1.1rem;
     }
-}
+
 
 /* ===== שאר הסגנונות המקוריים ===== */
-body .logo-container {
+.logo-container {
     position: absolute;
     top: 10px;
     right: 10px;
     z-index: 999;
-    transform-origin: top right;
-    transform: scale(2.2);
+}
+.logo-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.logo-img {
+    max-width: 65px;
+    height: auto;
 }
 
 body.form-page .book-image {
@@ -274,38 +283,39 @@ body.form-page textarea {
     font-size: 1em;
 }
 
-body.form-page button,
-body.form-page .btn {
-    margin-top: 20px;
-    width: 100%;
-    padding: 12px;
-    border: none;
-    color: white;
-    font-size: 1.1em;
-    border-radius: 8px;
-    cursor: pointer;
-    transition: background-color 0.3s ease;
-}
+/*body.form-page button,*/
+/*body.form-page .btn {*/
+/*    margin-top: 20px;*/
+/*    width: auto;*/
+/*    max-width: 100%;*/
+/*    padding: 12px;*/
+/*    border: none;*/
+/*    color: white;*/
+/*    font-size: 1.1em;*/
+/*    border-radius: 8px;*/
+/*    cursor: pointer;*/
+/*    transition: background-color 0.3s ease;*/
+/*}*/
 
 /*button:not(.btn-warning):not(.btn-danger):not(.btn-success):not(.btn-primary),*/
 /*body.form-page .btn:not(.btn-warning):not(.btn-danger):not(.btn-success):not(.btn-primary) {*/
 /*    background-color: #ff6f61;*/
 /*}*/
 
-button:hover:not(.btn-warning):not(.btn-danger):not(.btn-success):not(.btn-primary),
-body.form-page .btn:hover:not(.btn-warning):not(.btn-danger):not(.btn-success):not(.btn-primary) {
-    background-color: #ff4d3d;
-}
+/*button:hover:not(.btn-warning):not(.btn-danger):not(.btn-success):not(.btn-primary),*/
+/*body.form-page .btn:hover:not(.btn-warning):not(.btn-danger):not(.btn-success):not(.btn-primary) {*/
+/*    background-color: #ff4d3d;*/
+/*}*/
 
-body.form-page .btn-primary {
-    background-color: #ff6f61;
-    border-color: #ff6f61;
-}
+/*body.form-page .btn-primary {*/
+/*    background-color: #ff6f61;*/
+/*    border-color: #ff6f61;*/
+/*}*/
 
-body.form-page .btn-primary:hover {
-    background-color: #ff4d3d;
-    border-color: #ff4d3d;
-}
+/*body.form-page .btn-primary:hover {*/
+/*    background-color: #ff4d3d;*/
+/*    border-color: #ff4d3d;*/
+/*}*/
 
 body.form-page .btn-success {
     background-color: #45b29a;
@@ -328,14 +338,14 @@ body.form-page .btn-outline-success:hover {
     color: white;
 }
 
-body.form-page .error,
-body.form-page p.error,
-body.form-page .alert-danger {
-    color: red;
-    font-weight: bold;
-    font-size: 0.9em;
-    margin-top: 5px;
-}
+/*body.form-page .error,*/
+/*body.form-page p.error,*/
+/*body.form-page .alert-danger {*/
+/*    color: red;*/
+/*    font-weight: bold;*/
+/*    font-size: 0.9em;*/
+/*    margin-top: 5px;*/
+/*}*/
 
 body.form-page .alert-success {
     color: green;
@@ -357,9 +367,9 @@ body.form-page div.logout {
     float: right;
 }
 
-body.form-page .bg-main {
-    background: linear-gradient(135deg, #fff5e4, #ffe1e1);
-}
+/*body.form-page .bg-main {*/
+/*    background: linear-gradient(135deg, #fff5e4, #ffe1e1);*/
+/*}*/
 
 
 
@@ -429,14 +439,14 @@ body.form-page table.table thead {
     background-color: #f1f1f1;
 }
 
-body.form-page table.table tbody tr:hover {
-    background-color: #f9f9f9;
-}
+/*body.form-page table.table tbody tr:hover {*/
+/*    background-color: #f9f9f9;*/
+/*}*/
 
 /* סגנונות כלליים */
-.bg-main {
-    background: linear-gradient(135deg, #fff5e4, #ffe1e1);
-}
+/*.bg-main {*/
+/*    background: linear-gradient(135deg, #fff5e4, #ffe1e1);*/
+/*}*/
 
 .alert-danger, .error, #errorModalBody {
     color: red;
@@ -456,7 +466,7 @@ body.form-page table.table tbody tr:hover {
 
 /* === סגנונות דף נחיתה === */
 body.landing-page {
-    background: linear-gradient(135deg, #fff5e4, #ffe1e1);
+    /*background: linear-gradient(135deg, #fff5e4, #ffe1e1);*/
     min-height: 100vh;
     margin: 0;
     padding: 0;
@@ -506,7 +516,7 @@ body.landing-page {
     border-radius: 50px;
     box-shadow: 0 10px 20px rgba(0,0,0,0.1);
     margin: 0.8rem;
-    min-width: 250px;
+    min-width: auto;
     position: relative;
     overflow: hidden;
     z-index: 1;
@@ -803,15 +813,15 @@ table.table tbody tr:hover {
     transition: background-color 0.3s ease;
 }
 
-.formBook button:not(.btn-warning):not(.btn-danger):not(.btn-success):not(.btn-primary),
-.formBook .btn:not(.btn-warning):not(.btn-danger):not(.btn-success):not(.btn-primary) {
-    background-color: #ff6f61;
-}
+/*.formBook button:not(.btn-warning):not(.btn-danger):not(.btn-success):not(.btn-primary),*/
+/*.formBook .btn:not(.btn-warning):not(.btn-danger):not(.btn-success):not(.btn-primary) {*/
+/*    background-color: #ff6f61;*/
+/*}*/
 
-.formBook button:hover:not(.btn-warning):not(.btn-danger):not(.btn-success):not(.btn-primary),
-.formBook .btn:hover:not(.btn-warning):not(.btn-danger):not(.btn-success):not(.btn-primary) {
-    background-color: #ff4d3d;
-}
+/*.formBook button:hover:not(.btn-warning):not(.btn-danger):not(.btn-success):not(.btn-primary),*/
+/*.formBook .btn:hover:not(.btn-warning):not(.btn-danger):not(.btn-success):not(.btn-primary) {*/
+/*    background-color: #ff4d3d;*/
+/*}*/
 
 .formBook .error,
 .formBook p.error,
@@ -906,6 +916,7 @@ body.no-bg {
     background: white !important;
 }
 
+
 body.book-sale-page .book-card-wrapper {
     position: relative;
 }
@@ -972,14 +983,24 @@ body.book-sale-page .btn-details:hover {
 }
 /**/
 body.book-sale-page .cart-button {
-    position: relative;
+    position: relative; /* חובה כדי שה-badge יתמקם יחסית אליו */
     background-color: transparent;
     border: none;
     cursor: pointer;
-    font-size: 32px; /* הגדלת האייקון */
+    font-size: 32px;
     color: black;
-    float: left; /* זז לצד שמאל */
 }
+
+
+body.book-sale-page .cart-button-wrapper {
+    position: fixed;
+    top: 100px; /* היה 20px - הרחקה מהתנתק */
+    left: 20px;
+    z-index: 1050;
+}
+
+
+
 
 body.book-sale-page .cart-button svg {
     display: block;
@@ -989,15 +1010,283 @@ body.book-sale-page .cart-button svg {
 
 body.book-sale-page .cart-badge {
     position: absolute;
-    top: -8px; /* קצת התאמה למיקום */
-    left: -8px; /* כדי שיהיה בצד שמאל */
-    background-color: #aab8cb; /* הצבע הכחול-אפור */
+    top: -4px;
+    left: 7px; /* היה 22px – זז עוד שמאלה */
+    background-color: #aab8cb;
     color: white;
-    font-size: 14px; /* הגדלת גודל הטקסט */
     font-weight: bold;
     border-radius: 50%;
-    padding: 6px 9px; /* הגדלת הפדינג לגדול יותר */
+    padding: 4px 7px;
+    font-size: 12px;
+    min-width: 20px;
+    text-align: center;
     line-height: 1;
-    min-width: 24px; /* להגדיל את המינימום */
+}
+body.book-sale-page .toast-container {
+    position: fixed !important;
+    bottom: 1rem;
+    left: 1rem; /* היה right: 1rem */
+    right: auto;
+    z-index: 1100;
+    max-width: 320px;
+    width: auto;
+    padding: 1rem;
+    text-align: right;
+    direction: rtl;
+    font-size: 1rem;
+}
+
+body.book-sale-page .toast {
+    white-space: nowrap;
+    text-align: right;
+    direction: rtl;
+}
+
+
+.shoppingCart-item {
+    border: 1px solid #dee2e6;
+    border-radius: 12px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+    padding: 16px;
+    margin-bottom: 20px;
+    background-color: #fff;
+    transition: transform 0.2s ease;
+}
+
+.shoppingCart-item:hover {
+    transform: scale(1.01);
+}
+
+/* עיצוב תמונת הספר */
+.shoppingCart-item img {
+    max-width: 100px;
+    height: auto;
+    border-radius: 8px;
+}
+
+/* עיצוב שם הספר */
+.shoppingCart-item .book-title {
+    font-weight: bold;
+    font-size: 1.1rem;
+}
+
+/* מחיר כולל לכל שורה */
+.shoppingCart-item .item-total {
+    color: #28a745;
+    font-weight: bold;
+}
+
+/* טבלה סופית */
+.shoppingCart-summary {
+    border: 1px solid #ccc;
+    padding: 16px;
+    border-radius: 10px;
+    background-color: #f8f9fa;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+}
+
+/* כפתורים */
+.shoppingCart-buttons .btn {
+    margin-bottom: 8px;
+}
+
+.book-details-title {
+    letter-spacing: 1px;
+    color: #2c3e50;
+}
+
+.book-details-subtitle {
+    max-width: 700px;
+    margin: 0 auto;
+    color: #6c757d;
+}
+
+.book-details-image {
+    max-height: 450px;
+    object-fit: contain;
+    border-radius: 1rem;
+    background-color: #f8f9fa;
+    padding: 10px;
+}
+
+
+.book-details-description {
+    line-height: 1.8;
+    color: #444;
+}
+
+.book-details-author,
+.book-details-category {
+    font-size: 1rem;
+    color: #555;
+    margin-top: 0.5rem;
+}
+
+.book-details-price {
+    font-size: 1.6rem;
+    color: #1d7832;
+    font-weight: bold;
+    margin-top: 1rem;
+}
+
+.book-details-add-to-cart-btn {
+    background-color: #a81414;
+    color: white;
+    border-radius: 0.75rem;
+    padding: 0.75rem 1.5rem;
+    font-size: 1.2rem;
+    transition: background-color 0.3s ease;
+}
+
+.book-details-add-to-cart-btn:hover {
+    background-color: rgba(165, 40, 40, 0.98);
+}
+
+
+/**
+
+
+ */
+.comment-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 5px;
+}
+
+.comment-box {
+    display: flex;
+    flex-direction: column;
+    max-width: 600px;
+    padding: 10px;
+    margin: 10px auto;
+    background-color: #fff;
+    border-radius: 8px;
+}
+
+
+.admin-recipe-view-page .recipe-title-box {
+    padding: 2.5rem 1.5rem;
+    background: linear-gradient(135deg, #f8f9fa, #e0eafc);
+    border-radius: 30px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.05);
+    margin-bottom: 3rem;
     text-align: center;
 }
+
+.admin-recipe-view-page .recipe-title {
+    font-size: 3rem;
+    font-weight: 800;
+    color: #0d6efd;
+    letter-spacing: 1px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+    margin-bottom: 0.5rem;
+}
+
+.admin-recipe-view-page .recipe-title-box .meta-info {
+    font-size: 0.95rem;
+    color: #6c757d;
+    margin-bottom: 1rem;
+}
+
+.admin-recipe-view-page .recipe-title-box .btn-group {
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+
+
+.admin-recipe-view-page textarea.is-valid,
+.admin-recipe-view-page input.is-valid {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%2328a745' viewBox='0 0 16 16'%3E%3Cpath d='M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0zM6.97 10.03a.75.75 0 0 0 1.08.022l3.992-3.992a.75.75 0 0 0-1.06-1.06L7.5 8.439 6.02 6.97a.75.75 0 1 0-1.04 1.08l1.99 1.98z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: left 0.75rem center;
+    background-size: 1.2rem 1.2rem;
+    padding-right: 2.2rem; /* מרווח מימין – לא יעלה על הטקסט */
+}
+
+.admin-recipe-view-page textarea.is-invalid,
+.admin-recipe-view-page input.is-invalid {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%23dc3545' viewBox='0 0 16 16'%3E%3Cpath d='M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0zM4.646 4.646a.5.5 0 0 1 .708 0L8 7.293l2.646-2.647a.5.5 0 0 1 .708.708L8.707 8l2.647 2.646a.5.5 0 0 1-.708.708L8 8.707l-2.646 2.647a.5.5 0 0 1-.708-.708L7.293 8 4.646 5.354a.5.5 0 0 1 0-.708z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: left 0.75rem center;
+    background-size: 1.2rem 1.2rem;
+    padding-right: 2.2rem;
+}
+#star-rating i {
+    font-size: 2rem;
+    color: gray;
+    cursor: pointer;
+    transition: color 0.2s ease-in-out;
+}
+
+#star-rating i:hover,
+#star-rating i:hover ~ i {
+    color: lightgray;
+}
+
+#star-rating i.bi-star-fill {
+    color: gold;
+}
+
+.book-add-btn-wrapper {
+    display: flex;
+    justify-content: flex-start; /* לצד שמאל ב־RTL */
+    padding: 1rem;
+}
+
+.btn-add-book {
+    background-color: #e1948b;
+    color: white;
+    font-weight: bold;
+    padding: 0.4rem 1.2rem;
+    font-size: 0.9rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    display: inline-block;
+    width: auto;          /* כדי שלא יתפרס */
+    max-width: 200px;
+    text-align: center;
+
+}
+.btn-add-book {
+    background-color: #a0b3d3;
+    color: white;
+    font-weight: bold;
+    padding: 0.4rem 1.2rem;
+    font-size: 0.9rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    display: inline-block;
+    width: auto;          /* כדי שלא יתפרס */
+    max-width: 150px;
+    text-align: center;
+}
+
+
+
+.main-hero {
+    background-image: url('/images/glass-of-rose-scaled.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    position: relative;
+}
+
+.main-hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-color: rgba(255, 255, 255, 0.75); /* שכבת טשטוש לבנה */
+    z-index: 0;
+}
+
+.main-hero > .row {
+    position: relative;
+    z-index: 1;
+}
+
+

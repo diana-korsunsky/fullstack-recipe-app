@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+<head th:insert="fragments/head.html :: head"></head>
+
+<body class="form-page recipe-page book-sale-page bg-light">
+
+<div th:insert="fragments/menu.html :: menu"></div>
+
+<div class="container py-5">
+    <h2 class="text-center mb-4">ההזמנות שלי</h2>
+
+    <div th:if="${purchases.isEmpty()}" class="alert alert-info text-center">
+        לא נמצאו הזמנות קודמות.
+    </div>
+
+    <div th:each="purchase : ${purchases}" class="card shadow-sm mb-4">
+        <div class="card-header custom-header d-flex justify-content-between align-items-center">
+            <div>
+                <strong>מס' הזמנה:</strong> <span th:text="${purchase.orderNumber}"></span>
+            </div>
+            <div>
+                <strong>תאריך:</strong> <span th:text="${#temporals.format(purchase.purchaseTime, 'dd/MM/yyyy HH:mm')}"></span>
+            </div>
+        </div>
+        <div class="card-body">
+            <h5 class="card-title mb-3">רשימת ספרים:</h5>
+            <ul class="list-group mb-3">
+                <li th:each="item : ${purchase.items}" class="list-group-item d-flex justify-content-between">
+                    <span th:text="${item.bookNameSnapshot}">שם ספר</span>
+                    <span>× <span th:text="${item.quantity}"></span></span>
+                </li>
+            </ul>
+            <div class="text-end fw-bold mb-2 fs-6">
+                סך הכול: <span th:text="${purchase.totalPrice}"></span> ₪
+            </div>
+
+
+            <div class="text-end mt-3">
+                <span class="badge rounded-pill bg-light text-dark border fw-semibold px-3 py-2 fs-6">
+        סטטוס ההזמנה:            <span th:text="${purchase.status.getDisplayName()}"></span>
+                </span>
+            </div>
+
+
+
+
+
+        </div>
+    </div>
+</div>
+
+<div th:replace="fragments/toast.html ::toast"></div>
+<div th:replace="fragments/errorModal.html ::errorModal"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+<script th:src="@{/js/api.js}" defer></script>
+</body>
+</html>

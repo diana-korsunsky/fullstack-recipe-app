@@ -1,12 +1,10 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl" xmlns:th="http://www.thymeleaf.org">
-<head th:insert="fragments/head.html :: head">
-    <title>מתכונים לפי קטגוריה</title>
-</head>
+<head th:insert="fragments/head.html :: head"></head>
 <body class="form-page recipe-page">
 
 <!-- תפריט עליון -->
-<div th:insert= "fragments/menu.html :: menu"></div>
+<div th:insert="fragments/menu.html :: menu"></div>
 
 <!-- באנר קטגוריה -->
 <div class="category-header position-relative text-center mb-5">
@@ -27,22 +25,32 @@
 <div class="container mt-4" th:if="${not #lists.isEmpty(recipes)}">
     <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-4">
         <div class="col" th:each="recipe : ${recipes}">
-            <div class="card h-100 border-0 shadow-sm rounded-4" th:id="'recipe-card-' + ${recipe.id}" dir="rtl">
+            <div class="card book-card h-100 shadow-sm" th:id="'recipe-card-' + ${recipe.id}" dir="rtl">
 
                 <!-- תמונה -->
                 <img th:if="${images[recipe.id] != null}"
                      th:src="'data:image/jpeg;base64,' + ${images[recipe.id]}"
                      alt="תמונת המתכון"
-                     class="card-img-top rounded-top img-fluid object-fit-cover"
-                     height="220">
+                     class="card-img-top book-image" />
+
+                <img th:if="${images[recipe.id] == null}"
+                     src="/images/placeholder.jpg"
+                     alt="אין תמונה זמינה"
+                     class="card-img-top book-image" />
 
                 <!-- גוף הכרטיס -->
                 <div class="card-body d-flex flex-column text-center">
                     <h5 class="card-title fw-bold" th:text="${recipe.name}"></h5>
                     <hr class="my-2">
-<!--                    <p class="card-text mb-0">-->
-<!--                        <span th:text="${recipe.category.displayName}"></span>-->
-<!--                    </p>-->
+
+                    <div th:if="${averageRatings.containsKey(recipe.id)}" class="mb-2 text-muted small">
+                        דירוג ממוצע:
+                        <span th:text="${#numbers.formatDecimal(averageRatings[recipe.id], 1, 1)}"></span> / 5
+                    </div>
+
+                    <form th:action="@{'/user/recipes/' + ${recipe.id}}" method="get" class="mt-auto">
+                        <button class="btn btn-sm btn-secondary rounded-pill">למתכון >></button>
+                    </form>
                 </div>
             </div>
         </div>
@@ -62,7 +70,7 @@
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
 <script src="/js/api.js"></script>
-<script src="/js/recipeMenu.js"></script>
+<script src="/js/admin/recipeMenu.js"></script>
 
 </body>
 </html>

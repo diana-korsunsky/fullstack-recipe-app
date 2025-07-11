@@ -31,15 +31,23 @@
         </div>
 
         <div class="mb-3">
-            <label for="description" class="form-label">תיאור</label>
-            <textarea id="description" rows="4" class="form-control" th:field="*{description}"></textarea>
-            <div class="text-danger small" id="description-error"
-                 th:text="${#fields.hasErrors('description')} ? ${#fields.errors('description')} : ''"></div>
+            <label for="shortDescription" class="form-label">תיאור מקוצר של הספר</label>
+            <textarea id="shortDescription" rows="4" class="form-control" th:field="*{shortDescription}"></textarea>
+            <div class="text-danger small" id="shortDescription-error"
+                 th:text="${#fields.hasErrors('shortDescription')} ? ${#fields.errors('shortDescription')} : ''"></div>
         </div>
+        <div class="mb-3">
+            <label for="fullDescription" class="form-label">תיאור מלא של הספר</label>
+            <textarea id="fullDescription" rows="4" class="form-control" th:field="*{fullDescription}"></textarea>
+            <div class="text-danger small" id="fullDescription-error"
+                 th:text="${#fields.hasErrors('fullDescription')} ? ${#fields.errors('fullDescription')} : ''"></div>
+        </div>
+
+
 
         <div class="mb-3">
             <label for="price" class="form-label">מחיר</label>
-            <input id="price" type="number" class="form-control" th:field="*{price}" required min="0" />
+            <input id="price"  class="form-control" th:field="*{price}"/>
             <div class="text-danger small" id="price-error"
                  th:text="${#fields.hasErrors('price')} ? ${#fields.errors('price')} : ''"></div>
         </div>
@@ -63,6 +71,7 @@
                 th:text="${editMode} ? 'עדכן ספר' : 'הוסף ספר'"></button>
     </form>
 
-    <!-- טעינת JS רק כשהטופס ב־DOM -->
+    <input type="hidden" id="errorMessageInput" th:value="${serverError}" />
+    <div th:replace="fragments/errorModal.html :: errorModal"></div>
     <script th:src="@{/js/bookForm.js}" defer></script>
 </div>

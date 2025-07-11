@@ -87,7 +87,8 @@ public class BooksController {
         existing.setName(book.getName());
         existing.setAuthor(book.getAuthor());
         existing.setCategory(book.getCategory());
-        existing.setDescription(book.getDescription());
+        existing.setShortDescription(book.getShortDescription());
+        existing.setFullDescription(book.getFullDescription());
         existing.setPrice(book.getPrice());
         existing.setStock(book.getStock());
 
@@ -121,7 +122,21 @@ public class BooksController {
         }
 
 
-        bookService.saveBook(book);
+        try {
+            bookService.saveBook(book);
+        } catch (Exception e) {
+            if (e.getMessage() != null && e.getMessage().contains("Packet for query is too large")) {
+                result.rejectValue("imageFileUpload", null, "גודל הקובץ חורג מהמותר (עד 1MB)");
+                model.addAttribute("errorMessageInput", "גודל הקובץ חורג מהמותר (עד 2MB)");
+            } else {
+                result.reject("book", "אירעה שגיאה בלתי צפויה בשמירת הספר");
+                model.addAttribute("errorMessageInput", "אירעה שגיאה בלתי צפויה בשמירת הספר");
+            }
+            model.addAttribute("book", book);
+            return "admin/addBook";
+        }
+
+
         redirectAttributes.addFlashAttribute("successMessage", "הספר \"" + book.getName() + "\" התווסף בהצלחה");
         return "redirect:/addBook";
 
@@ -130,9 +145,11 @@ public class BooksController {
 
     private boolean isValidImageFile(MultipartFile file, Book book, BindingResult result) {
         try {
-            long maxSize = 1 * 1024 * 1024;
+            long maxSize = 2 * 1024 * 1024;
+            System.out.println("DEBUG >> גודל הקובץ שמתקבל: " + file.getSize() + " בייטים");
+            System.out.println("DEBUG >> סוג הקובץ שמתקבל: " + file.getContentType());
             if (file.getSize() > maxSize) {
-                result.rejectValue("imageFileUpload", null, "גודל הקובץ חורג מהמותר,נא לצרף קובץ בגודל עד 1MB");
+                result.rejectValue("imageFileUpload", null, "גודל הקובץ חורג מהמותר,נא לצרף קובץ בגודל עד 2MB");
                 return false;
             }
 
@@ -167,4 +184,3 @@ public class BooksController {
 
     }
 }
-

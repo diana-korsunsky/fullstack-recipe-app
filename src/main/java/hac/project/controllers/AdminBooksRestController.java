@@ -23,7 +23,11 @@ public class AdminBooksRestController {
         if (book == null) {
             throw new IllegalArgumentException("הספר לא נמצא");
         }
-        bookService.deleteById(id);
+        book.setDeleted(true);
+        bookService.saveBook(book);
+
+
+//        bookService.deleteById(id);
 
         return ResponseEntity.ok().build();
     }

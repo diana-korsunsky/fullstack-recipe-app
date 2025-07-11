@@ -1,11 +1,22 @@
 package hac.project.controllers;
 
 import hac.project.enums.RecipeMainCategory;
+import hac.project.enums.Role;
+import hac.project.model.Recipe;
 import hac.project.model.UserInfo;
+import hac.project.service.*;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.security.core.Authentication;
+
+import java.security.Principal;
+import java.util.Base64;
+import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
+
 @Controller
 
 public class MyController {
@@ -18,14 +29,43 @@ public class MyController {
         return "index";
     }
 
+    @Autowired
+    private RecipeService recipeService;
+    @Autowired
+    private RecipeRatingService ratingService;
+    @Autowired
+    private CommentService commentService;
+    @Autowired
+    private PurchaseService purchaseService;
 
     @GetMapping("/main")
-
-    public String main(Model model) {
-
+    public String main(Model model, Principal principal) {
         model.addAttribute("categories", RecipeMainCategory.values());
 
-        return "main";
+        if (isAdmin(principal)) {
+            long pendingComments = commentService.countPendingComments();
+            long pendingOrders = purchaseService.countPendingOrders();
+            model.addAttribute("pendingComments", pendingComments);
+            model.addAttribute("pendingOrders", pendingOrders);
+            return "admin/main";
+        }
+
+        // למשתמש רגיל - מתכונים מומלצים
+        List<Recipe> topRecipes = recipeService.getTopRatedRecipes(6);
+        model.addAttribute("topRecipes", topRecipes);
+
+        Map<Long, Double> averageRatings = topRecipes.stream()
+                .collect(Collectors.toMap(Recipe::getId, ratingService::getAverageRating));
+        model.addAttribute("averageRatings", averageRatings);
+
+        Map<Long, String> images = topRecipes.stream()
+                .collect(Collectors.toMap(
+                        Recipe::getId,
+                        recipe -> recipe.getImageFile() != null ? Base64.getEncoder().encodeToString(recipe.getImageFile()) : null
+                ));
+        model.addAttribute("images", images);
+
+        return "user/main";
     }
 
     @GetMapping("/login")
@@ -46,4 +86,14 @@ public class MyController {
         return "403";
     }
 
+
+
+@Autowired
+    private UserInfoService userInfoService;
+
+    private boolean isAdmin(Principal principal) {
+        if (principal == null) return false;
+        UserInfo user = userInfoService.findByUserName(principal.getName());
+        return user != null && user.getRole() == Role.ADMIN;
+    }
 }

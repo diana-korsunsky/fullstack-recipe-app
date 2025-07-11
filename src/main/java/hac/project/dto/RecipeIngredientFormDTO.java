@@ -12,6 +12,4 @@ public class RecipeIngredientFormDTO {
 
     private Long ingredientId;
     private double quantity;
-
-
 }

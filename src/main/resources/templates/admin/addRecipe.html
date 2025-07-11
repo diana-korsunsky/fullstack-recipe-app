@@ -1,11 +1,13 @@
 <!DOCTYPE html>
-<html lang="he" dir="rtl" xmlns:th="http://www.thymeleaf.org">
+<html lang="he" dir="rtl" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.w3.org/1999/xhtml">
 
 <head th:insert="fragments/head.html :: head">
     <title>הוספת מתכון לאתר</title>
 </head>
 
 <body>
+<div th:insert="admin/menu.html :: adminMenu"></div>
+
 <div class="container my-5">
     <a class="btn btn-secondary mb-3" th:href="@{/admin/recipe}">חזרה לדף ניהול מתכונים</a>
 
@@ -33,7 +35,7 @@
                 <label for="category" class="form-label">קטגוריה:</label>
                 <select id="category" th:field="*{category}" class="form-select" required>
                     <option value="">בחר קטגוריה</option>
-                    <option th:each="cat : ${T(hac.project.enums.RecipeSubCategory).values()}"
+                    <option th:each="cat : ${T(hac.project.enums.RecipeMainCategory).values()}"
                             th:value="${cat}" th:text="${cat.displayName}"></option>
                 </select>
                 <div class="text-danger small"  id="category-error"

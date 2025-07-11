@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl" xmlns:th="http://www.thymeleaf.org">
+<head th:insert="fragments/head.html :: head">
+    <title th:text="'ניהול מתכון - ' + ${recipe.name}">ניהול מתכון</title>
+</head>
+<body class="bg-light text-dark admin-recipe-view-page">
+
+<div th:insert="admin/menu.html :: adminMenu"></div>
+
+
+<div class="container py-5">
+
+    <!-- שם מתכון -->
+    <div class="card mb-4">
+        <div class="card-body">
+            <h5 class="text-primary d-flex justify-content-between align-items-center">
+                שם מתכון
+                <button class="btn btn-sm btn-outline-primary" id="edit-name-btn">ערוך</button>
+            </h5>
+            <p id="recipe-name-display" th:text="${recipe.name}" class="fw-bold fs-4">שם מתכון</p>
+            <div id="edit-name-group" class="d-none d-flex flex-wrap gap-2">
+                <input type="text" id="recipe-name-input" class="form-control" th:value="${recipe.name}">
+                <div id="name-error" class="invalid-feedback"></div>
+                <button class="btn btn-outline-success btn-sm" id="update-name-btn">שמור</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- תיאור -->
+    <div class="card mb-4">
+        <div class="card-body">
+            <h5 class="text-primary d-flex justify-content-between align-items-center">
+                תיאור
+                <button class="btn btn-sm btn-outline-primary" id="edit-desc-btn">ערוך</button>
+            </h5>
+            <p id="recipe-desc-display" th:text="${recipe.description}">...</p>
+            <div id="edit-desc-group" class="d-none d-flex flex-column gap-2">
+                <textarea id="recipe-desc-input" class="form-control" rows="3" th:text="${recipe.description}"></textarea>
+                <div id="description-error" class="invalid-feedback"></div>
+                <button class="btn btn-outline-success btn-sm align-self-start" id="update-desc-btn">שמור</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- אופן ההכנה -->
+    <div class="card mb-4">
+        <div class="card-body">
+            <h5 class="text-primary d-flex justify-content-between align-items-center">
+                אופן ההכנה
+                <button class="btn btn-sm btn-outline-primary" id="edit-inst-btn">ערוך</button>
+            </h5>
+            <pre id="recipe-inst-display" class="bg-light p-3 rounded border" style="white-space: pre-wrap;" th:text="${recipe.instructions}">...</pre>
+            <div id="edit-inst-group" class="d-none d-flex flex-column gap-2">
+                <textarea id="recipe-inst-input" class="form-control" rows="5" th:text="${recipe.instructions}"></textarea>
+                <div id="instructions-error" class="invalid-feedback"></div>
+                <button class="btn btn-outline-success btn-sm align-self-start" id="update-inst-btn">שמור</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- קטגוריה -->
+    <div class="card mb-4">
+        <div class="card-body">
+            <h5 class="text-primary d-flex justify-content-between align-items-center">
+                קטגוריה
+                <button class="btn btn-sm btn-outline-primary" id="edit-category-btn">ערוך</button>
+            </h5>
+
+            <!-- תצוגה רגילה -->
+            <p id="recipe-category-display" th:text="${recipe.category.displayName}">קטגוריה</p>
+
+            <!-- מצב עריכה -->
+            <div id="edit-category-group" class="d-none d-flex flex-wrap gap-2">
+                <select id="recipe-category-input" class="form-select">
+                    <th:block th:if="${categories != null}">
+                        <option th:each="cat : ${categories}"
+                                th:value="${cat}"
+                                th:text="${cat.displayName}"
+                                th:selected="${recipe.category != null and cat == recipe.category}">
+                        </option>
+                    </th:block>
+                </select>
+
+                <div id="category-error" class="invalid-feedback"></div>
+                <button class="btn btn-outline-success btn-sm" id="update-category-btn">שמור</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- תמונה -->
+    <div class="card mb-4">
+        <div class="card-body text-center">
+            <h5 class="text-primary d-flex justify-content-between align-items-center">
+                תמונה
+                <button class="btn btn-sm btn-outline-primary" id="edit-image-btn">ערוך</button>
+            </h5>
+            <img th:if="${image != null}" th:src="'data:image/jpeg;base64,' + ${image}"
+                 class="img-fluid rounded mb-3" style="max-height: 250px;" alt="תמונה">
+            <div th:if="${image == null}" class="alert alert-warning">אין תמונה זמינה</div>
+            <form id="image-upload-form" enctype="multipart/form-data" class="d-none d-flex flex-wrap justify-content-center gap-2 mt-2">
+                <input class="form-control" type="file" id="image-input" accept="image/*">
+                <div id="imageFileUpload-error" class="invalid-feedback"></div>
+                <button type="submit" class="btn btn-outline-secondary btn-sm">העלה תמונה</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- רכיבים -->
+    <div class="card mb-4">
+        <div class="card-body">
+            <h5 class="text-primary d-flex justify-content-between align-items-center">
+                רכיבים
+                <a th:href="@{'/admin/recipe/' + ${recipe.id} + '/ingredients'}" class="btn btn-sm btn-outline-secondary">ערוך רכיבים</a>
+            </h5>
+            <ul>
+                <li th:each="ri : ${ingredients}">
+                    <span th:text="${ri.ingredientName}">רכיב</span> -
+                    <span th:text="${ri.quantity + ' ' + ri.unit.toLowerCase()}">כמות</span>
+                </li>
+            </ul>
+            <p th:if="${#lists.isEmpty(ingredients)}" class="text-danger mt-3">אין רכיבים למתכון זה.</p>
+        </div>
+    </div>
+
+</div>
+
+<div th:replace="fragments/toast.html :: toast"></div>
+<div th:replace="fragments/modal.html :: Modal"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+<script th:src="@{/js/api.js}" defer></script>
+<script src="/js/recipeValidation.js"></script>
+<script src="/js/recipeEditPage.js"></script>
+</body>
+</html>

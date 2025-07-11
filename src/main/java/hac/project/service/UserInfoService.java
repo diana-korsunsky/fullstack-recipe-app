@@ -22,9 +22,18 @@ public class UserInfoService {
     public List<UserInfo> getAllUsers() {
         return userRepository.findAll();
     }
+    public List<UserInfo> getAllUsersRoleUser() {
+        return userRepository.findByRole(Role.USER);
+    }
 
     public boolean existsByUserName(String userName) {
         return userRepository.existsByUserName(userName);
+    }
+
+
+    public UserInfo findByUserName(String userName) {
+        return userRepository.findByUserName(userName).orElseThrow(()->new IllegalArgumentException
+                ("invalid username " + userName));
     }
 
     public boolean existsByEmail(String email) {
@@ -42,6 +51,11 @@ public class UserInfoService {
                 () -> new IllegalArgumentException("Invalid user Id:" + id));
     }
 
+    public UserInfo findByUsername(String userName) {
+        return userRepository.findByUserName(userName)
+                .orElseThrow(() -> new IllegalArgumentException("לא נמצא המשתמש המבוקש "));
+    }
+
     public void deleteUserById(Long id) {
         userRepository.deleteById(id);
         // if user is not found, it will throw an exception
@@ -51,4 +65,9 @@ public class UserInfoService {
        UserInfo user= findUserById( id);
       return (user.getRole() == Role.ADMIN);
     }
+    public UserInfo getByUserName(String userName) {
+        return userRepository.findByUserName(userName)
+                .orElseThrow(() -> new IllegalArgumentException("משתמש לא נמצא: " + userName));
+    }
+
 }

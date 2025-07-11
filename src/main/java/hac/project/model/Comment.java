@@ -6,7 +6,6 @@ import jakarta.validation.constraints.Size;
 import lombok.*;
 
 import java.time.LocalDateTime;
-
 @Entity
 @Getter
 @Setter
@@ -20,17 +19,24 @@ public class Comment {
     private long id;
 
     @NotBlank(message = "התוכן לא יכול להיות ריק")
-    @Size(message = "תוכן צריך להיות באורך של עד 250 תווים",max = 250)
+    @Size(message = "תוכן צריך להיות באורך של עד 250 תווים", max = 250)
     private String description;
 
-
     @ManyToOne
-    @JoinColumn(name = "user_id")
+
     private UserInfo user;
 
     @ManyToOne(cascade = CascadeType.MERGE)
-    @JoinColumn(name = "recipe_id")
+
     private Recipe recipe;
+
+    // 💬 קשר של תגובת בן לתגובה אב (תגובה של אדמין או שרשור עתידי)
+    @ManyToOne
+
+    private Comment parent;
+
+    @OneToMany(mappedBy = "parent", cascade = CascadeType.ALL, orphanRemoval = true)
+    private java.util.List<Comment> replies = new java.util.ArrayList<>();
 
     @PrePersist
     @Column(updatable = false)
@@ -55,4 +61,8 @@ public class Comment {
 
     @Column(nullable = false)
     private Boolean deleted = false;
+
+    // 🧠 אופציונלי: כדי לדעת אם זו תגובת אדמין (נוח בתצוגה)
+    @Column(nullable = false)
+    private Boolean adminReply = false;
 }

@@ -76,15 +76,12 @@
                 return '';
             },
 
-
-
             category: (val) => {
                 if (!val.trim()) return "יש להזין את הקטגוריה של המתכון";
                 return '';
             },
             description: (val) => {
-                if (val.length > 250) return "התיאור צריך להיות באורך של עד 250 תווים";
-                return '';
+                if (val.trim().length > 250) return "התיאור צריך להיות באורך של עד 250 תווים";                return '';
             },
 
 
@@ -116,6 +113,7 @@
             name.oninput = (e) => {
                 validateField('name', e.target.value);
             };
+
             category.oninput = (e) => {
                 validateField('category', e.target.value);
             };
