@@ -3,26 +3,38 @@
       xmlns:th="http://www.thymeleaf.org"
       xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 
+<!-- Head section: imports common metadata, styles, and assets via Thymeleaf fragment -->
 <head th:insert="fragments/head.html :: head"></head>
 
+<!-- Page body with light background and centered text, RTL layout -->
 <body class="bg-light text-center" dir="rtl">
 
-<div th:insert= "fragments/menu.html :: menu"></div>
+<!-- User menu bar (navigation/header) inserted from shared fragment -->
+<div th:insert="user/menu.html :: menu"></div>
 
+<!-- Main content container centered vertically and horizontally -->
 <div class="container d-flex justify-content-center align-items-center min-vh-100">
+
+    <!-- Confirmation card -->
     <div class="card shadow cfm-confirmation-card p-4 col-md-8 col-lg-6 bg-white">
 
+        <!-- Thank you message -->
         <h2 class="text-success mb-3 cfm-title">תודה שרכשת!</h2>
 
+        <!-- Subtitle message -->
         <p class="lead cfm-subtitle">ההזמנה שלך התקבלה בהצלחה.</p>
 
         <hr class="my-4">
 
+        <!-- Order ID label -->
         <p class="mb-1 cfm-order-label">מספר ההזמנה שלך הוא:</p>
+
+        <!-- Dynamic order ID (populated from backend using Thymeleaf) -->
         <p class="fs-5 fw-bold text-primary cfm-order-id">
             <span th:text="${purchaseId}"></span>
         </p>
 
+        <!-- Button to return to main page -->
         <div class="mt-4">
             <a href="/main" class="btn btn-primary me-2 cfm-home-btn">חזרה לדף הבית</a>
         </div>
@@ -30,11 +42,9 @@
     </div>
 </div>
 
-
-
-
+<!-- Required scripts: Bootstrap & Axios for potential dynamic interaction -->
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
-<!--<script th:src="@{/js/user-books.js}" defer></script>-->
+
 </body>
 </html>

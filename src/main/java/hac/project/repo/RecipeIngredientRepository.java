@@ -18,10 +18,8 @@ public interface RecipeIngredientRepository extends JpaRepository<RecipeIngredie
     @Query("DELETE FROM RecipeIngredient ri WHERE ri.recipe.id = :recipeId")
     void deleteByRecipeId(@Param("recipeId") Long recipeId);
 
-    // שליפת כל הרכיבים למתכון מסוים
     List<RecipeIngredient> findByRecipeId(Long recipeId);
 
 
-    // בדיקה אם מצרך כבר משויך למתכון
     boolean existsByRecipeIdAndIngredientId(Long recipeId, Long ingredientId);
 }

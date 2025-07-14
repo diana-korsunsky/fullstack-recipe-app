@@ -1,21 +1,38 @@
+<!-- Comment Section Fragment: displays comment form and dynamic comment list -->
 <div th:fragment="commentSection(recipe, currentUser)" class="mt-5">
-    <h3 class="text-primary mb-4">תגובות</h3>
 
-    <!-- טופס הוספת תגובה -->
-    <form id="add-comment" class="mb-4 needs-validation" novalidate>
-        <input type="hidden" id="recipeId" th:value="${recipe.id}" />
-        <div class="mb-3">
-            <label for="description" class="form-label">התגובה שלך</label>
-            <textarea id="description" class="form-control" rows="3"
-                      placeholder="כתוב כאן את דעתך על המתכון..." required></textarea>
-            <div id="description-error" class="text-danger small mt-1"></div>
-        </div>
-        <div class="text-end">
-            <button type="submit" class="btn btn-primary">שלח תגובה</button>
-        </div>
-    </form>
+    <!-- Section Container -->
+    <div class="mx-auto px-3" style="max-width: 768px;">
 
-    <!-- כאן נבנה דינאמית את התגובות -->
-    <div id="comment-list" class="mt-4"></div>
+        <!-- Section Title -->
+        <h3 class="text-primary mb-4 text-center text-md-start">תגובות</h3>
 
+        <!-- Responsive Add Comment Form -->
+        <form id="add-comment" class="mb-4 needs-validation" novalidate>
+            <input type="hidden" id="recipeId" th:value="${recipe.id}" />
+
+            <div class="row g-3">
+                <!-- Textarea Field -->
+                <div class="col-12">
+                    <label for="description" class="form-label">התגובה שלך</label>
+                    <textarea id="description"
+                              class="form-control"
+                              rows="3"
+                              placeholder="כתוב כאן את דעתך על המתכון..."
+                              required></textarea>
+
+                    <!-- Validation error -->
+                    <div id="description-error" class="text-danger small mt-1"></div>
+                </div>
+
+                <!-- Submit Button -->
+                <div class="col-12 text-center text-md-end">
+                    <button type="submit" class="btn btn-primary">שלח תגובה</button>
+                </div>
+            </div>
+        </form>
+
+        <!-- Dynamic Comments List -->
+        <div id="comment-list" class="mt-4"></div>
+    </div>
 </div>

@@ -4,51 +4,76 @@
 
 <body class="bg-light text-dark admin-page">
 
+<!-- Admin Navigation Menu -->
 <div th:insert="admin/menu.html :: adminMenu"></div>
 
-<div class="container py-5">
+<!-- Main Content Area -->
+<div class="container-fluid py-4">
+    <div class="row justify-content-center">
+        <div class="col-12 col-md-10 col-lg-8">
 
-    <h1 class="text-primary mb-4">ניהול תגובות</h1>
+            <!-- Page Title -->
+            <h1 class="text-dark mb-4 text-center">ניהול תגובות</h1>
 
-    <!-- לשוניות לבחירת טאב -->
-    <ul class="nav nav-tabs mb-3">
-        <li class="nav-item">
-            <a href="#" class="nav-link active" data-type="pending">ממתינות</a>
-        </li>
-        <li class="nav-item">
-            <a href="#" class="nav-link" data-type="approved">מאושרות</a>
-        </li>
-        <li class="nav-item">
-            <a href="#" class="nav-link" data-type="deleted">מחוקות</a>
-        </li>
-        <li class="nav-item">
-            <a href="#" class="nav-link" data-type="byRecipe">לפי מתכון</a>
-        </li>
-        <li class="nav-item">
-            <a href="#" class="nav-link" data-type="byUser">לפי משתמש</a>
-        </li>
-    </ul>
+            <!-- Tabs for selecting comment type -->
+            <!-- Each tab uses a data-type attribute to distinguish its functionality -->
+            <ul class="nav nav-tabs flex-wrap justify-content-center mb-3" id="commentTabs">
+                <li class="nav-item">
+                    <!-- Tab for pending comments -->
+                    <a href="#" class="nav-link active" data-type="pending">ממתינות</a>
+                </li>
+                <li class="nav-item">
+                    <!-- Tab for approved comments -->
+                    <a href="#" class="nav-link" data-type="approved">מאושרות</a>
+                </li>
+                <li class="nav-item">
+                    <!-- Tab for deleted comments -->
+                    <a href="#" class="nav-link" data-type="deleted">מחוקות</a>
+                </li>
+                <li class="nav-item">
+                    <!-- Tab to filter comments by recipe -->
+                    <a href="#" class="nav-link" data-type="byRecipe">לפי מתכון</a>
+                </li>
+                <li class="nav-item">
+                    <!-- Tab to filter comments by user -->
+                    <a href="#" class="nav-link" data-type="byUser">לפי משתמש</a>
+                </li>
+            </ul>
 
-    <!-- תיבת סינון לפי מתכון/משתמש -->
-    <div id="filter-box" class="mb-4 d-none">
-        <label for="filterSelect" class="form-label">בחר מתוך הרשימה:</label>
-        <select id="filterSelect" class="form-select w-auto"></select>
+            <!-- Filter box appears only when filtering by recipe or user -->
+            <div id="filter-box" class="row mb-4 d-none justify-content-center">
+                <div class="col-12 col-sm-10 col-md-8 col-lg-6">
+                    <!-- Label and dropdown for selecting filter option -->
+                    <label for="filterSelect" class="form-label">בחר מתוך הרשימה:</label>
+                    <select id="filterSelect" class="form-select"></select>
+                </div>
+            </div>
+
+            <!-- Results container: dynamically populated via JavaScript -->
+            <div id="comment-results" class="mt-4"></div>
+
+        </div>
     </div>
-
 </div>
 
-<!-- אזור הצגת תגובות -->
-<div id="comment-results"></div>
-
-<!-- פרגמנטים -->
+<!-- Toast container for user feedback messages -->
 <div th:insert="fragments/toast :: toast"></div>
+
+<!-- Modal container for dynamic popups -->
 <div th:insert="fragments/modal :: Modal"></div>
 
-<!-- סקריפטים -->
+<!-- JavaScript dependencies -->
+<!-- Bootstrap Bundle (includes Popper.js) -->
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- Axios for making API requests -->
 <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+
+<!-- Custom API helper (defined in your project) -->
 <script src="/js/api.js"></script>
-<script src="/js/admin-comment.js"></script>
+
+<!-- Admin comment management logic (dynamic behavior) -->
+<script src="/js/admin/comment.js"></script>
 
 </body>
 </html>

@@ -1,102 +1,106 @@
 <!DOCTYPE html>
-<html lang="he" dir="rtl" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.w3.org/1999/xhtml">
-
+<html lang="he" dir="rtl" xmlns:th="http://www.thymeleaf.org">
 <head th:insert="fragments/head.html :: head"></head>
-<body >
+<body>
 
+<!-- Navigation menu for admin layout -->
 <div th:insert="admin/menu.html :: adminMenu"></div>
 
 <div class="container py-4">
-
     <h2 class="mb-4 text-center">ניהול רכיבים</h2>
 
+    <!-- Add/Edit Ingredient Form -->
+    <form id="Ingredients-form" th:object="${ingredient}" class="border rounded p-4 shadow-sm bg-light mb-5">
+        <input type="hidden" id="id" th:field="*{id}"/>
 
-<form id="Ingredients-form" th:action="@{/admin/ingredients/add}" th:object="${ingredient}" method="post"
-      class="border rounded p-4 shadow-sm bg-light mb-5">
-    <input type="hidden" id="id" th:field="*{id}"/>
-    <div class="mb-3">
-        <label class="form-label">שם רכיב</label>
-        <input id="name" type="text" th:field="*{name}" class="form-control"
-               th:classappend="${#fields.hasErrors('name')} ? 'is-invalid' : ''"/>
-        <div id="name-error" class="text-danger small mt-1"></div>
-        <div class="invalid-feedback" th:errors="*{name}"></div>
-    </div>
-    <div class="mb-3">
-        <label class="form-label">קטגוריה</label>
-        <select th:field="*{category}" class="form-select"
-                th:classappend="${#fields.hasErrors('category')} ? 'is-invalid' : ''">
-            <option value="" disabled>בחר קטגוריה</option>
-            <option th:each="cat : ${categories}" th:value="${cat}" th:text="${cat}"></option>
-        </select>
-        <div class="invalid-feedback" th:errors="*{category}"></div>
-    </div>
-    <div class="mb-3">
-        <label class="form-label">יחידה</label>
-        <select th:field="*{unit}" class="form-select"
-                th:classappend="${#fields.hasErrors('unit')} ? 'is-invalid' : ''">
-            <option value="" disabled>בחר יחידה</option>
-            <option th:each="u : ${units}" th:value="${u}" th:text="${u}"></option>
-        </select>
-        <div class="invalid-feedback" th:errors="*{unit}"></div>
-    </div>
-    <div class="d-flex gap-2">
-        <button type="submit" class="btn btn-success">שמור</button>
-        <button type="button" class="btn btn-secondary d-none" id="resetBtn">נקה טופס</button>
-    </div>
-</form>
-
-<h4 class="mb-3">רשימת רכיבים קיימים</h4>
-<table class="table table-bordered table-striped text-center">
-    <thead class="table-light">
-    <tr>
-        <th>שם</th>
-        <th>קטגוריה</th>
-        <th>יחידה</th>
-        <th>פעולות</th>
-    </tr>
-    </thead>
-    <tbody id="ingredient-table-body" th:fragment="ingredientTableRows">
-    <tr th:each="item : ${ingredients}" th:id="'ingredient-row-' + ${item.id}" th:attr="data-id=${item.id}">
-        <td th:text="${item.name}">שם</td>
-        <td th:text="${item.category}">קטגוריה</td>
-        <td th:text="${item.unit}">יחידה</td>
-        <td>
-            <button class="btn btn-warning btn-sm warning-btn">ערוך</button>
-            <button class="btn btn-danger btn-sm delete-btn">מחק</button>
-        </td>
-    </tr>
-    <tr th:if="${ingredients.empty}">
-        <td colspan="4">לא נמצאו רכיבים</td>
-    </tr>
-    </tbody>
-    <div id="loading-text" style="display: none; position: fixed; bottom: 20px; right: 20px; font-size: 0.9em; color: #555;">
-        <span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
-        טוען נתונים...
-    </div>
-
-</table>
-
-<div class="modal fade" id="errorModal" tabindex="-1" aria-labelledby="errorModalLabel" aria-hidden="true">
-    <div class="modal-dialog">
-        <div class="modal-content text-center">
-            <div class="modal-header bg-danger text-white">
-                <h5 class="modal-title w-100" id="errorModalLabel">שגיאה</h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="סגור"></button>
+        <div class="row">
+            <div class="col-12 col-md-4 mb-3">
+                <label class="form-label">שם רכיב</label>
+                <input id="name" type="text" th:field="*{name}" class="form-control"
+                       th:classappend="${#fields.hasErrors('name')} ? 'is-invalid' : ''"/>
+                <div id="name-error" class="text-danger small mt-1"></div>
+                <div class="invalid-feedback" th:errors="*{name}"></div>
             </div>
-            <div class="modal-body" id="errorModalBody">
-                הודעת שגיאה תופיע כאן
+
+            <div class="col-12 col-md-4 mb-3">
+                <label class="form-label">קטגוריה</label>
+                <select name="category" th:field="*{category}" class="form-select"
+                        th:classappend="${#fields.hasErrors('category')} ? 'is-invalid' : ''">
+                    <option value="" disabled>בחר קטגוריה</option>
+                    <option th:each="cat : ${categories}" th:value="${cat.displayName}" th:text="${cat.displayName}"></option>
+                </select>
+                <div class="invalid-feedback" th:errors="*{category}"></div>
             </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">סגור</button>
+
+            <div class="col-12 col-md-4 mb-3">
+                <label class="form-label">יחידה</label>
+                <select th:field="*{unit}" name="unit" class="form-select"
+                        th:classappend="${#fields.hasErrors('unit')} ? 'is-invalid' : ''">
+                    <option value="" disabled>בחר יחידה</option>
+                    <option th:each="u : ${units}" th:value="${u.displayName}" th:text="${u.displayName}"></option>
+                </select>
+                <div class="invalid-feedback" th:errors="*{unit}"></div>
             </div>
         </div>
+
+        <div class="d-flex gap-2 mt-2 flex-wrap">
+            <button type="submit" class="btn btn-success">שמור</button>
+            <button type="button" class="btn btn-secondary d-none" id="resetBtn">נקה טופס</button>
+        </div>
+    </form>
+
+    <!-- Search and Filter Section -->
+    <div class="row mb-3 g-2">
+        <div class="col-12 col-md-8">
+            <input type="text" id="ingredientSearch" class="form-control" placeholder="חפש רכיב לפי שם...">
+        </div>
+        <div class="col-12 col-md-4">
+            <select id="categoryFilter" class="form-select">
+                <option value="">כל הקטגוריות</option>
+            </select>
+        </div>
     </div>
-</div>
+
+    <!-- Ingredient List Table -->
+    <h4 class="mb-3">רשימת רכיבים קיימים</h4>
+    <div class="table-responsive">
+        <table class="table table-bordered table-striped text-center">
+            <thead class="table-light">
+            <tr>
+                <th>שם</th>
+                <th>קטגוריה</th>
+                <th>יחידה</th>
+                <th>פעולות</th>
+            </tr>
+            </thead>
+            <tbody id="ingredient-table-body">
+            <!-- ייבנה כולו בצד לקוח -->
+            </tbody>
+        </table>
+    </div>
+
+    <!-- הודעה אם אין תוצאות -->
+    <div id="noResultsMessage" class="text-center d-none text-muted fs-5 mt-4">
+        אין רכיב בשם זה
+    </div>
+
+    <!-- Error modal (imported from fragment) -->
+    <div th:insert="fragments/errorModal :: errorModal"></div>
+
+    <!-- Toast message (imported from fragment) -->
+    <div th:replace="fragments/toast :: toast"></div>
 </div>
 
+<!-- Bootstrap JS bundle -->
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- Axios library for AJAX calls -->
 <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+
+<!-- Custom API utility -->
 <script src="/js/api.js"></script>
-<script src="/js/admin-ingredients.js"></script>
+
+<!-- JS specific to ingredient management -->
+<script src="/js/admin/ingredients.js"></script>
 </body>
 </html>

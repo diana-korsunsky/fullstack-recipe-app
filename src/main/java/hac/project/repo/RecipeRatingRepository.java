@@ -5,6 +5,7 @@ import hac.project.model.RecipeRating;
 import hac.project.model.UserInfo;
 import org.springframework.data.jpa.repository.JpaRepository;
 
+import java.util.Collection;
 import java.util.Optional;
 
 
@@ -30,6 +31,18 @@ public interface RecipeRatingRepository extends JpaRepository<RecipeRating, Long
 
     @Query("SELECT AVG(r.rating) FROM RecipeRating r WHERE r.recipe.id = :recipeId")
     Double averageRatingByRecipeId(@Param("recipeId") Long recipeId);
+
+    @Query("SELECT r.recipe.id AS recipeId, AVG(r.rating) AS avgRating " +
+            "FROM RecipeRating r " +
+            "WHERE r.recipe.id IN :ids " +
+            "GROUP BY r.recipe.id")
+    List<Object[]> findAverageRatingsForRecipeIds(@Param("ids") Collection<Long> ids);
+
+
+    @Query("SELECT r.recipe.id, AVG(r.rating) " +
+            "FROM RecipeRating r " +
+            "GROUP BY r.recipe.id")
+    List<Object[]> findAverageRatingsForAllRecipes();
 
 }
 

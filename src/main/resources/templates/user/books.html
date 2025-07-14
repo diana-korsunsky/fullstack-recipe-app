@@ -7,11 +7,12 @@
 
 <body class="form-page recipe-page book-sale-page ">
 
-<div th:insert= "fragments/menu.html :: menu"></div>
+<!-- Main navigation menu -->
+<div th:insert="user/menu.html :: menu"></div>
 
-<!-- מחוץ ל-menu, אבל יופיע קבוע בצד ימין -->
+<!-- Shopping cart button displayed constantly on the right side -->
 <div class="cart-button-wrapper ">
-    <!-- מחוץ ל-menu -->
+    <!-- Cart button linking to the shopping cart page -->
     <a th:href="@{/user/card/shoppingCart}" class="cart-button" >
         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" stroke="currentColor"
              stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
@@ -24,49 +25,71 @@
     </a>
 </div>
 
-
-
+<!-- Page title -->
 <h1 class="text-center my-4">ספרים למכירה</h1>
 
-<div  id="books-container"  th:fragment="booksGrid">
-    <div class="container container-recipes mt-4">
-        <div class="row justify-content-center g-4">
-            <h3 class="mb-5">כאן תוכלו למצוא ספרים שנכתבו כדי שתצליחו לבשל בבית בקלות, בהנאה ועם המון טעם</h3>
-            <div class="col-sm-12 col-md-6 col-lg-4" th:each="book : ${books}">
-                <div class="book-card-wrapper">
-                    <div class="out-of-stock-ribbon"
-                         th:classappend="${book.stock > 0} ? ' d-none'">חסר במלאי</div>
+<!-- Book grid container -->
+<div id="books-container" th:fragment="booksGrid">
+    <div class="container mt-5">
+        <h3 class="text-center mb-4">
+            כאן תוכלו למצוא ספרים שנכתבו כדי שתצליחו לבשל בבית בקלות, בהנאה ועם המון טעם
+        </h3>
 
-                    <div class="book-card d-flex flex-column h-100" dir="rtl">
+        <!-- Grid of books -->
+        <div class="row g-4 justify-content-center">
+
+            <!-- Each book card -->
+            <div class="col-12 col-sm-6 col-lg-4" th:each="book : ${books}">
+                <div class="book-card-wrapper h-100">
+
+                    <!-- Out-of-stock ribbon, hidden if book is in stock -->
+                    <div class="out-of-stock-ribbon" th:classappend="${book.stock > 0} ? ' d-none'">חסר במלאי</div>
+
+                    <!-- Book card layout -->
+                    <div class="book-card d-flex flex-column h-100">
+
+                        <!-- Book image (if available) -->
                         <img th:if="${images[book.id] != null}"
                              th:src="'data:image/jpeg;base64,' + ${images[book.id]}"
-                             alt="תמונת הספר" class="book-image"/>
+                             alt="תמונת הספר" class="book-image img-fluid"/>
 
-                        <div class="flex-grow-1 d-flex flex-column text-right">
+                        <!-- Book content (name, description, buttons) -->
+                        <div class="flex-grow-1 d-flex flex-column text-right px-2">
                             <h5 class="card-title mt-3" th:text="${book.name}">שם הספר</h5>
                             <hr>
                             <p class="card-text mb-2" th:text="${book.shortDescription}"></p>
 
                             <div class="d-grid gap-2 mt-auto">
-                                <form method="post" th:action="@{/user/books/details}" style="display:inline;">
-                                    <input type="hidden" name="bookId" th:value="${book.id}" />
-                                    <button type="submit" class="btn-details">לפרטים נוספים</button>
-                                </form>
-                                <button type="button" class="btn-cart" th:if="${book.stock > 0}" th:attr="data-book-id=${book.id}">הוסף לסל 🛒</button>
+                                <!-- Link to book details page -->
+                                <a th:href="@{/user/books/details(bookId=${book.id})}" class="btn-details">לפרטים נוספים</a>
+
+                                <!-- Add to cart button (only shown if in stock) -->
+                                <button type="button" class="btn-cart"
+                                        th:if="${book.stock > 0}"
+                                        th:attr="data-book-id=${book.id}">
+                                    הוסף לסל 🛒
+                                </button>
                             </div>
                         </div>
                     </div>
                 </div>
-            </div>
-        </div>
-    </div>
+            </div> <!-- col -->
+        </div> <!-- row -->
+    </div> <!-- container -->
 </div>
 
+<!-- Hidden input for potential error message -->
+<input type="hidden" id="errorMessageInput" th:value="${errorMessage}" />
+
+<!-- Toast and error modal fragment includes -->
 <div th:replace="fragments/toast.html ::toast"></div>
 <div th:replace="fragments/errorModal.html ::errorModal"></div>
+
+<!-- Bootstrap, Axios, and custom scripts -->
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
-<script th:src="@{/js/user-books.js}" defer></script>
+<script th:src="@{/js/user/CartBadgeUpdater.js}" defer></script>
 <script th:src="@{/js/api.js}" defer></script>
+
 </body>
 </html>

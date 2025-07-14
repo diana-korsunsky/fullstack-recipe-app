@@ -2,18 +2,23 @@
 <html lang="he" dir="rtl" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.w3.org/1999/xhtml">
 
 <head th:insert="fragments/head.html :: head">
+    <!-- Page title: Add Recipe -->
     <title>הוספת מתכון לאתר</title>
 </head>
 
 <body>
+<!-- Admin navigation menu fragment -->
 <div th:insert="admin/menu.html :: adminMenu"></div>
 
 <div class="container my-5">
+    <!-- Back button to recipe management page -->
     <a class="btn btn-secondary mb-3" th:href="@{/admin/recipe}">חזרה לדף ניהול מתכונים</a>
 
+    <!-- Page heading -->
     <h2 class="text-center mb-4">הוספת מתכון חדש לאתר</h2>
 
-    <form class="row g-3 needs-validation"
+    <!-- Recipe submission form -->
+    <form class="needs-validation"
           th:action="@{/admin/recipe/add}"
           th:object="${recipe}"
           id="addRecipe-form"
@@ -21,27 +26,29 @@
           enctype="multipart/form-data"
           novalidate>
 
-
-        <!-- שלב 1 -->
-        <div id="step1">
-            <div class="col-12">
+        <!-- Step 1: Recipe basic information -->
+        <div id="step1" class="row g-3">
+            <!-- Recipe name input -->
+            <div class="col-12 col-md-6">
                 <label for="name" class="form-label">שם המתכון:</label>
                 <input id="name" type="text" th:field="*{name}" class="form-control" required />
-                <div class="text-danger small"  id="name-error"
+                <div class="text-danger small" id="name-error"
                      th:text="${#fields.hasErrors('name')} ? ${#fields.errors('name')} : ''"></div>
             </div>
 
-            <div class="col-12">
+            <!-- Recipe category dropdown -->
+            <div class="col-12 col-md-6">
                 <label for="category" class="form-label">קטגוריה:</label>
                 <select id="category" th:field="*{category}" class="form-select" required>
                     <option value="">בחר קטגוריה</option>
                     <option th:each="cat : ${T(hac.project.enums.RecipeMainCategory).values()}"
                             th:value="${cat}" th:text="${cat.displayName}"></option>
                 </select>
-                <div class="text-danger small"  id="category-error"
+                <div class="text-danger small" id="category-error"
                      th:text="${#fields.hasErrors('category')} ? ${#fields.errors('category')} : ''"></div>
             </div>
 
+            <!-- Recipe description textarea -->
             <div class="col-12">
                 <label for="description" class="form-label">טקסט חופשי:</label>
                 <textarea id="description" th:field="*{description}" rows="4" class="form-control"></textarea>
@@ -49,6 +56,7 @@
                      th:text="${#fields.hasErrors('description')} ? ${#fields.errors('description')} : ''"></div>
             </div>
 
+            <!-- Image file upload for the recipe -->
             <div class="col-12">
                 <label for="imageFileUpload" class="form-label">תמונה של המתכון:</label>
                 <input id="imageFileUpload" type="file" th:field="*{imageFileUpload}" class="form-control" required />
@@ -56,32 +64,31 @@
                      th:text="${#fields.hasErrors('imageFileUpload')} ? ${#fields.errors('imageFileUpload')} : ''"></div>
             </div>
 
-            <div class="col-12">
-                <button type="button" class="btn btn-primary w-100 mt-3"  id="next">המשך לשלב הבא</button>
+            <!-- Button to continue to the next step -->
+            <div class="col-12 text-start">
+                <button type="button" class="btn btn-primary mt-3" id="next">המשך לשלב הבא</button>
             </div>
         </div>
 
-        <!-- שלב 2 -->
-        <div id="step2" class="d-none">
-            <div th:insert="fragments/instructions :: instructions"></div>
+        <!-- Step 2: Recipe instructions and submission -->
+        <div id="step2" class="row g-3 d-none">
+            <!-- Recipe preparation instructions fragment -->
+            <div class="col-12" th:insert="fragments/instructions :: instructions"></div>
 
-            <div class="col-12">
-                <button type="submit" class="btn btn-success w-100 mt-3">הוסף מתכון ועבור לדף הוספת מצרכים</button>
+            <!-- Submit button -->
+            <div class="col-12 text-start">
+                <button type="submit" class="btn btn-success mt-3">הוסף מתכון ועבור לדף הוספת מצרכים</button>
             </div>
         </div>
 
     </form>
-
-
-
 </div>
 
+<!-- Error modal fragment -->
 <div th:insert="fragments/errorModal :: errorModal"></div>
 
-
-</body>
-
-
+<!-- Bootstrap JS and custom script -->
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-<script src="/js/addRecipe.js"></script>
+<script src="/js/admin/addRecipe.js"></script>
+</body>
 </html>

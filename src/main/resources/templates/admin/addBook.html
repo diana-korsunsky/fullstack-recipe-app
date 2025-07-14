@@ -1,29 +1,75 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl" xmlns:th="http://www.thymeleaf.org">
+
+<!--
+  Description:
+  This is the page for adding a new book to the inventory in an admin dashboard.
+  It uses Bootstrap for responsive design and Thymeleaf for dynamic rendering.
+-->
+
 <head th:insert="fragments/head.html :: head"></head>
+
 <body>
+
+<!--
+  Admin menu bar (top navigation), reused via Thymeleaf fragment.
+-->
 <div th:insert="admin/menu.html :: adminMenu"></div>
 
-
-
+<!--
+  Main content container with vertical spacing (padding-y).
+-->
 <div class="container py-5">
     <div class="row justify-content-center">
+        <!--
+          Book form is wrapped in a responsive column:
+          - 8/12 columns width on large screens (lg)
+          - 6/12 columns on extra-large screens (xl)
+          - Full width (col-12) on smaller screens implicitly
+        -->
         <div class="col-lg-8 col-xl-6">
-            <a th:href="@{/manageBooks}" class="btn btn-outline-secondary mb-4">חזרה לדף לניהול ספרים</a>
 
+            <!--
+              Navigation button to go back to the book management dashboard.
+            -->
+            <a th:href="@{/admin/manageBooks}" class="btn btn-outline-secondary mb-4">
+                חזרה לדף לניהול ספרים
+            </a>
+
+            <!--
+              Optional success message displayed after form submission.
+              Only shown if 'successMessage' exists in the model.
+            -->
             <div th:if="${successMessage}" class="alert alert-success text-center">
                 <span th:text="${successMessage}"></span>
             </div>
 
+            <!--
+              Card container for the book form.
+              Includes shadow and padding for visual clarity.
+            -->
             <div class="card border-0 shadow-sm p-4">
                 <h2 class="text-center mb-4">הוספת ספר חדש למלאי</h2>
+
+                <!--
+                  Inserts the book form fragment.
+                  The parameter 'false' indicates we are in 'add' mode (not editing).
+                -->
                 <div th:insert="fragments/bookForm :: bookForm(false)"></div>
             </div>
         </div>
     </div>
 </div>
 
+<!--
+  Bootstrap JavaScript bundle (includes Popper.js)
+-->
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-<script th:src="@{/js/bookForm.js}" defer></script>
+
+<!--
+  Custom JavaScript specific to the book form logic (e.g., client-side validation or error handling).
+-->
+<script th:src="@{/js/admin/bookForm.js}" defer></script>
+
 </body>
 </html>

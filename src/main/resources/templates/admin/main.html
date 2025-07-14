@@ -9,7 +9,7 @@
     <title>ניהול האתר - דיאנה וזוהר</title>
 </head>
 
-<body class="landing-page">
+<body>
 <!-- Admin navigation bar -->
 <div th:insert="admin/menu.html :: adminMenu"></div>
 
@@ -40,7 +40,7 @@
             <!-- Show this if there are pending orders -->
             <p th:if="${pendingOrders > 0}"
                class="text-danger small d-table mx-auto mt-2">
-                <a th:href="@{/admin/order/management}" class="text-decoration-none text-danger fw-bold">
+                <a th:href="@{/admin/order/management}" class="text-decoration-none text-danger fw-bold hover-link">
                     ישנן <span th:text="${pendingOrders}"></span> הזמנות שממתינות לטיפול!
                 </a>
             </p>

@@ -9,12 +9,23 @@ import org.springframework.stereotype.Service;
 
 import java.util.Collections;
 
+/**
+ * Custom implementation of Spring Security's {@link UserDetailsService}
+ * for loading user authentication data from the database.
+ */
 @Service
 public class CustomUserDetailsService implements UserDetailsService {
 
     @Autowired
     private UserInfoRepository userRepository;
 
+    /**
+     * Loads a user by their username from the database and builds a Spring Security {@link UserDetails} object.
+     *
+     * @param username the username (userName) used to look up the user
+     * @return a {@link UserDetails} object for authentication
+     * @throws UsernameNotFoundException if no user is found with the given username
+     */
     @Override
     public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
         UserInfo user = userRepository.findByUserName(username)

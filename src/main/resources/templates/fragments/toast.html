@@ -1,11 +1,56 @@
+<!--
+  Fragment: toast
+  Description:
+  This fragment displays a Bootstrap toast notification in the bottom-right corner of the screen.
+  It is used to show success messages (e.g., after a book is added or deleted successfully).
+
+  Features:
+  - Uses Bootstrap 5 toast component
+  - Positioned fixed at bottom-end (bottom-right in RTL)
+  - Automatically dismissible
+-->
 <div th:fragment="toast">
-<div class="toast-container position-fixed bottom-0 end-0 p-3" style="z-index: 1100">
-  <div id="successToast" class="toast align-items-center text-white bg-success border-0" role="alert" aria-live="assertive" aria-atomic="true">
-    <div class="d-flex">
-      <div class="toast-body" id="successToastBody">
+
+  <!--
+    Toast container with fixed position in bottom-right corner (RTL compatible)
+    z-index set to 1100 to appear above most elements (but below modals)
+  -->
+  <div class="toast-container position-fixed bottom-0 end-0 p-3" style="z-index: 1100">
+
+    <!--
+      Success toast element:
+      - Green background (bg-success)
+      - White text
+      - No border
+      - 'aria-live' and 'aria-atomic' for accessibility
+    -->
+    <div id="successToast"
+         class="toast align-items-center text-white bg-success border-0"
+         role="alert"
+         aria-live="assertive"
+         aria-atomic="true">
+
+      <!--
+        Toast layout:
+        - Body text goes inside #successToastBody
+        - Dismiss button appears to the right
+      -->
+      <div class="d-flex">
+        <div class="toast-body" id="successToastBody">
+          <!-- Success message will be injected dynamically -->
+        </div>
+
+        <!--
+          Dismiss button:
+          - White close icon
+          - Uses Bootstrap's data-bs-dismiss to close the toast
+        -->
+        <button type="button"
+                class="btn-close btn-close-white me-2 m-auto"
+                data-bs-dismiss="toast"
+                aria-label="Close"></button>
       </div>
-      <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
     </div>
+
   </div>
-</div>
 </div>

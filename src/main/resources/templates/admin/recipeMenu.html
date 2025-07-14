@@ -1,40 +1,37 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl" xmlns:th="http://www.thymeleaf.org">
 <head th:insert="fragments/head.html :: head">
-    <title>ניהול מתכונים</title> <!-- Page title: Recipe Management -->
+    <title>ניהול מתכונים</title>
 </head>
 
 <body class="form-page recipe-page">
 
-<!-- Admin menu navigation bar -->
+<!-- תפריט מנהל -->
 <div th:insert="admin/menu.html :: adminMenu"></div>
 
-<!-- Add button and search/filter form -->
+<!-- כפתור הוספה וטופס חיפוש -->
 <div class="container mt-4">
     <div class="row justify-content-between align-items-center g-2 flex-wrap">
 
-        <!-- Button to add a new recipe -->
+        <!-- כפתור הוספת מתכון -->
         <div class="col-auto mb-2">
-            <a th:href="@{/admin/recipe/add}" class="btn btn-success">
-                הוסף מתכון חדש
-            </a>
+            <a th:href="@{/admin/recipe/add}" class="btn btn-add-book">הוסף מתכון חדש</a>
         </div>
 
-        <!-- Search and filter form -->
+        <!-- טופס חיפוש -->
         <div class="col-md-auto mb-2">
             <form class="row g-2 align-items-center" method="get" th:action="@{/admin/recipe}">
 
-                <!-- Text input to search recipes by name -->
+                <!-- חיפוש לפי שם -->
                 <div class="col-auto">
-                    <input type="text" name="name" class="form-control"
+                    <input type="text" name="name" id="recipeNameSearch" class="form-control"
                            placeholder="חפש מתכון לפי שם">
                 </div>
 
-                <!-- Dropdown for filtering by category -->
+                <!-- סינון לפי קטגוריה -->
                 <div class="col-auto">
-                    <select name="category" class="form-select">
+                    <select name="category" id="recipeCategoryFilter" class="form-select">
                         <option value="">-- כל הקטגוריות --</option>
-                        <!-- Category options generated dynamically -->
                         <option th:each="cat : ${categories}"
                                 th:value="${cat}"
                                 th:text="${cat.displayName}"
@@ -43,75 +40,60 @@
                     </select>
                 </div>
 
-                <!-- Submit button to perform search -->
-                <div class="col-auto">
-                    <button type="submit" class="btn btn-primary">
-                        חפש
-                    </button>
-                </div>
 
-                <!-- Button to reset search filters -->
-                <div class="col-auto"
-                     th:if="${searchName != null or selectedCategory != null}">
-                    <a th:href="@{/admin/recipe}" class="btn btn-outline-secondary">
-                        נקה חיפוש
-                    </a>
-                </div>
             </form>
         </div>
     </div>
 </div>
 
-<!-- Search results message (if name is searched) -->
-<div class="container mt-3" th:if="${searchName != null and !#strings.isEmpty(searchName)}">
+<!-- הודעת תוצאה -->
+<div class="container mt-3"
+     th:if="${(searchName != null and !#strings.isEmpty(searchName)) or selectedCategoryDisplayName != null}">
     <div class="alert alert-light text-center p-2">
-        תוצאות עבור: <strong th:text="${searchName}"></strong>
+        <span th:if="${searchName != null and !#strings.isEmpty(searchName)}">
+            תוצאות עבור: <strong th:text="${searchName}"></strong>
+        </span>
+        <span th:if="${searchName != null and selectedCategoryDisplayName != null}">&nbsp;|&nbsp;</span>
+        <span th:if="${selectedCategoryDisplayName != null}">
+            קטגוריה: <strong th:text="${selectedCategoryDisplayName}"></strong>
+        </span>
     </div>
 </div>
 
-<!-- Display currently selected category (if any) -->
-<div class="container mt-2" th:if="${selectedCategoryDisplayName != null}">
-    <div class="alert alert-light text-center p-2">
-        תוצאות מתוך קטגוריה: <strong th:text="${selectedCategoryDisplayName}"></strong>
-    </div>
-</div>
-
-<!-- Message shown when there are no recipe results -->
+<!-- הודעה אם אין מתכונים -->
 <div class="container mt-4" th:if="${#lists.isEmpty(recipes)}">
-    <div class=" alert text-center alert-light p-2">
+    <div class="alert text-center alert-light p-2">
         לא נמצאו מתכונים.
     </div>
 </div>
 
-<!-- Recipes grid section -->
+<!-- גריד המתכונים -->
 <div class="container container-recipes mt-4" id="container-recipes"
      th:if="${!#lists.isEmpty(recipes)}" th:fragment="recipesGrid">
-
-    <!-- גריד רספונסיבי לפי גודל מסך -->
     <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-4 justify-content-center">
-        <!-- Loop through all recipes -->
         <div class="col" th:each="recipe : ${recipes}">
-            <div class="card book-card h-100 shadow-sm" th:id="'recipe-card-' + ${recipe.id}" dir="rtl">
+            <div class="card book-card h-100 shadow-sm"
+                 th:id="'recipe-card-' + ${recipe.id}"
+                 th:attr="data-category=${recipe.category}"
+                 dir="rtl">
 
-                <!-- Recipe image (shown if exists) -->
+                <!-- תמונה -->
                 <img th:if="${images[recipe.id] != null}"
                      th:src="'data:image/jpeg;base64,' + ${images[recipe.id]}"
                      alt="תמונת המתכון"
                      class="card-img-top book-image"/>
 
-                <!-- Recipe details -->
+                <!-- פרטי המתכון -->
                 <div class="card-body d-flex flex-column text-right">
-                    <!-- Recipe name -->
                     <h5 class="card-title mt-2" th:text="${recipe.name}"></h5>
                     <hr class="my-2"/>
 
-                    <!-- Average rating display (if available) -->
+                    <!-- דירוג ממוצע -->
                     <div th:if="${averageRatings.containsKey(recipe.id)}" class="mb-2 text-muted small">
                         <span th:with="avg=${averageRatings[recipe.id]}">
                             דירוג ממוצע:
                             <br>
                             <div class="admin-rating d-inline">
-                                <!-- Stars filled based on average rating -->
                                 <i class="bi"
                                    th:each="i : ${#numbers.sequence(1,5)}"
                                    th:classappend="${i <= avg} ? 'bi-star-fill' : (${i - avg < 1} ? 'bi-star-half' : 'bi-star')">
@@ -120,15 +102,16 @@
                         </span>
                     </div>
 
-                    <!-- Message if recipe is not yet rated -->
+                    <!-- אם לא דורג -->
                     <div th:unless="${averageRatings.containsKey(recipe.id)}" class="mb-2 text-muted small">
                         מתכון זה לא דורג עוד
                     </div>
 
-                    <!-- Action buttons -->
+                    <!-- כפתורים -->
                     <div class="btn-group mt-auto d-flex flex-column gap-2">
-                        <a th:href="@{'/admin/recipe/' + ${recipe.id}}" class="btn btn-outline-secondary btn-sm">צפה במתכון</a>
-                        <button type="button" class="btn btn-outline-secondary btn-sm delete-btn">מחק</button>
+                        <a th:href="@{'/admin/recipe/' + ${recipe.id}}"
+                           class="btn btn-outline-primary btn-sm">צפה במתכון</a>
+                        <button type="button" class="btn btn-outline-danger btn-sm delete-btn">מחק</button>
                         <button type="button" class="btn btn-outline-secondary btn-sm"
                                 data-load-ingredients
                                 th:attr="data-recipe-id=${recipe.id}">
@@ -136,7 +119,6 @@
                         </button>
                     </div>
 
-                    <!-- Ingredients section -->
                     <div th:id="'ingredients-' + ${recipe.id}" class="ingredients-section d-none mt-3"></div>
                 </div>
             </div>
@@ -144,16 +126,17 @@
     </div>
 </div>
 
-<!-- Error modal fragment -->
+<!-- מודאל שגיאה וטוסט -->
 <div th:insert="fragments/errorModal :: errorModal"></div>
+<div th:replace="fragments/toast :: toast"></div>
 
-<!-- Loading indicator (shown during async actions) -->
+<!-- טוען -->
 <div id="loading-text" class="d-none position-fixed" style="bottom: 20px; right: 20px; font-size: 0.9em; color: #555;">
     <span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
     טוען נתונים...
 </div>
 
-<!-- External JavaScript libraries and custom scripts -->
+<!-- סקריפטים -->
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
 <script src="/js/api.js"></script>

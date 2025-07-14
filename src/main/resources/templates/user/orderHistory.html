@@ -3,60 +3,112 @@
       xmlns:th="http://www.thymeleaf.org"
       xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 
+<!-- Page Head: inserts meta, CSS, title etc. from reusable fragment -->
 <head th:insert="fragments/head.html :: head"></head>
 
 <body class="form-page recipe-page book-sale-page bg-light">
 
-<div th:insert="fragments/menu.html :: menu"></div>
+<!-- User menu/navigation bar -->
+<div th:insert="user/menu.html :: menu"></div>
 
 <div class="container py-5">
+    <!-- Page Title -->
     <h2 class="text-center mb-4">ההזמנות שלי</h2>
 
+    <!--search by order number -->
+    <div class="row mb-4 justify-content-center">
+        <div class="col-md-6">
+            <input type="text" id="orderSearchInput" class="form-control text-center"
+                   placeholder="חיפוש לפי מספר הזמנה">
+        </div>
+    </div>
+
+    <!-- Displayed if the user has no past purchases -->
     <div th:if="${purchases.isEmpty()}" class="alert alert-info text-center">
         לא נמצאו הזמנות קודמות.
     </div>
 
+    <!-- Loop through each purchase and render it as a card -->
     <div th:each="purchase : ${purchases}" class="card shadow-sm mb-4">
-        <div class="card-header custom-header d-flex justify-content-between align-items-center">
-            <div>
-                <strong>מס' הזמנה:</strong> <span th:text="${purchase.orderNumber}"></span>
-            </div>
-            <div>
-                <strong>תאריך:</strong> <span th:text="${#temporals.format(purchase.purchaseTime, 'dd/MM/yyyy HH:mm')}"></span>
+
+        <!-- Header: displays order number and date -->
+        <div class="card-header custom-header">
+            <div class="row">
+                <!-- Order Number -->
+                <div class="col-12 col-md-6 mb-2 mb-md-0">
+                    <strong>מס' הזמנה:</strong>
+                    <span th:text="${purchase.orderNumber}"></span>
+                </div>
+                <!-- Order Date -->
+                <div class="col-12 col-md-6 text-md-end">
+                    <strong>תאריך:</strong>
+                    <span th:text="${#temporals.format(purchase.purchaseTime, 'dd/MM/yyyy HH:mm')}"></span>
+                </div>
             </div>
         </div>
+
         <div class="card-body">
             <h5 class="card-title mb-3">רשימת ספרים:</h5>
+
+            <!-- Header row for book list (visible only on medium+ screens) -->
+            <div class="row fw-bold text-secondary d-none d-md-flex px-2 mb-2">
+                <div class="col-md-6">שם הספר</div>
+                <div class="col-md-3 text-center">כמות</div>
+                <div class="col-md-3 text-end">סה"כ</div>
+            </div>
+
+            <!-- Book items in the order -->
             <ul class="list-group mb-3">
-                <li th:each="item : ${purchase.items}" class="list-group-item d-flex justify-content-between">
-                    <span th:text="${item.bookNameSnapshot}">שם ספר</span>
-                    <span>× <span th:text="${item.quantity}"></span></span>
+                <!-- Loop through each book item -->
+                <li th:each="item : ${purchase.items}" class="list-group-item">
+                    <div class="row align-items-center text-center text-md-start">
+                        <!-- Book Name -->
+                        <div class="col-12 col-md-6">
+                            <span th:text="${item.bookNameSnapshot}">שם ספר</span>
+                        </div>
+                        <!-- Quantity -->
+                        <div class="col-6 col-md-3">
+                            <span class="d-inline-block">× <span th:text="${item.quantity}">1</span></span>
+                        </div>
+                        <!-- Item Total Price (can be replaced with item.totalPrice) -->
+                        <div class="col-6 col-md-3 text-end text-md-end">
+                            <span th:text="${item.quantity * 1} + ' ₪'"></span>
+                        </div>
+                    </div>
                 </li>
             </ul>
-            <div class="text-end fw-bold mb-2 fs-6">
-                סך הכול: <span th:text="${purchase.totalPrice}"></span> ₪
+
+            <!-- Total Price for the Order -->
+            <div class="row justify-content-end mb-2">
+                <div class="col-auto fw-bold fs-6">
+                    סך הכול:
+                    <span th:text="${purchase.totalPrice} + ' ₪'"></span>
+                </div>
             </div>
 
-
-            <div class="text-end mt-3">
-                <span class="badge rounded-pill bg-light text-dark border fw-semibold px-3 py-2 fs-6">
-        סטטוס ההזמנה:            <span th:text="${purchase.status.getDisplayName()}"></span>
-                </span>
+            <!-- Order Status -->
+            <div class="row justify-content-end">
+                <div class="col-auto">
+                    <span class="badge rounded-pill bg-light text-dark border fw-semibold px-3 py-2 fs-6">
+                        סטטוס ההזמנה:
+                        <span th:text="${purchase.status.getDisplayName()}"></span>
+                    </span>
+                </div>
             </div>
-
-
-
-
-
         </div>
     </div>
 </div>
 
+<!-- Reusable toast message component (if any) -->
 <div th:replace="fragments/toast.html ::toast"></div>
+
+<!-- Reusable error modal component -->
 <div th:replace="fragments/errorModal.html ::errorModal"></div>
 
+<!-- JS dependencies -->
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
-<script th:src="@{/js/api.js}" defer></script>
+<script th:src="@{/js/orderFilter.js}" defer></script>
+
 </body>
 </html>

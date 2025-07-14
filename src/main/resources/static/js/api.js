@@ -1,3 +1,16 @@
+/**
+ * Sends an HTTP request using Axios with optional JSON or FormData body,
+ * handles CSRF tokens automatically, and enriches thrown errors with user-friendly messages.
+ *
+ * @global
+ * @function
+ * @param {string} url - The endpoint to which the request is sent.
+ * @param {string} method - The HTTP method (e.g., "GET", "POST", "PUT", "DELETE").
+ * @param {Object|FormData} [body] - The request body to send. Should be a plain object or FormData depending on isFormData.
+ * @param {boolean} [isFormData=false] - If true, sends the body as FormData; otherwise sends as JSON.
+ * @returns {Promise<any>} - A Promise that resolves with the response data.
+ * @throws {Error} - Throws an error object with an additional `enrichedMessage` field describing the error.
+ */
 window.apiCall = async (url, method, body, isFormData = false) => {
     try {
         const config = {

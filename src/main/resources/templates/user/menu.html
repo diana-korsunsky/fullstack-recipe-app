@@ -1,0 +1,136 @@
+<!-- Sticky header fragment for navigation bar -->
+<header class="sticky-top" th:fragment="menu" xmlns:sec="http://www.w3.org/1999/xhtml">
+    <nav class="navbar navbar-expand-lg bg-light shadow-sm border-bottom">
+        <div class="container-fluid">
+
+            <!-- Logo that links to homepage -->
+            <a th:href="@{/}">
+                <img th:src="@{/images/logo.png}" alt="לוגו של דיאנה וזוהר" height="80">
+            </a>
+
+            <!-- Hamburger menu button for mobile view -->
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#navbarUser" aria-controls="navbarUser"
+                    aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <!-- Collapsible navigation content -->
+            <div class="collapse navbar-collapse justify-content-between" id="navbarUser">
+                <ul class="navbar-nav gap-3 align-items-center">
+
+                    <!-- Large-screen dropdown for "Recipes" (visible only on lg and up) -->
+                    <li class="nav-item dropdown position-static d-none d-lg-block" id="recipesDropdownParent">
+                        <!-- Dropdown toggle button -->
+                        <a class="nav-link dropdown-toggle fw-bold" href="#" id="recipesDropdown" role="button"
+                           data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false">
+                            מתכונים
+                        </a>
+
+                        <!-- Full-width dropdown menu with categories and image -->
+                        <div class="dropdown-menu dropdown-menu-end px-3 py-3 shadow border-0 w-100 overflow-auto"
+                             aria-labelledby="recipesDropdown">
+                            <div class="container-lg">
+                                <div class="d-flex mx-auto flex-column flex-lg-row gap-4">
+
+                                    <!-- Recipe categories list -->
+                                    <div class="flex-grow-1">
+                                        <div class="row row-cols-2 row-cols-md-3 g-3" th:each="category : ${categories}">
+                                            <div class="col">
+                                                <a th:href="@{/user/recipes/by-category/{cat}(cat=${category.name()})}"
+                                                   class="text-decoration-none">
+                                                    <h6 class="fw-bold text-dark border-bottom pb-1"
+                                                        th:text="${category.displayName}"></h6>
+                                                </a>
+                                            </div>
+                                        </div>
+                                        <!-- Link to favorite recipes -->
+                                        <div class="col mt-2">
+                                            <a th:href="@{/user/recipes/favorites}" class="text-decoration-none">
+                                                <h6 class="fw-bold text-primary border-bottom pb-1">המועדפים שלי</h6>
+                                            </a>
+                                        </div>
+                                    </div>
+
+                                    <!-- Static image for large screen dropdown -->
+                                    <div class="text-center recipe-image-container">
+                                        <img src="/images/ban.jpg" alt="מנת באן טעימה"
+                                             class="img-fluid rounded shadow-sm mb-2 border border-2 recipe-image w-100">
+                                        <p class="fw-semibold text-muted">מגוון מנות מפתיעות מחכות לכם!</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+
+                    <!-- Small-screen collapsible "Recipes" menu -->
+                    <li class="nav-item d-lg-none">
+                        <!-- Toggle link with icon that rotates on open -->
+                        <a class="nav-link d-flex justify-content-between align-items-center"
+                           data-bs-toggle="collapse" href="#mobileRecipesMenu"
+                           role="button" aria-expanded="false" aria-controls="mobileRecipesMenu">
+                            <span>מתכונים</span>
+                            <i class="bi bi-chevron-down ms-2 transition collapse-icon"></i>
+                        </a>
+                    </li>
+
+                    <!-- Collapsible list of recipe categories (mobile only) -->
+                    <li class="nav-item d-lg-none">
+                        <div class="collapse ps-3" id="mobileRecipesMenu">
+                            <ul class="list-unstyled">
+                                <!-- Iterate over categories -->
+                                <li th:each="category : ${categories}">
+                                    <a class="nav-link" th:href="@{/user/recipes/by-category/{cat}(cat=${category.name()})}"
+                                       th:text="${category.displayName}"></a>
+                                </li>
+                                <!-- Favorites link -->
+                                <li class="mt-2">
+                                    <a class="nav-link text-primary" th:href="@{/user/recipes/favorites}">המועדפים שלי</a>
+                                </li>
+                            </ul>
+                        </div>
+                    </li>
+
+                    <!-- Static links to other sections -->
+                    <li class="nav-item">
+                        <a href="/user/books/" class="nav-link">ספרים</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a href="/user/profile" class="nav-link">ניהול פרטים אישיים</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a href="/user/books/orderHistory" class="nav-link">ההזמנות שלי</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a href="/user/contact" class="nav-link">צור קשר</a>
+                    </li>
+
+                    <!-- Logout button for mobile view -->
+                    <li class="nav-item d-lg-none" sec:authorize="isAuthenticated()">
+                        <form th:action="@{/logout}" method="post" class="d-inline w-100 mt-2">
+                            <button type="submit" class="btn btn-outline-danger w-100">התנתק</button>
+                        </form>
+                    </li>
+                </ul>
+
+                <!-- Right side of navbar (only visible on large screens) -->
+                <div class="d-none d-lg-flex align-items-center">
+
+                    <!-- Search bar for recipes -->
+                    <form class="me-3" role="search" th:action="@{/user/recipes/search}" method="get">
+                        <input name="q" class="form-control form-control-sm" type="search"
+                               placeholder="חפש מתכון..." aria-label="Search">
+                    </form>
+
+                    <!-- Logout button -->
+                    <form th:action="@{/logout}" method="post">
+                        <button type="submit" class="logout-btn">התנתק</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </nav>
+</header>

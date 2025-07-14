@@ -7,50 +7,44 @@
 
 <body>
 
-<div th:insert= "fragments/menu.html :: menu"></div>
-<div class="container shoppingCart">
-    <h1 class="text-center my-4">מה בעגלה?</h1>
+<!-- Inserts the user menu (likely includes navbar and user-specific links) -->
+<div th:insert="user/menu.html :: menu"></div>
 
-    <div class="row">
-        <div class="col-md-9">
-            <!-- שורת כותרות -->
-            <div class="row fw-bold text-muted text-center mb-2">
-                <div class="col-4 text-start">מוצר</div>
-                <div class="col-2">מחיר</div>
-                <div class="col-2">כמות</div>
-                <div class="col-4">סכום ביניים</div>
+<!-- Main shopping cart container -->
+<div class="container shoppingCart my-4">
+    <h1 class="text-center mb-4">מה בעגלה?</h1>
+
+    <div class="row gy-4">
+        <!-- Left side: item list -->
+        <div class="col-12 col-md-9">
+
+            <!-- Table header for cart items - visible from md and up -->
+            <div class="row fw-bold text-muted text-center mb-4 d-none d-md-flex">
+                <div class="col-md-5 col-lg-4 text-start">מוצר</div>
+                <div class="col-md-2 col-lg-2">מחיר</div>
+                <div class="col-md-2 col-lg-2">כמות</div>
+                <div class="col-md-3 col-lg-4">סכום ביניים</div>
             </div>
 
+            <!-- Items dynamically added here via JavaScript -->
             <div id="itemsInCart"></div>
         </div>
 
-        <div id="shoppingCartSummary" class="col-md-3"></div>
+        <!-- Right side: shopping cart summary -->
+        <div id="shoppingCartSummary" class="col-12 col-md-3 order-md-last"></div>
     </div>
 </div>
 
-<div id="loading-text" class="d-none position-fixed" style="bottom: 20px; right: 20px; font-size: 0.9em; color: #555;">
-    <span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
-    טוען נתונים...
-</div>
-<div class="modal fade" id="errorModal" tabindex="-1" aria-labelledby="errorModalLabel" aria-hidden="true">
-    <div class="modal-dialog">
-        <div class="modal-content text-center">
-            <div class="modal-header bg-danger text-white">
-                <h5 class="modal-title w-100" id="errorModalLabel">שגיאה</h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-            </div>
-            <div class="modal-body" id="errorModalBody">שגיאה בעת מחיקת הספר</div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">סגור</button>
-            </div>
-        </div>
-    </div>
-</div>
+<!-- Modal to show error messages -->
+<div th:replace="fragments/errorModal.html :: errorModal"></div>
 
-<!-- סקריפטים -->
+<!-- Required JavaScript libraries and scripts -->
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+
+<!-- Internal project scripts (deferred loading) -->
 <script th:src="@{/js/api.js}" defer></script>
-<script th:src="@{/js/user-shoppingCard.js}" defer></script>
+<script th:src="@{/js/user/shoppingCard.js}" defer></script>
+
 </body>
 </html>

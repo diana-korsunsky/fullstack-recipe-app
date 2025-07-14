@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"
+      xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head th:insert="fragments/head.html :: head">
+    <title>צור קשר - אתר המתכונים של זוהר ודיאנה</title>
+</head>
+
+<body class="form-page recipe-page">
+
+<!-- menu -->
+<div th:insert="user/menu.html :: menu"></div>
+
+<div class="container py-5 text-center">
+
+    <h1 class="display-4 mb-4">צור קשר</h1>
+
+    <p class="lead mb-4">
+        <strong>אתר המתכונים של זוהר ודיאנה</strong><br>
+        אנחנו  המפתחים הראשיים , השפים וגם כותבי ספרי הבישול שמאחורי כל מתכון שאתם רואים כאן.
+        אם יש לכם שאלות, בקשות או תגובות – נשמח לשמוע מכם!
+    </p>
+
+    <!-- כרטיס יוקרתי עם מידע ליצירת קשר -->
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow-lg border-0">
+                <div class="card-body bg-light rounded-4">
+                    <h5 class="card-title mb-3">כתובות מייל ליצירת קשר</h5>
+                    <ul class="list-unstyled fs-5">
+                        <li>
+                            📧 <a href="mailto:zoharhl@edu.jmc.ac.il" class="text-decoration-none">
+                            zoharhl@edu.jmc.ac.il</a>
+                        </li>
+                        <li>
+                            📧 <a href="mailto:dianakor@edu.jmc.ac.il" class="text-decoration-none">
+                            dianakor@edu.jmc.ac.il</a>
+                        </li>
+                    </ul>
+                    <p class="text-muted mt-3">
+                        אנו משתדלים להשיב לכל פנייה תוך 48 שעות.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<!-- Bootstrap Bundle -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

@@ -1,5 +1,8 @@
 (() => {
     'use strict';
+    /**
+     * Module handling recipe page logic, including ratings, comments, and favorites.
+     */
 
     const RecipePage = (() => {
         const recipeId = document.getElementById('recipeId');
@@ -19,6 +22,12 @@
         const modalBody = document.getElementById("genericModalBody");
         const modalFooter = document.getElementById("genericModalFooter");
 
+        /**
+         * Displays a custom modal with provided title, body and footer.
+         * @param {string} title - Title of the modal.
+         * @param {HTMLElement} bodyElement - DOM element to be displayed in the modal body.
+         * @param {HTMLElement} footerElement - DOM element to be displayed in the modal footer.
+         */
         const showModal = (title, bodyElement, footerElement) => {
             modalTitle.textContent = title;
             modalBody.innerHTML = "";
@@ -28,6 +37,11 @@
             modal.show();
         };
 
+        /**
+         * Displays an error modal with a message and close button.
+         * @param {string} title - Title of the error modal.
+         * @param {string} message - Error message to display.
+         */
         const showErrorModal = (title, message) => {
             const msg = document.createElement("div");
             msg.textContent = message;
@@ -41,7 +55,9 @@
             showModal(title, msg, closeBtn);
         };
 
-
+        /**
+         * Initializes the interactive star rating system, sets up user rating and submission logic.
+         */
         const initRatingStars = () => {
             const stars = document.querySelectorAll("#star-rating i");
             const ratingInput = document.getElementById("rating-value");
@@ -49,7 +65,6 @@
             const recipeId = document.getElementById("recipeId")?.value;
             const userRating = parseInt(document.getElementById("user-rating")?.value);
 
-            // אם המשתמש דירג – נטען כוכבים ונטפל בטקסט הכפתור
             if (userRating >= 1 && userRating <= 5) {
                 ratingInput.value = userRating;
                 submitBtn.textContent = "עדכן דירוג";
@@ -61,7 +76,7 @@
                 });
             }
 
-            // כוכבים: סימון
+
             stars.forEach(star => {
                 star.addEventListener("click", () => {
                     const val = parseInt(star.getAttribute("data-value"));
@@ -82,39 +97,56 @@
                 if (!rating || rating < 1 || rating > 5) return;
 
                 try {
+                    // Send the rating to the server
                     const res = await window.apiCall(`/user/recipes/${recipeId}/rate`, "POST", { rating });
+
+                    // Update the average rating display
                     document.getElementById("average-rating").textContent = res.averageRating.toFixed(1);
+
+                    // Show success toast
                     toastBody.textContent = "הדירוג נשמר בהצלחה!";
                     toast.show();
 
-                    // ✅ עדכון טקסט "הדירוג שלך"
-                    let ratingText = document.getElementById("user-rating-text");
-                    let ratingNumber = document.getElementById("user-rating-number");
+                    // Reference to the parent of the average rating element
+                    const averageSpan = document.getElementById("average-rating");
+                    const parent = averageSpan.parentNode;
 
-                    if (ratingText && ratingNumber) {
-                        ratingNumber.textContent = rating;
+                    // Remove existing personal rating element if present
+                    // Update the "your rating" container content safely
+                    const ratingContainer = document.getElementById("user-rating-container");
+                    if (ratingContainer) {
+                        ratingContainer.innerHTML = ` | הדירוג שלך: <strong id="user-rating-number">${rating}</strong> כוכבים`;
                     } else {
-                        ratingText = document.createElement("span");
-                        ratingText.id = "user-rating-text";
-                        ratingText.innerHTML = ` | הדירוג שלך: <strong id="user-rating-number">${rating}</strong> כוכבים`;
-
-                        const averageSpan = document.getElementById("average-rating");
-                        averageSpan.parentNode.appendChild(ratingText);
+                        const newContainer = document.createElement("span");
+                        newContainer.id = "user-rating-container";
+                        newContainer.innerHTML = ` | הדירוג שלך: <strong id="user-rating-number">${rating}</strong> כוכבים`;
+                        parent.appendChild(newContainer);
                     }
-
                 } catch (err) {
+                    // Show error modal if the rating submission fails
                     showErrorModal("שגיאה בשליחת דירוג", err.enrichedMessage || "שגיאה כללית");
                 }
             });
 
+
         };
 
 
+        /**
+         * Converts a date string to a readable Hebrew date and time format.
+         * @param {string} str - ISO date string.
+         * @returns {string} - Formatted date string.
+         */
         const formatDate = (str) => {
             const d = new Date(str);
             return d.toLocaleDateString("he-IL") + " " + d.toLocaleTimeString("he-IL", { hour: '2-digit', minute: '2-digit' });
         };
 
+        /**
+         * Validates that an input field is not empty.
+         * @param {HTMLInputElement|HTMLTextAreaElement} inputEl - Input element to validate.
+         * @returns {boolean} - Whether the input is valid.
+         */
         const validateInput = (inputEl) => {
             const errorEl = document.getElementById(`${inputEl.id}-error`);
             const valid = inputEl.value.trim() !== "";
@@ -129,6 +161,10 @@
             return valid;
         };
 
+
+        /**
+         * Loads all comments related to the current recipe and displays them.
+         */
         const loadComments = async () => {
             commentList.innerHTML = "";
             try {
@@ -162,6 +198,12 @@
 
                     userInfo.appendChild(userNameSpan);
                     userInfo.appendChild(dateSmall);
+                    if (c.favorite) {
+                        const favBadge = document.createElement("span");
+                        favBadge.className = "badge bg-warning text-dark ms-2";
+                        favBadge.textContent = "★ מועדף";
+                        userInfo.appendChild(favBadge);
+                    }
                     topRow.appendChild(userInfo);
 
                     if (c.mine) {
@@ -218,6 +260,10 @@
             }
         };
 
+        /**
+         * Deletes a comment by its ID.
+         * @param {number} commentId - The ID of the comment to delete.
+         */
         const deleteComment = async (commentId) => {
             try {
                 await window.apiCall(`/user/api/comment/${commentId}`, "DELETE");
@@ -229,6 +275,10 @@
             }
         };
 
+        /**
+         * Opens a modal window allowing the user to edit a comment.
+         * @param {Object} comment - Comment object to edit.
+         */
         const openEditModal = (comment) => {
             const textarea = document.createElement("textarea");
             textarea.className = "form-control";
@@ -276,6 +326,10 @@
             showModal("עריכת תגובה", wrapper, footer);
         };
 
+
+        /**
+         * Submits a new comment to the server.
+         */
         const addComment = async () => {
             if (!validateInput(description)) return;
             try {
@@ -293,6 +347,10 @@
             }
         };
 
+
+        /**
+         * Initializes the comment form logic and validation.
+         */
         const initForm = () => {
             loadComments();
             description.oninput = () => validateInput(description);
@@ -310,10 +368,10 @@
             const text = document.getElementById("favorite-text");
             const recipeId = favoriteBtn.getAttribute("data-recipe-id");
 
-            // 🟡 טעינה ראשונית של המצב
+
             (async () => {
                 try {
-                    const isFavorite = await window.apiCall(`/user/api/favorites/is-favorite?recipeId=${recipeId}`, "GET");
+                    const isFavorite = await window.apiCall(`/user/api/favorites/isFavorite?recipeId=${recipeId}`, "GET");
                     updateFavoriteUI(isFavorite);
                     favoriteBtn.setAttribute("data-is-favorite", isFavorite);
                 } catch (err) {
@@ -321,7 +379,7 @@
                 }
             })();
 
-            // 🟡 טיפול בלחיצה
+
             favoriteBtn.addEventListener("click", async () => {
                 try {
                     const res = await window.apiCall("/user/api/favorites/toggle", "POST", { recipeId });
@@ -336,6 +394,10 @@
                 }
             });
 
+            /**
+             * Updates the favorite button icon and label text based on favorite state.
+             * @param {boolean} isFavorite - Whether the recipe is currently favorited.
+             */
             const updateFavoriteUI = (isFavorite) => {
                 icon.classList.remove("bi-star", "bi-star-fill");
                 icon.classList.add(isFavorite ? "bi-star-fill" : "bi-star");
@@ -350,6 +412,7 @@
         };
     })();
 
+    // Initialize logic on DOM ready
     document.addEventListener("DOMContentLoaded", () => {
         RecipePage.initForm();
         RecipePage.initFavoriteButton();

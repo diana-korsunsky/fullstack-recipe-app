@@ -1,11 +1,22 @@
-<div th:fragment="Modal"  class="modal fade" id="genericModal" tabindex="-1" aria-hidden="true">
+<!--
+  Fragment: Modal
+  A reusable Bootstrap modal for displaying dynamic content.
+  Can be used for confirmation, alerts, or general messages.
+-->
+<div th:fragment="Modal" class="modal fade" id="genericModal" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog">
         <div class="modal-content text-center">
+
+            <!-- Modal header with title and close button -->
             <div class="modal-header">
                 <h5 class="modal-title w-100" id="genericModalTitle">כותרת</h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
             </div>
+
+            <!-- Body content injected dynamically -->
             <div class="modal-body" id="genericModalBody"></div>
+
+            <!-- Footer area for action buttons or additional info -->
             <div class="modal-footer" id="genericModalFooter"></div>
         </div>
     </div>

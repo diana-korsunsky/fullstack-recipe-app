@@ -1,6 +1,10 @@
 (() => {
     'use strict';
 
+    /**
+     * Mapping of editable fields to their display names in Hebrew.
+     * @type {Object.<string, string>}
+     */
     const editableFields = {
         firstName: "שם פרטי",
         lastName: "שם משפחה",
@@ -16,11 +20,23 @@
     const modalBody = document.getElementById("genericModalBody");
     const modalFooter = document.getElementById("genericModalFooter");
 
+    /**
+     * Displays a toast message to the user.
+     * @param {string} message - Message to display in the toast.
+     */
     const showToast = (message) => {
         toastBody.textContent = message;
         toast.show();
     };
 
+    /**
+     * Displays a Bootstrap modal with custom content and buttons.
+     * @param {string} title - Title of the modal.
+     * @param {HTMLElement} inputElement - Main content/input element.
+     * @param {HTMLElement} saveButton - Button to save changes.
+     * @param {HTMLElement} cancelButton - Button to cancel and close modal.
+     * @param {HTMLElement} feedbackDiv - Element to display validation or error messages.
+     */
     const showModal = (title, inputElement, saveButton, cancelButton, feedbackDiv) => {
         modalTitle.textContent = title;
 
@@ -37,6 +53,12 @@
         modal.show();
     };
 
+    /**
+     * Validates user input based on the field being edited.
+     * @param {string} field - Field name (e.g., "firstName").
+     * @param {string} value - Input value to validate.
+     * @returns {string|null} - Error message if invalid, otherwise null.
+     */
     const validateInput = (field, value) => {
         if (!value) return `יש להזין ${editableFields[field]}`;
 
@@ -56,6 +78,11 @@
         return null;
     };
 
+    /**
+     * Opens a modal to allow editing of a specific profile field.
+     * @param {string} fieldName - Field to edit (e.g., "email").
+     * @param {string} currentValue - Current value to prefill in the input.
+     */
     const openEditModal = (fieldName, currentValue) => {
         const input = document.createElement("input");
         input.type = "text";
@@ -120,6 +147,9 @@
         showModal(`עריכת ${editableFields[fieldName]}`, input, saveBtn, cancelBtn, feedback);
     };
 
+    /**
+     * Fills the user profile fields on page load using API data.
+     */
     const fillProfileForm = async () => {
         try {
             const user = await window.apiCall("/user/api/profile", "GET");
@@ -132,6 +162,9 @@
         }
     };
 
+    /**
+     * Validates and submits the password change form.
+     */
     const submitPasswordForm = async () => {
         const form = document.getElementById("change-password-form");
         const currentPasswordInput = form.elements["currentPassword"];
@@ -142,10 +175,19 @@
 
         let hasError = false;
 
+        /**
+         * Clears validation styles for the given input.
+         * @param {HTMLElement} input
+         */
         const clearValidation = (input) => {
             input.classList.remove("is-invalid");
         };
 
+        /**
+         * Displays validation error for a given input.
+         * @param {HTMLElement} input
+         * @param {string} message
+         */
         const showValidation = (input, message) => {
             input.classList.add("is-invalid");
             const feedback = input.nextElementSibling;
@@ -193,10 +235,16 @@
         }
     };
 
+    /**
+     * Toggles visibility of the password change form.
+     */
     const togglePasswordForm = () => {
         document.getElementById("change-password-form").classList.toggle("d-none");
     };
 
+    /**
+     * Initializes event listeners and loads initial profile data.
+     */
     const init = () => {
         fillProfileForm();
 
@@ -209,13 +257,13 @@
                 submitPasswordForm();
             });
 
+        // Input field validation for live feedback
         ["currentPassword", "newPassword"].forEach(id => {
             const input = document.getElementById(id);
             input.addEventListener("input", () => {
                 const value = input.value.trim();
                 const feedback = input.nextElementSibling;
 
-                // נקה קודם את כל המצבים הקודמים
                 input.classList.remove("is-valid", "is-invalid");
                 if (feedback && feedback.classList.contains("invalid-feedback")) {
                     feedback.textContent = "";
@@ -232,7 +280,7 @@
 
                 if (id === "newPassword") {
                     if (value.length === 0) {
-                        // לא נציג כלום אם השדה ריק (עדיין מוקדם להחליט)
+                        // no feedback yet
                     } else if (value.length < 6) {
                         input.classList.add("is-invalid");
                         if (feedback) feedback.textContent = "הסיסמה החדשה חייבת להכיל לפחות 6 תווים";
@@ -243,6 +291,7 @@
             });
         });
 
+        // Bind edit buttons for each field
         for (const field in editableFields) {
             const button = document.querySelector(`button[data-field="${field}"]`);
             button.addEventListener("click", () => {
@@ -252,5 +301,6 @@
         }
     };
 
+    // Initialize once DOM is loaded
     document.addEventListener("DOMContentLoaded", init);
 })();

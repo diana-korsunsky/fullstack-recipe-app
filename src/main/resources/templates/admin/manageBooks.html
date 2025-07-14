@@ -1,84 +1,79 @@
 <!DOCTYPE html>
-<html lang="he" dir="rtl"
-      xmlns:th="http://www.thymeleaf.org"
-      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
-
+<html lang="he" dir="rtl" xmlns:th="http://www.thymeleaf.org">
 <head th:insert="fragments/head.html :: head">
-    <title>ניהול ספרים</title>-
+    <title>ניהול ספרים</title>
 </head>
 
-<body class="form-page recipe-page ">
+<body class="form-page recipe-page">
+
+<!-- Admin menu fragment inclusion -->
 <div th:insert="admin/menu.html :: adminMenu"></div>
 
-<!-- כפתור הוספת ספר -->
-
-<div class="book-add-btn-wrapper">
-    <a th:href="@{/addBook}" class="btn btn-add-book">הוסף ספר חדש</a>
+<!-- "Add New Book" button section -->
+<div class="container mt-4">
+    <a th:href="@{/admin/addBook}" class="btn btn-add-book px-4 py-2">הוסף ספר חדש</a>
 </div>
 
-
-
-<div  id="books-container"  th:fragment="booksGrid">
-
-<div class="container container-recipes mt-4">
-    <!-- גריד של כרטיסי ספרים -->
+<!-- Books grid container -->
+<div id="books-container" th:fragment="booksGrid" class="container mt-5">
     <div class="row justify-content-center g-4">
-        <div class="col-sm-12 col-md-6 col-lg-4" th:each="book : ${books}">
-            <div class="book-card d-flex flex-column h-100" th:id="'book-card-' + ${book.id}" dir="rtl">
 
-            <img th:if="${images[book.id] != null}"
-                 th:src="'data:image/jpeg;base64,' + ${images[book.id]}"
-                 alt="תמונת הספר" class="book-image "/>
+        <!-- Loop through each book in the list -->
+        <div class="col-12 col-md-6 col-lg-4" th:each="book : ${books}">
+            <!-- Individual book card -->
+            <div class="book-card d-flex flex-column h-100 border rounded shadow-sm p-3"
+                 th:id="'book-card-' + ${book.id}" dir="rtl">
 
-            <div class="flex-grow-1 d-flex flex-column text-right">
-                <h5 class="card-title mt-3" th:text="${book.name}">שם הספר</h5>
-                <hr>
-                <p class="card-text mb-2">
-                    <strong>מחבר:</strong> <span th:text="${book.author}"></span><br><br>
-                    <strong>קטגוריה:</strong> <span th:text="${book.category.getDisplayName()}"></span><br><br>
-                    <strong>כמות במלאי:</strong> <span th:text="${book.stock}"></span><br><br>
-                    <strong>מחיר:</strong> <span th:text="${book.price}"></span> ₪<br><br>
-                    <strong>תיאור כללי:</strong> <span th:text="${book.shortDescription}"></span>
-                </p>
+                <!-- Book image (displayed only if exists) -->
+                <img th:if="${images[book.id] != null}"
+                     th:src="'data:image/jpeg;base64,' + ${images[book.id]}"
+                     alt="תמונת הספר"
+                     class="book-image rounded mb-3 w-100"
+                     style="object-fit: cover; height: 250px;" />
 
-                <div class="btn-group mt-auto">
-                    <a th:href="@{/editBook/{id}(id=${book.id})}" class="btn btn-warning btn-sm warning-btn">ערוך</a>
-                    <button type="button" class="btn btn-danger btn-sm delete-btn">מחק</button>
-                </div>
-            </div>
-            </div>
-        </div>
-    </div>
-</div>
+                <!-- Book content section -->
+                <div class="flex-grow-1 d-flex flex-column">
+                    <!-- Book title -->
+                    <h5 class="card-title text-center mt-2" th:text="${book.name}">שם הספר</h5>
+                    <hr>
 
+                    <!-- Book details -->
+                    <p class="card-text mb-2">
+                        <strong>מחבר:</strong> <span th:text="${book.author}"></span><br>
+                        <strong>קטגוריה:</strong> <span th:text="${book.category.getDisplayName()}"></span><br>
+                        <strong>כמות במלאי:</strong> <span th:text="${book.stock}"></span><br>
+                        <strong>מחיר:</strong> <span th:text="${book.price}"></span> ₪<br>
+                        <strong>תיאור:</strong> <span th:text="${book.shortDescription}"></span>
+                    </p>
 
-    <!-- טקסט טעינה -->
-    <div id="loading-text" class="d-none position-fixed" style="bottom: 20px; right: 20px; font-size: 0.9em; color: #555;">
-        <span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
-        טוען נתונים...
-    </div>
+                    <!-- Action buttons: Edit / Delete -->
+                    <div class="btn-group mt-auto justify-content-center gap-2">
+                        <!-- Edit book link -->
+                        <a th:href="@{/admin/editBook/{id}(id=${book.id})}"
+                           class="btn btn-outline-primary btn-sm">ערוך</a>
 
-    <!-- מודל שגיאה -->
-    <div class="modal fade" id="errorModal" tabindex="-1" aria-labelledby="errorModalLabel" aria-hidden="true">
-        <div class="modal-dialog">
-            <div class="modal-content text-center">
-                <div class="modal-header bg-danger text-white">
-                    <h5 class="modal-title w-100" id="errorModalLabel">שגיאה</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-                </div>
-                <div class="modal-body" id="errorModalBody">שגיאה בעת מחיקת הספר</div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">סגור</button>
+                        <!-- Delete button (functionality handled in JS) -->
+                        <button type="button" class="btn btn-outline-danger btn-sm delete-btn">מחק</button>
+                    </div>
                 </div>
             </div>
         </div>
+
     </div>
 </div>
 
-<!-- סקריפטים -->
+<!-- Error modal fragment (for displaying error messages) -->
+<div th:replace="fragments/errorModal.html :: errorModal"></div>
+<div th:replace="fragments/toast :: toast"></div>
+
+
+<!-- Bootstrap and Axios scripts -->
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+
+<!-- Custom project scripts -->
 <script th:src="@{/js/api.js}" defer></script>
-<script th:src="@{/js/admin-manageBooks.js}" defer></script>
+<script th:src="@{/js/admin/manageBooks.js}" defer></script>
+
 </body>
 </html>

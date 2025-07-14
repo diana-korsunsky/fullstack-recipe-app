@@ -17,7 +17,7 @@ public interface PurchaseRepository extends JpaRepository<Purchase, Long> {
     List<Purchase> findAllByUserInfo_UserName(String userName);
 
     long countByStatus(OrderStatus status);
-
+    List<Purchase> findAllByUserInfoOrderByPurchaseTimeDesc(UserInfo userInfo);
 
     @Query("SELECT COALESCE(MAX(p.orderNumber), 100000) FROM Purchase p")
     Long findMaxOrderNumber();

@@ -3,9 +3,14 @@ package hac.project.enums;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 
+/**
+ * Enum representing the available categories for books (e.g., cookbooks).
+ * Each category has a user-friendly display name in Hebrew for UI purposes.
+ */
 @AllArgsConstructor
 @Getter
 public enum BooksCategory {
+
     BREAKFAST("ארוחות בוקר"),
     VEGETABLE("ירקות"),
     DESSERTS("קינוחים"),
@@ -25,5 +30,9 @@ public enum BooksCategory {
     KIDS("בישול לילדים"),
     GOURMET("בישול גורמה"),
     BUDGET("בישול בתקציב נמוך");
+
+    /**
+     * The Hebrew name of the category, used for display in the UI.
+     */
     private final String displayName;
 }

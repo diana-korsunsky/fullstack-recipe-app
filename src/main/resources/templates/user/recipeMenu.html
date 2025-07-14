@@ -1,53 +1,86 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl" xmlns:th="http://www.thymeleaf.org">
-<head th:insert="fragments/head.html :: head"></head>
+<head th:insert="~{fragments/head.html :: head}"></head>
 <body class="form-page recipe-page">
 
-<!-- תפריט עליון -->
-<div th:insert="fragments/menu.html :: menu"></div>
+<!-- Top navigation menu -->
+<div th:insert="~{user/menu.html :: menu}"></div>
 
-<!-- באנר קטגוריה -->
+<!-- Category banner -->
 <div class="category-header position-relative text-center mb-5">
     <img src="/images/bgForWeb.jpg" alt="תמונת קטגוריה" class="header-image">
     <div class="category-title position-absolute top-50 start-50 translate-middle px-4 py-2 rounded-3">
+        <!-- Category title -->
         <span th:text="'מתכוני ' + ${selectedCategory}">מתכוני קטגוריה</span>
     </div>
 </div>
 
-<!-- הודעה אם אין מתכונים -->
+<!-- Message shown if no recipes found -->
 <div class="container mt-4" th:if="${#lists.isEmpty(recipes)}">
-    <div class="alert alert-warning text-center fs-5 rounded-3">
-        לא נמצאו מתכונים בקטגוריה זו 😔
+    <div class="text-center fs-5 rounded-3">
+        לא נמצאו מתכונים בקטגוריה זו
     </div>
 </div>
 
-<!-- גריד מתכונים -->
+<!-- Recipes grid -->
 <div class="container mt-4" th:if="${not #lists.isEmpty(recipes)}">
     <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-4">
+        <!-- Iterate over each recipe -->
         <div class="col" th:each="recipe : ${recipes}">
             <div class="card book-card h-100 shadow-sm" th:id="'recipe-card-' + ${recipe.id}" dir="rtl">
 
-                <!-- תמונה -->
+                <!-- Recipe image (if exists) -->
                 <img th:if="${images[recipe.id] != null}"
                      th:src="'data:image/jpeg;base64,' + ${images[recipe.id]}"
                      alt="תמונת המתכון"
                      class="card-img-top book-image" />
 
+                <!-- Placeholder image (if no image available) -->
                 <img th:if="${images[recipe.id] == null}"
                      src="/images/placeholder.jpg"
                      alt="אין תמונה זמינה"
                      class="card-img-top book-image" />
 
-                <!-- גוף הכרטיס -->
+                <!-- Card body -->
                 <div class="card-body d-flex flex-column text-center">
+                    <!-- Recipe title -->
                     <h5 class="card-title fw-bold" th:text="${recipe.name}"></h5>
                     <hr class="my-2">
 
-                    <div th:if="${averageRatings.containsKey(recipe.id)}" class="mb-2 text-muted small">
-                        דירוג ממוצע:
-                        <span th:text="${#numbers.formatDecimal(averageRatings[recipe.id], 1, 1)}"></span> / 5
+                    <!-- Average rating (if available) -->
+                    <div th:if="${averageRatings.containsKey(recipe.id)}"
+                         th:with="avg=${averageRatings[recipe.id]}"
+                         class="mb-2 text-muted small">
+
+                        <!-- If recipe has a valid rating -->
+                        <div th:if="${avg != null}">
+                            דירוג ממוצע:
+                            <span th:text="${#numbers.formatDecimal(avg, 1, 1)}"></span>
+                            <br>
+                            <div class="admin-rating d-inline">
+                                <!-- Display stars based on rating -->
+                                <i class="bi"
+                                   th:each="i : ${#numbers.sequence(1,5)}"
+                                   th:classappend="
+                   ${i <= T(java.lang.Math).floor(avg)} ? 'bi-star-fill' :
+                   (${avg >= (i - 0.5)} ? 'bi-star-half' : 'bi-star')">
+                                </i>
+                            </div>
+                        </div>
+
+                        <!-- If rating is null -->
+                        <div th:if="${avg == null}">
+                            מתכון זה לא דורג עוד
+                        </div>
+
                     </div>
 
+                    <!-- If recipe is not in the ratings map -->
+                    <div th:unless="${averageRatings.containsKey(recipe.id)}" class="mb-2 text-muted small">
+                        מתכון זה לא דורג עוד
+                    </div>
+
+                    <!-- Button to navigate to recipe page -->
                     <form th:action="@{'/user/recipes/' + ${recipe.id}}" method="get" class="mt-auto">
                         <button class="btn btn-sm btn-secondary rounded-pill">למתכון >></button>
                     </form>
@@ -57,20 +90,18 @@
     </div>
 </div>
 
-<!-- מודל שגיאה -->
-<div th:insert="fragments/errorModal :: errorModal"></div>
+<!-- Error modal (reusable fragment) -->
+<div th:insert="~{fragments/errorModal :: errorModal}"></div>
 
-<!-- טוען -->
+<!-- Loading indicator -->
 <div id="loading-text" class="d-none position-fixed bottom-0 end-0 m-3 small text-muted">
     <span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
     טוען נתונים...
 </div>
 
-<!-- סקריפטים -->
+<!-- JavaScript imports -->
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
-<script src="/js/api.js"></script>
-<script src="/js/admin/recipeMenu.js"></script>
 
 </body>
 </html>
